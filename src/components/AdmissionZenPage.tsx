@@ -1,20 +1,31 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  ArrowLeft,
   ArrowRight,
   MessageCircle,
-  ShieldCheck,
   Clock,
   CheckCircle2,
-  AlertCircle,
-  Database,
-  Send,
   Zap,
+  ShieldCheck,
   PhoneCall,
-  ChevronRight,
-  FileSpreadsheet
+  AlertCircle,
+  Send,
+  Layers,
 } from 'lucide-react';
-import { Logo } from './Logo';
+import { ROUTES, SITE_CONFIG } from '../config/site';
+import { validateContactPayload } from '../lib/contactValidation';
+import { submitContactInquiry } from '../lib/contactApi';
+import { ProductHeader } from './products/ProductHeader';
+import { ProductFooter } from './products/ProductFooter';
+import { Accordion, TechnologyBadge } from './ui';
+import {
+  ADMISSIONZEN_PROBLEMS,
+  ADMISSIONZEN_PIPELINE,
+  ADMISSIONZEN_SCOPE,
+  ADMISSIONZEN_TECH,
+  ADMISSIONZEN_FAQ,
+} from '../data/products/admissionzen';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface AdmissionZenPageProps {
   onBackToHome: () => void;
@@ -22,813 +33,664 @@ interface AdmissionZenPageProps {
 }
 
 export const AdmissionZenPage: React.FC<AdmissionZenPageProps> = ({ onBackToHome }) => {
-  const [activeTab, setActiveTab] = useState<'delivered' | 'ongoing' | 'simulator' | 'security' | 'architecture'>('delivered');
-
-  // Interactive WhatsApp Broadcast & Bulk Engine Simulator
+  // Interactive BullMQ WhatsApp Broadcast Simulator (Client-Side Demonstration Only)
   const [simLeadCount, setSimLeadCount] = useState<number>(5000);
-  const [simTargetCourse, setSimTargetCourse] = useState<string>('Class 11 Science (JEE/NEET)');
-  const [simRateLimit] = useState<number>(80); // 80 msgs/sec BullMQ target
+  const [simTargetCourse, setSimTargetCourse] = useState<string>('Class 11 Science (JEE / NEET)');
+  const [simRateLimit] = useState<number>(80);
   const [simProgress, setSimProgress] = useState<number>(0);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [simLogs, setSimLogs] = useState<string[]>([]);
 
+  // AdmissionZen Project Inquiry Form (Preserves Phase 2 POST /api/contact)
+  const [azSubmitted, setAzSubmitted] = useState(false);
+  const [azRefId, setAzRefId] = useState<string | undefined>(undefined);
+  const [azSubmitting, setAzSubmitting] = useState(false);
+  const [azError, setAzError] = useState<string | null>(null);
+  const [azFieldErrors, setAzFieldErrors] = useState<Record<string, string>>({});
+  const [azForm, setAzForm] = useState({
+    fullName: '',
+    organization: '',
+    email: '',
+    phone: '',
+    description: '',
+    privacyConsent: false,
+    website: '',
+  });
+
+  const { ref: problemRef, isVisible: problemVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: solutionRef, isVisible: solutionVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: simRef, isVisible: simVisible } = useScrollReveal<HTMLDivElement>();
+
+  const simIntervalRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (simIntervalRef.current !== null) {
+        window.clearInterval(simIntervalRef.current);
+        simIntervalRef.current = null;
+      }
+    };
+  }, []);
+
+  const resetSimulation = () => {
+    if (simIntervalRef.current !== null) {
+      window.clearInterval(simIntervalRef.current);
+      simIntervalRef.current = null;
+    }
+    setIsSimulating(false);
+    setSimProgress(0);
+    setSimLogs([]);
+  };
+
   const startSimulation = () => {
     if (isSimulating) return;
+    if (simIntervalRef.current !== null) {
+      window.clearInterval(simIntervalRef.current);
+      simIntervalRef.current = null;
+    }
     setIsSimulating(true);
     setSimProgress(0);
     setSimLogs([
-      `[INGEST] Streaming CSV parser initialized. Reading ${simLeadCount.toLocaleString()} leads...`,
-      `[DEDUPE] Normalized phone numbers to E.164. Deduplicated against MongoDB primary index.`,
-      `[SECURITY] IDOR Shield applied: Lead batch assigned strictly to Counselor A & B isolation groups.`,
-      `[META API] WhatsApp Cloud API HMAC SHA-256 webhook verified. BullMQ queue active (80 msgs/sec)...`
+      `[DEMO] Streaming CSV parser initialized for ${simLeadCount.toLocaleString('en-IN')} sample records (${simTargetCourse}).`,
+      `[DEMO] Normalized phone numbers to E.164 and deduplicated against MongoDB index.`,
+      `[DEMO] IDOR Privacy Shield applied: leads scoped strictly to assigned counselor groups.`,
+      `[DEMO] BullMQ worker queue dispatching at ${simRateLimit} msgs/sec target (simulated — no real messages sent).`,
     ]);
 
     let current = 0;
-    const interval = setInterval(() => {
+    simIntervalRef.current = window.setInterval(() => {
       current += 20;
       if (current >= 100) {
         setSimProgress(100);
         setIsSimulating(false);
-        setSimLogs(prev => [
+        setSimLogs((prev) => [
           ...prev,
-          `[DISPATCH COMPLETE] ${simLeadCount.toLocaleString()} personalized WhatsApp templates sent successfully in ${(simLeadCount / simRateLimit).toFixed(1)}s!`,
-          `[STATS] Zero rate-limit breaches (BullMQ bucket preserved at 80/sec). Delivery receipts acknowledged.`
+          `[DEMO COMPLETE] ${simLeadCount.toLocaleString('en-IN')} simulated dispatches processed in ~${(simLeadCount / simRateLimit).toFixed(1)}s.`,
+          `[NOTE] Demonstration run only. No external WhatsApp API calls were triggered.`,
         ]);
-        clearInterval(interval);
+        if (simIntervalRef.current !== null) {
+          window.clearInterval(simIntervalRef.current);
+          simIntervalRef.current = null;
+        }
       } else {
         setSimProgress(current);
       }
-    }, 400);
+    }, 360);
+  };
+
+  const handleAzSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (azSubmitting) return;
+    setAzError(null);
+
+    const payload = {
+      inquiryType: 'AdmissionZen Inquiry' as const,
+      fullName: azForm.fullName,
+      email: azForm.email,
+      phone: azForm.phone,
+      organization: azForm.organization,
+      description: azForm.description,
+      privacyConsent: azForm.privacyConsent,
+      website: azForm.website,
+    };
+
+    const validation = validateContactPayload(payload, { requireDescription: true });
+    if (!validation.valid) {
+      setAzFieldErrors(validation.errors);
+      setAzError('Please correct the highlighted fields before submitting.');
+      return;
+    }
+
+    setAzFieldErrors({});
+    setAzSubmitting(true);
+    const result = await submitContactInquiry(payload);
+    setAzSubmitting(false);
+
+    if (result.ok) {
+      setAzRefId(result.referenceId);
+      setAzSubmitted(true);
+    } else {
+      if (result.fieldErrors) setAzFieldErrors(result.fieldErrors);
+      setAzError(
+        result.error ||
+          'Unable to submit your inquiry right now. Your details are preserved — please try again or use WhatsApp/phone.'
+      );
+    }
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#F8FAFC', color: '#0F172A', fontFamily: 'inherit', width: '100%', maxWidth: '100vw', overflowX: 'hidden' }}>
-      {/* 1. TOP STICKY HEADER */}
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          background: 'rgba(255, 255, 255, 0.97)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid #E2E8F0',
-          padding: '0.65rem 0'
-        }}
-      >
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={onBackToHome}
-              className="btn btn-secondary"
-              style={{
-                padding: '0.42rem 0.75rem',
-                fontSize: '0.82rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                borderRadius: '8px',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <ArrowLeft size={15} /> <span>Back</span>
-            </button>
+    <div className="product-page-root">
+      <ProductHeader
+        productName="AdmissionZen"
+        badgeLabel="Active Client Project"
+        accentColor="#B45309"
+        badgeBg="#FEF3C7"
+        icon={<MessageCircle size={18} />}
+        anchors={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'problem', label: 'Challenge' },
+          { id: 'solution', label: 'Pipeline & Scope' },
+          { id: 'simulator', label: 'Simulator' },
+          { id: 'architecture', label: 'Architecture' },
+        ]}
+        ctaLabel="Project Inquiry"
+        ctaHref="#contact-lead"
+        onBackToHome={onBackToHome}
+      />
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      {/* A. PROJECT HERO */}
+      <main>
+      <section
+        id="overview"
+        className="product-hero-section"
+        style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, #FFFBEB 0%, #F8FAFC 70%)' }}
+      >
+        <div className="container">
+          <div className="product-hero-grid">
+            <div className="motion-slide-up">
               <div
                 style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #15803D, #22C55E)',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#FFFFFF',
-                  flexShrink: 0
+                  gap: '0.45rem',
+                  padding: '0.35rem 0.9rem',
+                  borderRadius: 'var(--radius-pill)',
+                  background: '#FEF3C7',
+                  border: '1px solid #FCD34D',
+                  color: '#92400E',
+                  fontSize: '0.76rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  marginBottom: '1.15rem',
                 }}
               >
-                <MessageCircle size={18} />
+                <Clock size={14} /> Client-Commissioned Project • Active Sprint
               </div>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.95rem', color: '#0F172A', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
-                    AdmissionZen
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.62rem',
-                      fontWeight: 800,
-                      padding: '0.12rem 0.45rem',
-                      borderRadius: '6px',
-                      background: '#FEF3C7',
-                      color: '#B45309',
-                      border: '1px solid #FCD34D',
-                      textTransform: 'uppercase',
-                      whiteSpace: 'nowrap'
-                    }}
-                  >
-                    Client Project
-                  </span>
+
+              <h1 style={{ fontSize: 'var(--text-hero)', color: 'var(--color-navy)', marginBottom: '1rem', lineHeight: 1.1 }}>
+                AdmissionZen{' '}
+                <span style={{ color: '#D97706' }}>Admission CRM &amp; WhatsApp Outreach</span>
+              </h1>
+
+              <p style={{ fontSize: 'var(--text-body-lg)', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '1.75rem', maxWidth: '540px' }}>
+                A custom-engineered admission management CRM commissioned by an educational client—built for fast
+                bulk lead ingestion, BullMQ rate-limited WhatsApp outreach, and backend counselor data isolation.
+              </p>
+
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
+                <a href="#contact-lead" className="ui-btn ui-btn-primary" style={{ background: '#B45309', padding: '0.85rem 1.65rem' }}>
+                  Discuss a Similar CRM Build <ArrowRight size={16} />
+                </a>
+                <a href="#simulator" className="ui-btn ui-btn-secondary" style={{ padding: '0.85rem 1.55rem' }}>
+                  Try Broadcast Simulator
+                </a>
+              </div>
+            </div>
+
+            {/* Hero Illustrative CRM Preview */}
+            <div className="card-dashboard product-dashboard-layered motion-fade-in">
+              <div
+                style={{
+                  background: '#0F172A',
+                  padding: '0.7rem 1rem',
+                  borderBottom: '1px solid rgba(255,255,255,0.08)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                }}
+              >
+                <span style={{ fontSize: '0.73rem', fontFamily: 'var(--font-mono)', color: '#FDE68A' }}>
+                  admissionzen / crm-dispatcher
+                </span>
+                <span style={{ fontSize: '0.67rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase' }}>
+                  Illustrative Project Preview
+                </span>
+              </div>
+
+              <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 145px), 1fr))', gap: '0.75rem' }}>
+                  <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.8rem' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700 }}>BULK INGEST TARGET</div>
+                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#4ADE80', marginTop: '0.2rem' }}>5,000+ Rows</div>
+                    <div style={{ fontSize: '0.7rem', color: '#CBD5E1' }}>Streaming CSV / Excel</div>
+                  </div>
+                  <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.8rem' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700 }}>QUEUE THROUGHPUT</div>
+                    <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#38BDF8', marginTop: '0.2rem' }}>80 msgs/sec</div>
+                    <div style={{ fontSize: '0.7rem', color: '#CBD5E1' }}>BullMQ Rate Limiter</div>
+                  </div>
                 </div>
-                <div className="az-hide-mobile" style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 600 }}>
-                  Commissioned Educational Client Engagement
+
+                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.85rem', fontSize: '0.78rem', color: '#E2E8F0', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <span>Backend IDOR Counselor Shield</span>
+                    <span style={{ color: '#4ADE80', fontWeight: 700 }}>Delivered</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <span>Meta Cloud WhatsApp Webhook</span>
+                    <span style={{ color: '#4ADE80', fontWeight: 700 }}>Delivered</span>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <span>WhatsApp AI Assistant &amp; Fee Flow</span>
+                    <span style={{ color: '#FBBF24', fontWeight: 700 }}>Active Sprint</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <a
-              href="#contact-lead"
-              className="btn"
-              style={{
-                background: '#16A34A',
-                color: '#FFFFFF',
-                padding: '0.45rem 0.85rem',
-                fontSize: '0.8rem',
-                borderRadius: '8px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                fontWeight: 700,
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <span>Custom CRM</span> <ChevronRight size={14} />
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. HERO SECTION */}
-      <section
-        style={{
-          padding: 'clamp(3.5rem, 6vw, 5.5rem) 0 3.5rem 0',
-          background: 'radial-gradient(circle at 50% 0%, #F0FDF4 0%, #F8FAFC 85%)',
-          borderBottom: '1px solid #E2E8F0',
-          textAlign: 'center'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '960px' }}>
-          {/* Client Project Pill */}
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.4rem 1rem',
-              background: '#FEF3C7',
-              border: '1px solid #FDE68A',
-              borderRadius: '999px',
-              fontSize: '0.8rem',
-              fontWeight: 800,
-              color: '#92400E',
-              marginBottom: '1.5rem',
-              letterSpacing: '0.04em'
-            }}
-          >
-            <Clock size={14} color="#92400E" /> CLIENT COMMISSIONED • ACTIVE SPRINT IN PRODUCTION
-          </div>
-
-          <h1
-            style={{
-              fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
-              fontWeight: 900,
-              lineHeight: 1.15,
-              color: '#071A3A',
-              marginBottom: '1.25rem'
-            }}
-          >
-            High-Velocity Student Admission CRM &{' '}
-            <span style={{ background: 'linear-gradient(135deg, #15803D 0%, #22C55E 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              WhatsApp Outreach Engine.
-            </span>
-          </h1>
-
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.18rem)', color: '#475569', lineHeight: 1.65, maxWidth: '820px', margin: '0 auto 2.25rem auto' }}>
-            Commissioned by an educational institution client to eliminate manual caller spreadsheets and missed student inquiries. Powered by a <strong>Streaming 5,000+ Excel Parser</strong>, <strong>Meta Cloud WhatsApp API at 80 msgs/sec</strong>, and <strong>Strict Counselor Privacy (IDOR Shield)</strong>.
-          </p>
-
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>
-            <a
-              href="#interactive-simulator"
-              className="btn"
-              style={{
-                background: '#16A34A',
-                color: '#fff',
-                padding: '0.9rem 2rem',
-                fontSize: '1rem',
-                fontWeight: 700,
-                borderRadius: '10px',
-                boxShadow: '0 8px 24px rgba(22, 163, 74, 0.25)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              Test WhatsApp Broadcast Simulator <Zap size={18} />
-            </a>
-
-            <a
-              href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20want%20to%20discuss%20an%20Admission%20CRM%20or%20WhatsApp%20Outreach%20System"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary"
-              style={{
-                padding: '0.9rem 1.8rem',
-                fontSize: '1rem',
-                fontWeight: 700,
-                borderRadius: '10px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              <PhoneCall size={18} /> Discuss Your Client Project
-            </a>
-          </div>
-
-          {/* 4 Trust Metrics Bar */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '0.85rem',
-              padding: 'clamp(0.85rem, 2.5vw, 1.5rem)',
-              background: '#FFFFFF',
-              borderRadius: '16px',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
-              width: '100%',
-              boxSizing: 'border-box'
-            }}
-          >
-            <div style={{ textAlign: 'left', padding: '0.5rem 0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16A34A', fontWeight: 800, fontSize: '1.15rem' }}>
-                <FileSpreadsheet size={18} /> 5,000+ Ingestion
-              </div>
-              <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '0.25rem' }}>
-                Sub-3 second streaming Excel & CSV bulk ingestion engine
-              </div>
-            </div>
-
-            <div style={{ textAlign: 'left', padding: '0.5rem 0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0284C7', fontWeight: 800, fontSize: '1.15rem' }}>
-                <Zap size={18} /> 80 msgs / sec
-              </div>
-              <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '0.25rem' }}>
-                BullMQ rate-limited Meta Cloud WhatsApp API queue
-              </div>
-            </div>
-
-            <div style={{ textAlign: 'left', padding: '0.5rem 0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#9333EA', fontWeight: 800, fontSize: '1.15rem' }}>
-                <ShieldCheck size={18} /> IDOR Shield
-              </div>
-              <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '0.25rem' }}>
-                Backend-enforced isolation ensuring zero counselor data leaks
-              </div>
-            </div>
-
-            <div style={{ textAlign: 'left', padding: '0.5rem 0.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#D97706', fontWeight: 800, fontSize: '1.15rem' }}>
-                <Clock size={18} /> Active Sprint
-              </div>
-              <div style={{ fontSize: '0.78rem', color: '#64748B', marginTop: '0.25rem' }}>
-                Core architecture delivered • AI expansion ongoing
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. TABS: WORK COMPLETED vs ONGOING SPRINT ROADMAP */}
-      <section style={{ padding: 'clamp(2.5rem, 5vw, 4.5rem) 0', background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
-        <div className="container" style={{ width: '100%', maxWidth: '1000px', boxSizing: 'border-box' }}>
-          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2rem auto' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • SPRINT PROGRESS & CLIENT DELIVERABLES
+      {/* B. BUSINESS PROBLEM */}
+      <section id="problem" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={problemRef} className={`container reveal-ready ${problemVisible ? 'is-visible' : ''}`}>
+          <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
+            <div style={{ color: '#B45309', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+              Business Problem
             </div>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', color: '#071A3A', fontWeight: 800 }}>
-              Work Completed & Ongoing Development
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Operational Challenges Addressed by AdmissionZen
             </h2>
-            <p style={{ color: '#64748B', fontSize: '0.95rem', marginTop: '0.4rem' }}>
-              Transparent breakdown of the modules delivered to the client and active roadmap features currently under engineering.
-            </p>
           </div>
 
-          {/* Accessible Tabs Header */}
-          <div
-            style={{
-              display: 'flex',
-              gap: '0.4rem',
-              overflowX: 'auto',
-              paddingBottom: '0.5rem',
-              borderBottom: '2px solid #E2E8F0',
-              marginBottom: '2rem',
-              scrollbarWidth: 'thin',
-              WebkitOverflowScrolling: 'touch',
-              width: '100%',
-              maxWidth: '100%',
-              boxSizing: 'border-box'
-            }}
-            role="tablist"
-            aria-label="AdmissionZen Progress Sprints"
-          >
-            {[
-              { id: 'delivered', label: '1. Delivered Work', icon: CheckCircle2 },
-              { id: 'ongoing', label: '2. Ongoing Sprint', icon: Clock },
-              { id: 'simulator', label: '3. WhatsApp Simulator', icon: Zap },
-              { id: 'security', label: '4. IDOR Privacy Shield', icon: ShieldCheck },
-              { id: 'architecture', label: '5. Technical Architecture', icon: Database }
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = activeTab === tab.id;
+          <div className="product-three-col">
+            {ADMISSIONZEN_PROBLEMS.map((prob) => (
+              <div key={prob.title} className="card-capability" style={{ borderLeftColor: '#D97706' }}>
+                <h3 style={{ fontSize: '1.02rem', color: 'var(--color-navy)', marginBottom: '0.4rem' }}>{prob.title}</h3>
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{prob.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* C. SOLUTION OVERVIEW & VISUAL PIPELINE */}
+      <section id="solution" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-page)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={solutionRef} className={`container reveal-ready ${solutionVisible ? 'is-visible' : ''}`}>
+          <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
+            <div style={{ color: '#B45309', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+              Solution Architecture &amp; Pipeline
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              End-to-End Student Admission Pipeline
+            </h2>
+          </div>
+
+          <div className="product-workflow-grid" style={{ marginBottom: '2.5rem' }}>
+            {ADMISSIONZEN_PIPELINE.map((stage, idx) => {
+              const isStageHighlighted = isSimulating && idx <= 2;
               return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  id={`tab-${tab.id}`}
-                  aria-selected={isSelected}
-                  aria-controls={`panel-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id as any)}
+                <div
+                  key={stage.step}
+                  className={`card-bento product-workflow-step ${isStageHighlighted ? 'is-active' : ''}`}
                   style={{
-                    position: 'relative',
-                    padding: '0.65rem 1rem',
-                    background: isSelected ? '#F0FDF4' : 'transparent',
-                    border: 'none',
-                    borderRadius: '8px 8px 0 0',
-                    color: isSelected ? '#15803D' : '#64748B',
-                    fontWeight: isSelected ? 800 : 600,
-                    fontSize: '0.86rem',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    whiteSpace: 'nowrap',
-                    flexShrink: 0,
-                    transition: 'all 0.2s ease'
+                    background: isStageHighlighted ? '#FFFBEB' : '#FFFFFF',
+                    borderColor: isStageHighlighted ? '#D97706' : 'var(--border-color)',
                   }}
                 >
-                  <Icon size={16} color={isSelected ? '#15803D' : '#94A3B8'} />
-                  <span>{tab.label}</span>
-                  {isSelected && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: '-2px',
-                        left: 0,
-                        right: 0,
-                        height: '3px',
-                        background: '#15803D',
-                        borderRadius: '3px 3px 0 0'
-                      }}
-                    />
-                  )}
-                </button>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', fontWeight: 700, color: '#D97706', marginBottom: '0.4rem' }}>
+                    STAGE {stage.step}
+                  </div>
+                  <h3 style={{ fontSize: '0.96rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>{stage.title}</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>{stage.detail}</p>
+                </div>
               );
             })}
           </div>
 
-          {/* TAB 1: DELIVERED WORK */}
-          {activeTab === 'delivered' && (
-            <div role="tabpanel" id="panel-delivered" aria-labelledby="tab-delivered">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', marginBottom: '0.75rem' }}>
-                    <CheckCircle2 size={18} /> COMPLETED & DELIVERED
-                  </div>
-                  <h4 style={{ fontSize: '1.15rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Streaming 5,000+ Bulk Excel Ingestion
-                  </h4>
-                  <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Memory-efficient stream parser ingesting 5,000+ student rows in under 3 seconds. Features automatic column detection (Name, Phone, Target Course, City) and E.164 phone sanitization.
-                  </p>
-                  <div style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: 700 }}>
-                    ✓ Deduplication engine stops repeat phone numbers
-                  </div>
-                </div>
-
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', marginBottom: '0.75rem' }}>
-                    <CheckCircle2 size={18} /> COMPLETED & DELIVERED
-                  </div>
-                  <h4 style={{ fontSize: '1.15rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Meta Cloud WhatsApp Broadcast Engine
-                  </h4>
-                  <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Integrated with official Meta Cloud WhatsApp Business API. Uses BullMQ queue to enforce 80 msgs/second rate-limiting with HMAC SHA-256 signature verification for inbound webhooks.
-                  </p>
-                  <div style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: 700 }}>
-                    ✓ Dynamic variable interpolation: &#123;&#123;1&#125;&#125; Name, &#123;&#123;2&#125;&#125; Class
-                  </div>
-                </div>
-
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', marginBottom: '0.75rem' }}>
-                    <CheckCircle2 size={18} /> COMPLETED & DELIVERED
-                  </div>
-                  <h4 style={{ fontSize: '1.15rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Strict Counselor Isolation (IDOR Shield)
-                  </h4>
-                  <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Ensures absolute lead security. Counselors can only query and mutate their own assigned leads. Automated regression test (`test:isolation`) prevents unauthorized horizontal data leaks.
-                  </p>
-                  <div style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: 700 }}>
-                    ✓ Super Admin global view + Counselor scoped views
-                  </div>
-                </div>
-
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', marginBottom: '0.75rem' }}>
-                    <CheckCircle2 size={18} /> COMPLETED & DELIVERED
-                  </div>
-                  <h4 style={{ fontSize: '1.15rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    NutriZen Forest Green Mobile UI
-                  </h4>
-                  <p style={{ fontSize: '0.88rem', color: '#64748B', lineHeight: 1.6, marginBottom: '1rem' }}>
-                    Modern React.js frontend with warm cream & forest green aesthetic. Features a fluid Mobile Bottom Nav bar, center circular `+` Action FAB, and desktop tablet split-view.
-                  </p>
-                  <div style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: 700 }}>
-                    ✓ Public 1-tap OTP student admission inquiry portal
-                  </div>
-                </div>
+          <div className="product-two-col">
+            <div className="card-service" style={{ borderTop: '3px solid #16A34A' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#15803D', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
+                <CheckCircle2 size={16} /> Delivered Core Scope
               </div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.86rem', color: 'var(--text-dark)' }}>
+                {ADMISSIONZEN_SCOPE.delivered.map((item) => (
+                  <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <CheckCircle2 size={15} color="#16A34A" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
 
-          {/* TAB 2: ONGOING SPRINT ROADMAP */}
-          {activeTab === 'ongoing' && (
-            <div role="tabpanel" id="panel-ongoing" aria-labelledby="tab-ongoing">
-              <div style={{ background: '#FFFBEB', borderRadius: '16px', padding: 'clamp(1.25rem, 3vw, 2rem)', border: '1px solid #FDE68A', marginBottom: '1.5rem', boxSizing: 'border-box' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#92400E', fontWeight: 800, fontSize: '0.92rem', marginBottom: '0.5rem' }}>
-                  <AlertCircle size={20} /> ACTIVE CLIENT SPRINT IN PROGRESS
-                </div>
-                <h3 style={{ fontSize: '1.35rem', color: '#78350F', fontWeight: 800, marginBottom: '0.5rem' }}>
-                  Phase 2: Conversational AI & Multi-Channel Drip Pipelines
-                </h3>
-                <p style={{ color: '#92400E', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                  NexCoreGen is actively implementing Milestone 2 client specifications. Here is the engineering roadmap currently in execution:
-                </p>
+            <div className="card-service" style={{ borderTop: '3px solid #D97706' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#B45309', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', marginBottom: '0.85rem' }}>
+                <Clock size={16} /> Active Ongoing Sprint
               </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
-                <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', borderTop: '4px solid #D97706', boxSizing: 'border-box' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D97706', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                    Sprint Item 2.1 • In Progress
-                  </div>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    24/7 AI WhatsApp Conversational Bot
-                  </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.6 }}>
-                    Natural language AI answering student queries regarding fee structures, syllabus, hostel facilities, and automated appointment booking for in-person campus visits.
-                  </p>
-                </div>
-
-                <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', borderTop: '4px solid #D97706', boxSizing: 'border-box' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D97706', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                    Sprint Item 2.2 • In Progress
-                  </div>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Multi-Channel Drip Sequences
-                  </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.6 }}>
-                    Sequenced follow-up chains across WhatsApp, SMS, and transactional email based on lead engagement triggers (e.g. Day 1: Brochure &rarr; Day 3: Webinar invite &rarr; Day 7: Scholarship deadline).
-                  </p>
-                </div>
-
-                <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', borderTop: '4px solid #D97706', boxSizing: 'border-box' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D97706', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                    Sprint Item 2.3 • In Progress
-                  </div>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Application Fee Payment Gateway
-                  </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.6 }}>
-                    Instant registration fee checkout with Razorpay/UPI deep links inside WhatsApp, issuing cryptographically signed receipt PDFs instantly.
-                  </p>
-                </div>
-
-                <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', borderTop: '4px solid #D97706', boxSizing: 'border-box' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D97706', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
-                    Sprint Item 2.4 • In Progress
-                  </div>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Predictive Lead Scoring Engine
-                  </h4>
-                  <p style={{ fontSize: '0.85rem', color: '#64748B', lineHeight: 1.6 }}>
-                    ML scoring prioritizing high-intent student leads based on portal engagement frequency, brochure download times, and WhatsApp link clicks.
-                  </p>
-                </div>
-              </div>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.86rem', color: 'var(--text-dark)' }}>
+                {ADMISSIONZEN_SCOPE.inProgress.map((item) => (
+                  <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <Clock size={15} color="#D97706" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
+          </div>
+        </div>
+      </section>
 
-          {/* TAB 3: WHATSAPP DISPATCH SIMULATOR */}
-          {activeTab === 'simulator' && (
-            <div role="tabpanel" id="panel-simulator" aria-labelledby="tab-simulator">
-              <div id="interactive-simulator" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', alignItems: 'center' }}>
+      {/* D. PRESERVED INTERACTIVE BULLMQ WHATSAPP SIMULATOR */}
+      <section id="simulator" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={simRef} className={`container reveal-ready ${simVisible ? 'is-visible' : ''}`}>
+          <div className="product-two-col" style={{ alignItems: 'center' }}>
+            <div>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#B45309', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+                <Zap size={15} /> Interactive Communication Simulator (Demo Only)
+              </div>
+              <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.65rem' }}>
+                BullMQ Rate-Limited Broadcast Demonstration
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.65, marginBottom: '1.35rem' }}>
+                Preview how AdmissionZen streams bulk student leads, enforces IDOR counselor scoping, and queues
+                personalized WhatsApp templates at 80 msgs/sec. This demonstration runs locally in your browser and
+                never sends real messages.
+              </p>
+
+              <div className="card-bento" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', padding: '1.25rem' }}>
                 <div>
-                  <div style={{ display: 'inline-block', padding: '0.25rem 0.75rem', background: '#DCFCE7', color: '#15803D', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 800, marginBottom: '0.75rem' }}>
-                    INTERACTIVE QUEUE SIMULATOR
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                    <label htmlFor="az-leads">Sample Lead Batch Size</label>
+                    <span style={{ color: '#D97706' }}>{simLeadCount.toLocaleString('en-IN')} Leads</span>
                   </div>
-                  <h3 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.75rem)', color: '#071A3A', fontWeight: 800, marginBottom: '0.75rem' }}>
-                    Test Bulk Ingestion & WhatsApp Rate-Limiting
-                  </h3>
-                  <p style={{ color: '#475569', lineHeight: 1.65, fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-                    Meta enforces strict rate limits to prevent WhatsApp business number bans. Test our <strong>BullMQ Queue Dispatcher</strong> configured at a safe <strong>80 msgs/second</strong> with dynamic student parameter interpolation.
-                  </p>
+                  <input
+                    id="az-leads"
+                    type="range"
+                    min="500"
+                    max="10000"
+                    step="500"
+                    value={simLeadCount}
+                    onChange={(e) => setSimLeadCount(Number(e.target.value))}
+                    style={{ width: '100%', accentColor: '#D97706' }}
+                  />
+                </div>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', background: '#F8FAFC', padding: 'clamp(1rem, 3vw, 1.5rem)', borderRadius: '14px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                    <div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
-                        <span>Student Lead Batch Size</span>
-                        <strong style={{ color: '#16A34A' }}>{simLeadCount.toLocaleString()} Leads</strong>
-                      </div>
-                      <input
-                        type="range"
-                        min="1000"
-                        max="15000"
-                        step="500"
-                        value={simLeadCount}
-                        onChange={(e) => setSimLeadCount(Number(e.target.value))}
-                        disabled={isSimulating}
-                        style={{ width: '100%', accentColor: '#16A34A' }}
-                      />
-                    </div>
+                <div>
+                  <label htmlFor="az-course" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                    Sample Program Segment
+                  </label>
+                  <select
+                    id="az-course"
+                    value={simTargetCourse}
+                    onChange={(e) => setSimTargetCourse(e.target.value)}
+                    style={{ width: '100%', padding: '0.68rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }}
+                  >
+                    <option value="Class 11 Science (JEE / NEET)">Class 11 Science (JEE / NEET)</option>
+                    <option value="B.Tech Engineering Counseling">B.Tech Engineering Counseling</option>
+                    <option value="MBA / PGDM Admissions">MBA / PGDM Admissions</option>
+                  </select>
+                </div>
 
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
-                        Target Academic Course
-                      </label>
-                      <select
-                        value={simTargetCourse}
-                        onChange={(e) => setSimTargetCourse(e.target.value)}
-                        disabled={isSimulating}
-                        style={{ width: '100%', padding: '0.65rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', fontSize: '0.88rem', background: '#fff' }}
-                      >
-                        <option value="Class 11 Science (JEE/NEET)">Class 11 Science (JEE/NEET)</option>
-                        <option value="B.Tech Computer Science & AI">B.Tech Computer Science & AI</option>
-                        <option value="Executive MBA (FinTech)">Executive MBA (FinTech)</option>
-                      </select>
-                    </div>
-
+                <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={startSimulation}
+                    disabled={isSimulating}
+                    className="ui-btn ui-btn-primary"
+                    style={{ background: '#D97706', flex: '1 1 200px' }}
+                  >
+                    <Send size={15} /> {isSimulating ? 'Running Demonstration...' : 'Run Broadcast Demonstration'}
+                  </button>
+                  {(simProgress > 0 || simLogs.length > 0) && (
                     <button
                       type="button"
-                      onClick={startSimulation}
-                      disabled={isSimulating}
-                      className="btn"
-                      style={{
-                        background: isSimulating ? '#94A3B8' : '#16A34A',
-                        color: '#fff',
-                        padding: '0.85rem 1.25rem',
-                        fontSize: '0.92rem',
-                        fontWeight: 700,
-                        borderRadius: '8px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '0.5rem',
-                        cursor: isSimulating ? 'not-allowed' : 'pointer',
-                        width: '100%'
-                      }}
+                      onClick={resetSimulation}
+                      className="ui-btn ui-btn-secondary"
+                      style={{ flexShrink: 0 }}
                     >
-                      <Send size={16} /> {isSimulating ? `Broadcasting (${simProgress}%)...` : `Simulate ${simLeadCount.toLocaleString()} WhatsApp Dispatch`}
+                      Reset
                     </button>
-                  </div>
-                </div>
-
-                {/* Simulation Terminal Output */}
-                <div style={{ background: '#0F172A', borderRadius: '18px', padding: 'clamp(1rem, 3vw, 1.75rem)', border: '1px solid #1E293B', color: '#F8FAFC', boxShadow: '0 15px 35px rgba(0,0,0,0.18)', width: '100%', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.75rem', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.4rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: isSimulating ? '#FBBF24' : '#22C55E' }} />
-                      <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#38BDF8' }}>BullMQ Dispatcher HUD</span>
-                    </div>
-                    <span style={{ fontSize: '0.72rem', color: '#94A3B8' }}>Meta Cloud Webhook v21.0</span>
-                  </div>
-
-                  {/* Progress Bar */}
-                  <div style={{ marginBottom: '1.25rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#94A3B8', marginBottom: '0.35rem' }}>
-                      <span>Queue Completion</span>
-                      <strong style={{ color: '#4ADE80' }}>{simProgress}%</strong>
-                    </div>
-                    <div style={{ height: '8px', background: 'rgba(255,255,255,0.1)', borderRadius: '999px', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${simProgress}%`, background: '#22C55E', transition: 'width 0.3s ease' }} />
-                    </div>
-                  </div>
-
-                  {/* WhatsApp Message Preview Card */}
-                  <div style={{ background: '#075E54', padding: '0.85rem', borderRadius: '10px', marginBottom: '1rem', border: '1px solid rgba(255,255,255,0.12)', wordBreak: 'break-word' }}>
-                    <div style={{ fontSize: '0.72rem', color: '#25D366', fontWeight: 800, marginBottom: '0.35rem' }}>
-                      OUTGOING TEMPLATE PREVIEW:
-                    </div>
-                    <div style={{ fontSize: '0.8rem', color: '#FFFFFF', lineHeight: 1.5 }}>
-                      "Hello <strong>Aryan Sharma</strong>, admissions are now officially open for <strong>{simTargetCourse}</strong>. Review your scholarship eligibility and apply directly: <span style={{ textDecoration: 'underline', color: '#38BDF8', wordBreak: 'break-all' }}>portal.admissioncrm.com/apply</span>"
-                    </div>
-                  </div>
-
-                  {/* Terminal Log Output */}
-                  <div style={{ background: 'rgba(0,0,0,0.4)', borderRadius: '8px', padding: '0.75rem', maxHeight: '140px', overflowY: 'auto', overflowX: 'hidden', fontFamily: 'monospace', fontSize: '0.72rem', color: '#A5B4FC', display: 'flex', flexDirection: 'column', gap: '0.35rem', wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
-                    {simLogs.length === 0 ? (
-                      <div style={{ color: '#64748B' }}>// Click "Simulate WhatsApp Dispatch" to test queue execution...</div>
-                    ) : (
-                      simLogs.map((log, idx) => (
-                        <div key={idx}>{log}</div>
-                      ))
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
-          )}
 
-          {/* TAB 4: IDOR SHIELD & SECURITY */}
-          {activeTab === 'security' && (
-            <div role="tabpanel" id="panel-security" aria-labelledby="tab-security">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', alignItems: 'center' }}>
+            {/* Simulator Console Output */}
+            <div className="card-dashboard" style={{ padding: '1.35rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.7rem', flexWrap: 'wrap', gap: '0.4rem' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: '#38BDF8', fontFamily: 'var(--font-mono)' }}>
+                  bullmq-worker-log (simulated)
+                </span>
+                <span style={{ fontSize: '0.72rem', color: '#4ADE80', fontWeight: 700 }}>
+                  {simProgress}% Complete
+                </span>
+              </div>
+
+              <div style={{ height: '6px', background: 'rgba(255,255,255,0.1)', borderRadius: '99px', overflow: 'hidden', marginBottom: '1rem' }}>
+                <div
+                  style={{
+                    width: `${simProgress}%`,
+                    height: '100%',
+                    background: '#D97706',
+                    transition: 'width 300ms ease',
+                  }}
+                />
+              </div>
+
+              <div
+                style={{
+                  minHeight: '190px',
+                  background: '#050B18',
+                  borderRadius: '10px',
+                  padding: '0.9rem',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.74rem',
+                  color: '#CBD5E1',
+                  lineHeight: 1.6,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.4rem',
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  overflowWrap: 'anywhere',
+                }}
+              >
+                {simLogs.length === 0 ? (
+                  <span style={{ color: '#64748B' }}>
+                    Click &quot;Run Broadcast Demonstration&quot; to simulate streaming CSV ingestion, IDOR scoping, and
+                    BullMQ queue pacing.
+                  </span>
+                ) : (
+                  simLogs.map((log, i) => (
+                    <div key={i} style={{ color: log.includes('COMPLETE') ? '#4ADE80' : log.includes('NOTE') ? '#FDE68A' : '#CBD5E1' }}>
+                      {log}
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* E. TECHNOLOGY & ARCHITECTURE + FAQ */}
+      <section id="architecture" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-page)', borderBottom: '1px solid var(--border-color)' }}>
+        <div className="container">
+          <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#B45309', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+              <Layers size={15} /> Technology &amp; Architecture
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)' }}>
+              Built for Reliability, Privacy &amp; Throughput
+            </h2>
+          </div>
+
+          <div className="product-three-col" style={{ marginBottom: '3.5rem' }}>
+            {ADMISSIONZEN_TECH.map((block) => (
+              <div key={block.layer} className="card-service" style={{ gap: '0.85rem' }}>
+                <h3 style={{ fontSize: '1.05rem', color: 'var(--color-navy)', margin: 0 }}>{block.layer}</h3>
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>{block.summary}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: 'auto' }}>
+                  {block.items.map((tech) => (
+                    <TechnologyBadge key={tech} label={tech} style={{ padding: '0.3rem 0.68rem', fontSize: '0.76rem' }} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+            <h3 style={{ fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '1.1rem', textAlign: 'center' }}>
+              Frequently Asked Questions
+            </h3>
+            <Accordion items={ADMISSIONZEN_FAQ} />
+          </div>
+        </div>
+      </section>
+
+      {/* F. PROJECT INQUIRY FORM (Preserves POST /api/contact) */}
+      <section id="contact-lead" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)' }}>
+        <div className="container" style={{ maxWidth: '820px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div style={{ color: '#B45309', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+              Custom CRM &amp; Outreach Inquiries
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Need a Custom Admission or Sales CRM?
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem' }}>
+              Share your lead volume, counselor workflow, or WhatsApp automation goals below.
+            </p>
+          </div>
+
+          <div style={{ background: 'var(--bg-page)', borderRadius: 'var(--radius-xl)', padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', border: '1px solid var(--border-color)' }}>
+            {azSubmitted ? (
+              <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
+                <CheckCircle2 size={40} color="#16A34A" style={{ margin: '0 auto 0.75rem auto' }} />
+                <h3 style={{ fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                  AdmissionZen Inquiry Confirmed
+                </h3>
+                {azRefId && (
+                  <div style={{ fontSize: '0.78rem', color: '#B45309', fontWeight: 700, marginBottom: '0.55rem' }}>
+                    Reference ID: {azRefId}
+                  </div>
+                )}
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
+                  Thank you, <strong>{azForm.fullName}</strong>. Our engineering team will review your requirements and
+                  follow up directly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAzSubmitted(false);
+                    setAzRefId(undefined);
+                    setAzForm({ fullName: '', organization: '', email: '', phone: '', description: '', privacyConsent: false, website: '' });
+                  }}
+                  className="ui-btn ui-btn-secondary"
+                >
+                  Submit Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleAzSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <input
+                  type="text"
+                  name="website"
+                  value={azForm.website}
+                  onChange={(e) => setAzForm({ ...azForm, website: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+                />
+
+                {azError && (
+                  <div role="alert" style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', borderRadius: '8px', padding: '0.8rem 1rem', fontSize: '0.84rem', display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+                    <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{azError}</span>
+                  </div>
+                )}
+
+                <div className="contact-form-grid">
+                  <div>
+                    <label htmlFor="az-name" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Full Name *
+                    </label>
+                    <input id="az-name" type="text" required placeholder="Your full name" value={azForm.fullName} onChange={(e) => setAzForm({ ...azForm, fullName: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+                    {azFieldErrors.fullName && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{azFieldErrors.fullName}</div>}
+                  </div>
+                  <div>
+                    <label htmlFor="az-org" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Institute / Organization
+                    </label>
+                    <input id="az-org" type="text" placeholder="Coaching / College / Business name" value={azForm.organization} onChange={(e) => setAzForm({ ...azForm, organization: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+                  </div>
+                </div>
+
+                <div className="contact-form-grid">
+                  <div>
+                    <label htmlFor="az-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Email Address *
+                    </label>
+                    <input id="az-email" type="email" required placeholder="you@organization.com" value={azForm.email} onChange={(e) => setAzForm({ ...azForm, email: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+                    {azFieldErrors.email && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{azFieldErrors.email}</div>}
+                  </div>
+                  <div>
+                    <label htmlFor="az-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Phone Number *
+                    </label>
+                    <input id="az-phone" type="tel" required placeholder={SITE_CONFIG.contact.phoneDisplay} value={azForm.phone} onChange={(e) => setAzForm({ ...azForm, phone: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }} />
+                    {azFieldErrors.phone && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{azFieldErrors.phone}</div>}
+                  </div>
+                </div>
+
                 <div>
-                  <div style={{ display: 'inline-block', padding: '0.25rem 0.75rem', background: '#FEE2E2', color: '#991B1B', borderRadius: '6px', fontSize: '0.78rem', fontWeight: 800, marginBottom: '0.75rem' }}>
-                    BACKEND ENFORCED PRIVACY
-                  </div>
-                  <h3 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.75rem)', color: '#071A3A', fontWeight: 800, marginBottom: '0.75rem' }}>
-                    Insecure Direct Object Reference (IDOR) Shield
-                  </h3>
-                  <p style={{ color: '#475569', lineHeight: 1.65, fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-                    In typical admission portals, a counselor could manipulate lead IDs in the URL or payload to spy on high-value student leads assigned to other team members. AdmissionZen solves this at the database query level:
-                  </p>
-
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.5rem' }}>
-                    <div style={{ padding: '0.85rem 1rem', background: '#F8FAFC', borderRadius: '10px', borderLeft: '4px solid #16A34A', boxSizing: 'border-box' }}>
-                      <div style={{ fontWeight: 800, color: '#0F172A', fontSize: '0.9rem' }}>
-                        Automatic Scoped Filters
-                      </div>
-                      <div style={{ fontSize: '0.82rem', color: '#64748B', marginTop: '0.2rem' }}>
-                        Every MongoDB read, update, or call action automatically appends <code>&#123; counselorId: req.user.id &#125;</code>, rendering ID manipulation impossible.
-                      </div>
-                    </div>
-
-                    <div style={{ padding: '0.85rem 1rem', background: '#F8FAFC', borderRadius: '10px', borderLeft: '4px solid #2563EB', boxSizing: 'border-box' }}>
-                      <div style={{ fontWeight: 800, color: '#0F172A', fontSize: '0.9rem' }}>
-                        Super Admin Reassignment Control
-                      </div>
-                      <div style={{ fontSize: '0.82rem', color: '#64748B', marginTop: '0.2rem' }}>
-                        Only the Super Admin possesses elevated rights to rebalance lead distribution or monitor team-wide conversion metrics.
-                      </div>
-                    </div>
-                  </div>
+                  <label htmlFor="az-desc" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                    Project Requirements *
+                  </label>
+                  <textarea id="az-desc" rows={3} required placeholder="Describe your lead volume, counselor team size, or WhatsApp automation needs..." value={azForm.description} onChange={(e) => setAzForm({ ...azForm, description: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF', resize: 'vertical' }} />
+                  {azFieldErrors.description && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{azFieldErrors.description}</div>}
                 </div>
 
-                <div style={{ background: '#0F172A', borderRadius: '16px', padding: 'clamp(1rem, 3vw, 1.75rem)', border: '1px solid #1E293B', color: '#F8FAFC', width: '100%', boxSizing: 'border-box', overflowX: 'hidden' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#38BDF8', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.75rem', marginBottom: '1rem' }}>
-                    AUTOMATED ISOLATION TEST SUITE OUTPUT
-                  </div>
-                  <pre style={{ fontSize: '0.73rem', color: '#4ADE80', fontFamily: 'monospace', lineHeight: 1.5, overflowX: 'auto', margin: 0, maxWidth: '100%', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-{`$ npm run test:isolation
-
-> admission-crm@1.0.0 test:isolation
-> node testIsolation.js
-
-[1] Attempting Counselor A login... Token acquired.
-[2] Attempting Counselor B login... Token acquired.
-[3] Counselor A fetching Lead #1042 (Assigned to A): 200 OK
-[4] Counselor B attempting to fetch Lead #1042:
-    ==> HTTP 403 Forbidden: IDOR Shield triggered.
-[5] Counselor B attempting update on Lead #1042:
-    ==> HTTP 403 Forbidden: Cross-counselor mutation blocked.
-
-✓ ALL 12 MULTI-ROLE DATA ISOLATION ASSERTIONS PASSED`}
-                  </pre>
+                <div>
+                  <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--text-secondary)', cursor: 'pointer', lineHeight: 1.45 }}>
+                    <input type="checkbox" checked={azForm.privacyConsent} onChange={(e) => setAzForm({ ...azForm, privacyConsent: e.target.checked })} style={{ marginTop: '2px', width: '16px', height: '16px', flexShrink: 0 }} />
+                    <span>
+                      I agree to the{' '}
+                      <Link to={ROUTES.PRIVACY} style={{ color: '#B45309', textDecoration: 'underline', fontWeight: 600 }}>
+                        Privacy Policy
+                      </Link>{' '}
+                      for processing my AdmissionZen project inquiry. *
+                    </span>
+                  </label>
+                  {azFieldErrors.privacyConsent && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{azFieldErrors.privacyConsent}</div>}
                 </div>
+
+                <button type="submit" disabled={azSubmitting} className="ui-btn ui-btn-primary" style={{ background: '#D97706', width: '100%', padding: '0.88rem' }}>
+                  {azSubmitting ? 'Submitting Inquiry...' : <>Submit Project Inquiry <ArrowRight size={16} /></>}
+                </button>
+              </form>
+            )}
+
+            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                <ShieldCheck size={16} color="#D97706" /> Direct Consultation:{' '}
+                <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: 'var(--color-navy)', fontWeight: 700, textDecoration: 'underline' }}>
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+              </span>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} className="ui-btn ui-btn-secondary" style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
+                  <PhoneCall size={14} /> Call
+                </a>
+                <a href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20Ankit,%20I%20have%20a%20custom%20CRM%20requirement%20similar%20to%20AdmissionZen.`} target="_blank" rel="noreferrer" className="ui-btn" style={{ background: '#16A34A', color: '#FFFFFF', padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
+                  <MessageCircle size={14} /> WhatsApp
+                </a>
               </div>
             </div>
-          )}
-
-          {/* TAB 5: TECHNICAL ARCHITECTURE */}
-          {activeTab === 'architecture' && (
-            <div role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.25rem' }}>
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Frontend Architecture
-                  </h4>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem', color: '#475569' }}>
-                    <li>• React 19 + TypeScript</li>
-                    <li>• NutriZen Forest Green Design System</li>
-                    <li>• Mobile Bottom Nav with Circular FAB</li>
-                    <li>• Desktop Tablet Split-View Dashboard</li>
-                    <li>• Public 1-Tap OTP Student Portal</li>
-                  </ul>
-                </div>
-
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Backend Microservices
-                  </h4>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem', color: '#475569' }}>
-                    <li>• Node.js & Express layered architecture</li>
-                    <li>• BullMQ Redis rate-limited queue (80/s)</li>
-                    <li>• Meta Cloud WhatsApp API v21.0</li>
-                    <li>• HMAC SHA-256 Webhook Verification</li>
-                    <li>• Fast Streaming Excel/CSV Parser</li>
-                  </ul>
-                </div>
-
-                <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '14px', border: '1px solid #E2E8F0', boxSizing: 'border-box' }}>
-                  <h4 style={{ fontSize: '1.1rem', color: '#071A3A', fontWeight: 800, marginBottom: '0.5rem' }}>
-                    Database & Data Integrity
-                  </h4>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem', color: '#475569' }}>
-                    <li>• MongoDB with Compound Indexes</li>
-                    <li>• Phone number deduplication index</li>
-                    <li>• Real-Time class vacancy quotas</li>
-                    <li>• Daily counselor conversion metrics</li>
-                    <li>• Complete audit trail logs</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4. CLIENT CALL TO ACTION */}
-      <section id="contact-lead" style={{ padding: '5rem 0', background: '#F8FAFC' }}>
-        <div className="container" style={{ maxWidth: '800px', textAlign: 'center' }}>
-          <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.82rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-            • CLIENT ENGAGEMENTS & CUSTOM CRMS
-          </div>
-          <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', color: '#071A3A', fontWeight: 800, marginBottom: '1rem' }}>
-            Have a Client Requirement for a High-Speed Platform?
-          </h2>
-          <p style={{ color: '#64748B', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '640px', margin: '0 auto 2rem auto' }}>
-            Whether you need a custom WhatsApp broadcast engine, a high-concurrency admission portal, or enterprise data isolation, we deliver production-ready software on schedule.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => {
-                onBackToHome();
-                setTimeout(() => {
-                  const el = document.getElementById('contact');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 150);
-              }}
-              className="btn btn-primary"
-              style={{ padding: '0.9rem 2rem', fontSize: '1rem', borderRadius: '10px' }}
-            >
-              Discuss Your Project Requirements <ArrowRight size={16} />
-            </button>
-
-            <a
-              href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20have%20a%20client%20project%20similar%20to%20AdmissionZen"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary"
-              style={{ padding: '0.9rem 1.8rem', fontSize: '1rem', borderRadius: '10px' }}
-            >
-              <MessageCircle size={18} /> WhatsApp Direct
-            </a>
           </div>
         </div>
       </section>
 
-      {/* 5. FOOTER */}
-      <footer style={{ background: '#071A3A', color: '#94A3B8', padding: '3.5rem 0 2rem 0', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-              <Logo variant="dark" size="sm" />
-              <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1rem' }}>AdmissionZen Client Project</span>
-            </div>
-            <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
-              Commissioned Client Engagement • Engineered by NexCoreGen Technology Pvt Ltd © 2026.
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <button
-              type="button"
-              onClick={onBackToHome}
-              className="btn btn-secondary"
-              style={{ fontSize: '0.82rem', padding: '0.45rem 0.95rem', borderRadius: '6px' }}
-            >
-              Return to NexCoreGen Home
-            </button>
-          </div>
-        </div>
-      </footer>
-
-      {/* Responsive Style Helpers */}
-      <style>{`
-        @media (max-width: 640px) {
-          .az-hide-mobile { display: none !important; }
-        }
-      `}</style>
+      </main>
+      <ProductFooter
+        productTitle="AdmissionZen"
+        subtitle="Active Client-Commissioned CRM Engagement"
+        onBackToHome={onBackToHome}
+      />
     </div>
   );
 };

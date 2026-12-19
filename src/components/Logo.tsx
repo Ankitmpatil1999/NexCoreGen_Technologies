@@ -69,8 +69,10 @@ export const Logo: React.FC<LogoProps> = ({
         }}
       >
         <img
-          src="/assets/nexcoregen-icon-2x.png"
+          src="/assets/nexcoregen-icon-2x.webp"
           alt="Nexcoregen Icon"
+          width={iconH}
+          height={iconH}
           style={{
             height: `${iconH}px`,
             width: 'auto',
@@ -100,8 +102,10 @@ export const Logo: React.FC<LogoProps> = ({
       }}
     >
       <img
-        src="/assets/nexcoregen-icon-2x.png"
+        src="/assets/nexcoregen-icon-2x.webp"
         alt="Nexcoregen Technologies Logo"
+        width={iconH}
+        height={iconH}
         style={{
           height: `${iconH}px`,
           width: 'auto',

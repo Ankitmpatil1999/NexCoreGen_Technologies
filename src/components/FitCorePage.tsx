@@ -1,1415 +1,775 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ArrowLeft,
-  Check,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX,
-  ShieldCheck,
+  Dumbbell,
+  QrCode,
+  CheckCircle2,
+  Activity,
+  Calculator,
+  PhoneCall,
   MessageCircle,
-  Phone,
+  AlertCircle,
+  ShieldCheck,
   Zap,
-  Building,
-  Sparkles,
-  Sliders
 } from 'lucide-react';
-import { Logo } from './Logo';
+import { ROUTES, SITE_CONFIG } from '../config/site';
+import { validateContactPayload } from '../lib/contactValidation';
+import { submitContactInquiry } from '../lib/contactApi';
+import { calculateFitCoreRoi } from '../lib/productCalculators';
+import { ProductHeader } from './products/ProductHeader';
+import { ProductFooter } from './products/ProductFooter';
+import { Accordion, StatusBadge } from './ui';
+import {
+  FITCORE_FEATURES,
+  FITCORE_ROLES,
+  NFC_WORKFLOW_STEPS,
+  FITCORE_PRICING,
+  FITCORE_FAQ,
+  type FitCoreRoleId,
+} from '../data/products/fitcore';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface FitCorePageProps {
   onBackToHome: () => void;
   onNavigateToContact?: () => void;
 }
 
-export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome, onNavigateToContact }) => {
-  // Video player controls
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
+export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
+  const [selectedRole, setSelectedRole] = useState<FitCoreRoleId>('owner');
+  const [gateSimStatus, setGateSimStatus] = useState<'IDLE' | 'SCANNING' | 'GRANTED'>('IDLE');
 
-  // Showcase Active Tab
-  const [activeTab, setActiveTab] = useState<'web' | 'mobile' | 'video'>('web');
-
-  // ROI Calculator State
+  // Interactive ROI Calculator State (Illustrative Estimates)
   const [memberCount, setMemberCount] = useState<number>(250);
-  const avgMonthlyFee = 1500; // avg gym fee in INR
-  const leakageRate = 0.18; // ~18% lost fees due to proxy/expired members
-  const uncollectedFeesRecovered = Math.round(memberCount * avgMonthlyFee * leakageRate);
-  const hoursSavedPerMonth = Math.round(memberCount * 0.18); // ~45 hours for 250 members
-  const annualProfitIncrease = uncollectedFeesRecovered * 12;
+  const [avgMonthlyFee, setAvgMonthlyFee] = useState<number>(1500);
 
-  // Interactive Gate Tap Simulation in Mobile tab
-  const [mobileGateStatus, setMobileGateStatus] = useState<'IDLE' | 'SCANNING' | 'UNLOCKED'>('IDLE');
+  const {
+    estimatedLeakagePercent,
+    estimatedMonthlyRecovery,
+    estimatedAnnualRecovery,
+    estimatedHoursSaved,
+  } = calculateFitCoreRoi(memberCount, avgMonthlyFee);
 
-  const triggerMobileGateTap = () => {
-    if (mobileGateStatus !== 'IDLE') return;
-    setMobileGateStatus('SCANNING');
-    setTimeout(() => {
-      setMobileGateStatus('UNLOCKED');
-      setTimeout(() => setMobileGateStatus('IDLE'), 3000);
-    }, 180); // 180ms sub-200ms target!
-  };
+  const gateTimersRef = useRef<number[]>([]);
 
-  // Demo form state
+  useEffect(() => {
+    return () => {
+      gateTimersRef.current.forEach((id) => window.clearTimeout(id));
+      gateTimersRef.current = [];
+    };
+  }, []);
+
+  // FitCore Demo Form State (Preserves Phase 2 POST /api/contact)
   const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoRefId, setDemoRefId] = useState<string | undefined>(undefined);
+  const [demoSubmitting, setDemoSubmitting] = useState(false);
+  const [demoError, setDemoError] = useState<string | null>(null);
+  const [demoFieldErrors, setDemoFieldErrors] = useState<Record<string, string>>({});
   const [demoData, setDemoData] = useState({
     gymName: '',
     ownerName: '',
+    email: '',
     phone: '',
-    city: 'Nagpur',
-    hasTurnstile: 'no'
+    city: '',
+    hasTurnstile: 'no',
+    privacyConsent: false,
+    website: '',
   });
+
+  const activeRole = FITCORE_ROLES.find((r) => r.id === selectedRole) || FITCORE_ROLES[0];
+  const { ref: featuresRef, isVisible: featuresVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: nfcRef, isVisible: nfcVisible } = useScrollReveal<HTMLDivElement>();
+  const { ref: roiRef, isVisible: roiVisible } = useScrollReveal<HTMLDivElement>();
+
+  const triggerSimulatedTap = () => {
+    if (gateSimStatus === 'SCANNING') return;
+    gateTimersRef.current.forEach((id) => window.clearTimeout(id));
+    gateTimersRef.current = [];
+    setGateSimStatus('SCANNING');
+    const t1 = window.setTimeout(() => {
+      setGateSimStatus('GRANTED');
+      const t2 = window.setTimeout(() => setGateSimStatus('IDLE'), 2600);
+      gateTimersRef.current.push(t2);
+    }, 220);
+    gateTimersRef.current.push(t1);
+  };
 
   const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const whatsappMessage = encodeURIComponent(
-      `*New FitCore Gym Demo Request* 🏋️\n\n` +
-      `🏢 *Gym Name:* ${demoData.gymName}\n` +
-      `👤 *Owner:* ${demoData.ownerName}\n` +
-      `📱 *Phone:* ${demoData.phone}\n` +
-      `📍 *City:* ${demoData.city}\n` +
-      `🚪 *Has Turnstiles:* ${demoData.hasTurnstile}\n`
-    );
-    const waUrl = `https://wa.me/919209282289?text=${whatsappMessage}`;
+    if (demoSubmitting) return;
+    setDemoError(null);
 
-    try {
-      await fetch('https://formsubmit.co/ajax/Ankitmpatil1999@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          _subject: `🏋️ New FitCore Gym Lead: ${demoData.gymName}`,
-          _cc: 'nexcoregen@ankitpatil1999.online',
-          _template: 'table',
-          GymName: demoData.gymName,
-          OwnerName: demoData.ownerName,
-          Phone: demoData.phone,
-          City: demoData.city,
-          HasTurnstile: demoData.hasTurnstile,
-          SubmissionTime: new Date().toLocaleString()
-        })
-      });
-    } catch (err) {
-      console.warn('FormSubmit notification error:', err);
-    } finally {
+    const payload = {
+      inquiryType: 'FitCore Demo Request' as const,
+      fullName: demoData.ownerName,
+      email: demoData.email,
+      phone: demoData.phone,
+      organization: demoData.gymName,
+      privacyConsent: demoData.privacyConsent,
+      website: demoData.website,
+      metadata: {
+        City: demoData.city || 'Not specified',
+        TurnstileSetup: demoData.hasTurnstile,
+      },
+    };
+
+    const validation = validateContactPayload(payload, { requireOrganization: true });
+    if (!validation.valid) {
+      setDemoFieldErrors(validation.errors);
+      setDemoError('Please correct the highlighted fields before submitting.');
+      return;
+    }
+
+    setDemoFieldErrors({});
+    setDemoSubmitting(true);
+    const result = await submitContactInquiry(payload);
+    setDemoSubmitting(false);
+
+    if (result.ok) {
+      setDemoRefId(result.referenceId);
       setDemoSubmitted(true);
-      try {
-        window.open(waUrl, '_blank');
-      } catch (err) {
-        // popup fallback
-      }
-    }
-  };
-
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
+    } else {
+      if (result.fieldErrors) setDemoFieldErrors(result.fieldErrors);
+      setDemoError(
+        result.error ||
+          'Unable to submit your demo request right now. Your details are preserved — please try again or use WhatsApp/phone.'
+      );
     }
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#FFFFFF', color: '#0F172A', fontFamily: 'inherit', width: '100%', maxWidth: '100vw', overflowX: 'hidden' }}>
-      {/* 1. TOP STICKY NAVBAR */}
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 100,
-          background: 'rgba(255, 255, 255, 0.96)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid #E2E8F0',
-          padding: '0.65rem 0'
-        }}
-      >
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          {/* Brand and Back Button */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={onBackToHome}
-              className="btn btn-secondary"
-              style={{
-                padding: '0.42rem 0.75rem',
-                fontSize: '0.82rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                borderRadius: '8px',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              <ArrowLeft size={15} /> <span>Back</span>
-            </button>
+    <div className="product-page-root">
+      <ProductHeader
+        productName="FitCore OS"
+        badgeLabel="Gym & IoT OS"
+        accentColor="#16A34A"
+        badgeBg="#DCFCE7"
+        icon={<Dumbbell size={18} />}
+        anchors={[
+          { id: 'overview', label: 'Overview' },
+          { id: 'features', label: 'Features' },
+          { id: 'roles', label: 'Roles' },
+          { id: 'nfc-flow', label: 'NFC Attendance' },
+          { id: 'roi-calculator', label: 'ROI Calculator' },
+          { id: 'pricing', label: 'Pricing' },
+        ]}
+        ctaLabel="Request Demo"
+        ctaHref="#book-demo"
+        onBackToHome={onBackToHome}
+      />
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+      {/* A. PRODUCT HERO */}
+      <main>
+      <section
+        id="overview"
+        className="product-hero-section"
+        style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, #ECFDF5 0%, #F8FAFC 70%)' }}
+      >
+        <div className="container">
+          <div className="product-hero-grid">
+            <div className="motion-slide-up">
               <div
-                onClick={onBackToHome}
                 style={{
-                  cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  background: '#071A3A',
-                  padding: '0.35rem 0.85rem',
-                  borderRadius: '10px',
-                  boxShadow: '0 2px 8px rgba(7, 26, 58, 0.2)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)'
+                  gap: '0.45rem',
+                  padding: '0.35rem 0.9rem',
+                  borderRadius: 'var(--radius-pill)',
+                  background: '#FFFFFF',
+                  border: '1px solid #BBF7D0',
+                  color: '#15803D',
+                  fontSize: '0.76rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  marginBottom: '1.15rem',
                 }}
               >
-                <Logo variant="dark" size="sm" />
+                <Activity size={14} /> Gym Management &amp; Access Control
               </div>
-              <div style={{ height: '24px', width: '1px', background: '#E2E8F0' }}></div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <div
-                  style={{
-                    width: '30px',
-                    height: '30px',
-                    borderRadius: '8px',
-                    background: 'linear-gradient(135deg, #16A34A, #10B981)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                    fontWeight: 900,
-                    fontSize: '0.95rem',
-                    boxShadow: '0 2px 8px rgba(22, 163, 74, 0.3)'
-                  }}
-                >
-                  🏋️
-                </div>
-                <span style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--color-navy)' }}>
-                  FitCore <span style={{ color: '#16A34A', fontSize: '0.82rem', fontWeight: 700 }}>OS</span>
+
+              <h1 style={{ fontSize: 'var(--text-hero)', color: 'var(--color-navy)', marginBottom: '1rem', lineHeight: 1.1 }}>
+                Run Your Gym. <span style={{ color: '#16A34A' }}>Grow Your Business.</span>
+              </h1>
+
+              <p style={{ fontSize: 'var(--text-body-lg)', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '1.75rem', maxWidth: '540px' }}>
+                Unify member billing, automated WhatsApp fee reminders, NFC/QR turnstile access control, trainer
+                workouts, and multi-branch analytics inside one operating system.
+              </p>
+
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                <a href="#book-demo" className="ui-btn ui-btn-primary" style={{ background: '#16A34A', padding: '0.85rem 1.65rem' }}>
+                  Request a Demo <ArrowRight size={16} />
+                </a>
+                <a href="#features" className="ui-btn ui-btn-secondary" style={{ padding: '0.85rem 1.55rem' }}>
+                  Explore Features
+                </a>
+              </div>
+
+              <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <CheckCircle2 size={14} color="#16A34A" /> Cloud Software or Turnstile Bundle
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <CheckCircle2 size={14} color="#16A34A" /> NFC &amp; Dynamic QR Passes
                 </span>
               </div>
             </div>
-          </div>
 
-          {/* Quick Page Links (Desktop) */}
-          <nav className="desktop-nav-links" style={{ display: 'none', alignItems: 'center', gap: '1.25rem', fontSize: '0.88rem', fontWeight: 600 }}>
-            <a href="#showcase" style={navLink}>Product Demos</a>
-            <a href="#why-fitcore" style={navLink}>Why Gyms Buy</a>
-            <a href="#comparison" style={navLink}>Old vs FitCore</a>
-            <a href="#roi-calculator" style={navLink}>ROI Calculator</a>
-            <a href="#pricing" style={navLink}>Hardware & Pricing</a>
-            <a
-              href="#book-demo"
-              className="btn"
-              style={{ background: '#16A34A', color: '#fff', padding: '0.55rem 1.25rem', fontSize: '0.85rem', borderRadius: '8px' }}
-            >
-              Book Live Demo →
-            </a>
-          </nav>
-
-          {/* Quick Demo CTA (Mobile) */}
-          <div className="mobile-menu-trigger" style={{ display: 'none' }}>
-            <a
-              href="#book-demo"
-              className="btn"
-              style={{ background: '#16A34A', color: '#fff', padding: '0.45rem 0.95rem', fontSize: '0.78rem', borderRadius: '8px' }}
-            >
-              Demo →
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. HERO SECTION */}
-      <section style={{ padding: '4.5rem 0 3.5rem 0', background: 'radial-gradient(circle at 50% 0%, #ECFDF5 0%, #FFFFFF 70%)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '900px', margin: '0 auto' }}>
-          {/* Product Badge */}
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.35rem 1rem',
-              background: '#DCFCE7',
-              border: '1px solid #86EFAC',
-              borderRadius: '999px',
-              fontSize: '0.82rem',
-              fontWeight: 800,
-              color: '#15803D',
-              marginBottom: '1.5rem',
-              letterSpacing: '0.04em'
-            }}
-          >
-            <Sparkles size={15} /> FLAGSHIP GYM MANAGEMENT SAAS & TURNSTILE IOT
-          </div>
-
-          {/* Headline */}
-          <h1
-            style={{
-              fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
-              fontWeight: 900,
-              lineHeight: 1.15,
-              color: 'var(--color-navy)',
-              marginBottom: '1.25rem'
-            }}
-          >
-            The Operating System for{' '}
-            <span style={{ background: 'linear-gradient(135deg, #16A34A, #059669)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Modern Smart Gyms.
-            </span>
-          </h1>
-
-          {/* Subheading */}
-          <p style={{ fontSize: '1.15rem', color: '#475569', lineHeight: 1.65, maxWidth: '750px', margin: '0 auto 2.25rem auto' }}>
-            FitCore connects your <strong>Web Admin Portal</strong>, <strong>Member Mobile Pass</strong>, and <strong>Hardware Turnstile Flap Barriers</strong> into one unified system. Stop revenue leakage, automate fee collection via WhatsApp, and manage 100 to 10,000+ members seamlessly.
-          </p>
-
-          {/* Action CTAs */}
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>
-            <a
-              href="#showcase"
-              className="btn"
-              style={{
-                background: '#16A34A',
-                color: '#fff',
-                padding: '0.9rem 2rem',
-                fontSize: '1rem',
-                fontWeight: 700,
-                borderRadius: '10px',
-                boxShadow: '0 4px 18px rgba(22, 163, 74, 0.35)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              <Play size={18} fill="#fff" /> Watch Application Tour
-            </a>
-
-            <a
-              href="#book-demo"
-              className="btn btn-secondary"
-              style={{
-                padding: '0.9rem 1.8rem',
-                fontSize: '1rem',
-                fontWeight: 700,
-                borderRadius: '10px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              Book Live Turnstile Demo <ArrowRight size={16} />
-            </a>
-
-            <a
-              href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20want%20to%20know%20more%20about%20FitCore%20Gym%20Management%20and%20Turnstile%20Hardware"
-              target="_blank"
-              rel="noreferrer"
-              className="btn"
-              style={{
-                background: '#25D366',
-                color: '#fff',
-                padding: '0.9rem 1.8rem',
-                fontSize: '1rem',
-                fontWeight: 700,
-                borderRadius: '10px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem'
-              }}
-            >
-              <MessageCircle size={18} /> Chat with Founder
-            </a>
-          </div>
-
-          {/* 4 Trust Metrics Bar */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 150px), 1fr))',
-              gap: '1rem',
-              padding: 'clamp(0.85rem, 2.5vw, 1.25rem)',
-              background: '#FFFFFF',
-              borderRadius: '16px',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 8px 30px rgba(0,0,0,0.04)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'center' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Zap size={20} color="#16A34A" />
+            {/* Hero Illustrative Owner Dashboard + Mobile Pass Preview */}
+            <div className="card-dashboard motion-fade-in">
+              <div
+                style={{
+                  background: '#0F172A',
+                  padding: '0.7rem 1rem',
+                  borderBottom: '1px solid rgba(255,255,255,0.08)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                }}
+              >
+                <span style={{ fontSize: '0.73rem', fontFamily: 'var(--font-mono)', color: '#86EFAC' }}>
+                  fitcore-os / owner-dashboard + mobile-pass
+                </span>
+                <span style={{ fontSize: '0.67rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase' }}>
+                  Illustrative Preview
+                </span>
               </div>
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--color-navy)' }}>&lt; 180ms</div>
-                <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Turnstile Gate Speed</div>
-              </div>
-            </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'center' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ShieldCheck size={20} color="#1769E0" />
-              </div>
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--color-navy)' }}>Zero Proxy</div>
-                <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Anti-Passback Lock</div>
-              </div>
-            </div>
+              <div style={{ padding: '1.2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '1rem', alignItems: 'stretch' }}>
+                {/* Owner Telemetry Panel */}
+                <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700 }}>SAMPLE BRANCH METRICS</div>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF', margin: '0.25rem 0' }}>348 Members</div>
+                    <div style={{ fontSize: '0.74rem', color: '#86EFAC', marginBottom: '0.85rem' }}>294 Active • 38 Due • 16 Blocked</div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'flex-end', height: '54px', gap: '6px' }}>
+                    {[45, 70, 60, 88, 76, 94, 82].map((h, i) => (
+                      <div key={i} style={{ flex: 1, height: `${h}%`, background: '#16A34A', borderRadius: '3px' }} />
+                    ))}
+                  </div>
+                </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'center' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#FEF3C7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <MessageCircle size={20} color="#D97706" />
-              </div>
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--color-navy)' }}>WhatsApp Dues</div>
-                <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Automated Reminders</div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'center' }}>
-              <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Building size={20} color="#9333EA" />
-              </div>
-              <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--color-navy)' }}>Multi-Branch</div>
-                <div style={{ fontSize: '0.75rem', color: '#64748B' }}>Franchise Cloud HUD</div>
+                {/* Member Mobile App Preview */}
+                <div style={{ background: '#071326', border: '1px solid rgba(34, 197, 94, 0.28)', borderRadius: '16px', padding: '1rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ textAlign: 'center', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: '0.65rem', color: '#94A3B8', letterSpacing: '0.05em' }}>MEMBER MOBILE APP</div>
+                    <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#FFFFFF' }}>FitCore Pass</div>
+                  </div>
+                  <div style={{ background: '#16A34A', borderRadius: '10px', padding: '0.65rem', textAlign: 'center', marginBottom: '0.65rem' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 800, color: '#FFFFFF' }}>
+                      <QrCode size={15} /> NFC / QR CHECK-IN
+                    </div>
+                  </div>
+                  <div style={{ fontSize: '0.72rem', color: '#CBD5E1', display: 'flex', justifyContent: 'space-between' }}>
+                    <span>Today Workout</span>
+                    <span style={{ color: '#4ADE80', fontWeight: 700 }}>Chest &amp; Cardio</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. DUAL APPLICATION & VIDEO SHOWCASE SECTION */}
-      <section id="showcase" style={{ padding: '5.5rem 0', background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem auto' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • SEE FITCORE IN ACTION
+      {/* B. PRODUCT FEATURES */}
+      <section id="features" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={featuresRef} className={`container reveal-ready ${featuresVisible ? 'is-visible' : ''}`}>
+          <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
+            <div style={{ color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+              Core Capabilities
             </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--color-navy)', marginBottom: '1rem' }}>
-              Web Admin Portal, Mobile Pass & Hardware Gate
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Everything Required to Run Modern Fitness Clubs
             </h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem' }}>
-              Everything a gym owner needs on desktop, plus a sleek mobile experience for members and automated turnstile gate sync.
+            <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)' }}>
+              Built for single studios and multi-branch fitness franchises.
             </p>
           </div>
 
-          {/* Showcase Tabs */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginBottom: '2.5rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={() => setActiveTab('web')}
-              style={{
-                ...tabBtnStyle,
-                background: activeTab === 'web' ? '#16A34A' : '#F1F5F9',
-                color: activeTab === 'web' ? '#FFFFFF' : 'var(--color-navy)',
-                boxShadow: activeTab === 'web' ? '0 4px 14px rgba(22,163,74,0.3)' : 'none'
-              }}
-            >
-              🖥️ Gym Owner Web Admin Portal
-            </button>
+          <div className="product-three-col">
+            {FITCORE_FEATURES.map((feat) => (
+              <article key={feat.title} className="card-service" style={{ padding: '1.35rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.7rem' }}>
+                  <h3 style={{ fontSize: '1.04rem', color: 'var(--color-navy)', margin: 0 }}>{feat.title}</h3>
+                  <StatusBadge tone="green">{feat.status}</StatusBadge>
+                </div>
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0 }}>
+                  {feat.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* C. ROLE-BASED PRODUCT SHOWCASE */}
+      <section id="roles" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-page)', borderBottom: '1px solid var(--border-color)' }}>
+        <div className="container">
+          <div style={{ maxWidth: '680px', marginBottom: '1.75rem' }}>
+            <div style={{ color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+              Role-Based Experience (Illustrative)
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)' }}>
+              Dedicated Interfaces for Owners, Trainers &amp; Members
+            </h2>
+          </div>
+
+          <div className="product-pill-tabs" role="tablist" aria-label="FitCore user roles" style={{ marginBottom: '1.5rem' }}>
+            {FITCORE_ROLES.map((role) => (
+              <button
+                key={role.id}
+                type="button"
+                role="tab"
+                aria-selected={selectedRole === role.id}
+                onClick={() => setSelectedRole(role.id)}
+                className="product-pill-tab"
+                style={
+                  selectedRole === role.id
+                    ? { background: '#16A34A', color: '#FFFFFF', borderColor: '#16A34A' }
+                    : undefined
+                }
+              >
+                {role.label}
+              </button>
+            ))}
+          </div>
+
+          <div key={activeRole.id} className="card-dashboard product-dashboard-layered motion-tab-panel" style={{ padding: 'clamp(1.25rem, 3vw, 2rem)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.85rem' }}>
+              <h3 style={{ fontSize: '1.25rem', color: '#FFFFFF', margin: 0 }}>{activeRole.headline}</h3>
+              <span style={{ fontSize: '0.72rem', color: '#86EFAC', fontWeight: 700, textTransform: 'uppercase' }}>
+                {activeRole.label} View (Demo Data)
+              </span>
+            </div>
+
+            <p style={{ color: '#CBD5E1', fontSize: '0.92rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+              {activeRole.summary}
+            </p>
+
+            <div className="product-three-col" style={{ marginBottom: '1.25rem' }}>
+              {activeRole.kpis.map((kpi) => (
+                <div key={kpi.label} style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>{kpi.label}</div>
+                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#FFFFFF', margin: '0.2rem 0' }}>{kpi.value}</div>
+                  <div style={{ fontSize: '0.75rem', color: '#86EFAC' }}>{kpi.note}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
+              {activeRole.highlights.map((h) => (
+                <span key={h} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', color: '#E2E8F0', background: 'rgba(255,255,255,0.04)', padding: '0.45rem 0.75rem', borderRadius: '8px' }}>
+                  <CheckCircle2 size={14} color="#4ADE80" /> {h}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* D. NFC ATTENDANCE WORKFLOW & DEMO REEL */}
+      <section id="nfc-flow" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={nfcRef} className={`container reveal-ready ${nfcVisible ? 'is-visible' : ''}`}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.25rem' }}>
+            <div style={{ maxWidth: '660px' }}>
+              <div style={{ color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+                NFC &amp; Turnstile Access Workflow
+              </div>
+              <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+                Automated Check-In to Live Floor Occupancy
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)' }}>
+                Test the simulated check-in flow below (client-side demonstration only).
+              </p>
+            </div>
 
             <button
-              onClick={() => setActiveTab('mobile')}
-              style={{
-                ...tabBtnStyle,
-                background: activeTab === 'mobile' ? '#16A34A' : '#F1F5F9',
-                color: activeTab === 'mobile' ? '#FFFFFF' : 'var(--color-navy)',
-                boxShadow: activeTab === 'mobile' ? '0 4px 14px rgba(22,163,74,0.3)' : 'none'
-              }}
+              type="button"
+              onClick={triggerSimulatedTap}
+              className="ui-btn ui-btn-primary"
+              style={{ background: gateSimStatus === 'GRANTED' ? '#15803D' : '#16A34A' }}
             >
-              📱 Member Mobile Pass (App)
-            </button>
-
-            <button
-              onClick={() => setActiveTab('video')}
-              style={{
-                ...tabBtnStyle,
-                background: activeTab === 'video' ? '#16A34A' : '#F1F5F9',
-                color: activeTab === 'video' ? '#FFFFFF' : 'var(--color-navy)',
-                boxShadow: activeTab === 'video' ? '0 4px 14px rgba(22,163,74,0.3)' : 'none'
-              }}
-            >
-              🎬 Live Turnstile Hardware Video
+              <Zap size={15} />
+              {gateSimStatus === 'IDLE' && 'Simulate NFC / QR Tap'}
+              {gateSimStatus === 'SCANNING' && 'Verifying Member Pass...'}
+              {gateSimStatus === 'GRANTED' && 'Access Granted (Simulated)'}
             </button>
           </div>
 
-          {/* TAB 1: WEB ADMIN DASHBOARD SIMULATION */}
-          {activeTab === 'web' && (
-            <div
-              style={{
-                background: '#040711',
-                borderRadius: '24px',
-                padding: '1.75rem',
-                border: '1px solid rgba(255,255,255,0.1)',
-                boxShadow: '0 25px 50px -12px rgba(7, 26, 58, 0.35)',
-                color: '#fff'
-              }}
-            >
-              {/* Window Controls Bar */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <div style={{ display: 'flex', gap: '0.45rem' }}>
-                  <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#EF4444' }}></span>
-                  <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#F59E0B' }}></span>
-                  <span style={{ width: '11px', height: '11px', borderRadius: '50%', background: '#10B981' }}></span>
-                </div>
-                <div style={{ fontSize: '0.82rem', color: '#94A3B8', fontWeight: 600 }}>
-                  FitCore OS • Central Gym Owner Management Console (Live Demo Simulator)
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10B981', fontSize: '0.78rem', fontWeight: 700 }}>
-                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981' }}></span> Turnstile IoT Connected
-                </div>
-              </div>
-
-              {/* Dashboard Layout */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))', gap: '1.25rem' }}>
-                {/* Metric 1: Live Members */}
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '14px', padding: '1.25rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 700 }}>Total Registered Members</div>
-                  <div style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', margin: '0.35rem 0' }}>348</div>
-                  <div style={{ display: 'flex', gap: '0.5rem', fontSize: '0.78rem' }}>
-                    <span style={{ color: '#10B981', fontWeight: 700 }}>🟢 294 Active</span>
-                    <span style={{ color: '#F59E0B', fontWeight: 700 }}>🟡 38 Due Soon</span>
-                    <span style={{ color: '#EF4444', fontWeight: 700 }}>🔴 16 Blocked</span>
-                  </div>
-                </div>
-
-                {/* Metric 2: Today's Revenue */}
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '14px', padding: '1.25rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 700 }}>Today's Collections (UPI + Cash)</div>
-                  <div style={{ fontSize: '2rem', fontWeight: 900, color: '#38BDF8', margin: '0.35rem 0' }}>₹48,250</div>
-                  <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>
-                    Automated invoices issued • GST compliant
-                  </div>
-                </div>
-
-                {/* Metric 3: Live Floor Footfall */}
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '14px', padding: '1.25rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 700 }}>Current Gym Floor Occupancy</div>
-                  <div style={{ fontSize: '2rem', fontWeight: 900, color: '#10B981', margin: '0.35rem 0' }}>42 / 120</div>
-                  <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>
-                    Turnstile Gate #01: Ready • Sub-200ms
-                  </div>
-                </div>
-              </div>
-
-              {/* Lower Section: Member Live Feed & WhatsApp Queue */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.25rem', marginTop: '1.25rem' }}>
-                {/* Real-Time Gate Logs */}
-                <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '14px', padding: '1.25rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fff', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <Zap size={16} color="#10B981" /> Live Turnstile Access Telemetry
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.82rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.55rem 0.75rem', background: 'rgba(16,185,129,0.1)', borderRadius: '8px', borderLeft: '3px solid #10B981' }}>
-                      <span><strong>Rahul Sharma</strong> (Annual VIP)</span>
-                      <span style={{ color: '#10B981', fontWeight: 700 }}>QR PASS GRANTED (162ms)</span>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.55rem 0.75rem', background: 'rgba(16,185,129,0.1)', borderRadius: '8px', borderLeft: '3px solid #10B981' }}>
-                      <span><strong>Priya Verma</strong> (Pro 6-Month)</span>
-                      <span style={{ color: '#10B981', fontWeight: 700 }}>NFC CARD GRANTED (148ms)</span>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.55rem 0.75rem', background: 'rgba(239,68,68,0.1)', borderRadius: '8px', borderLeft: '3px solid #EF4444' }}>
-                      <span><strong>Vikas Deshmukh</strong> (Expired - 4 Days)</span>
-                      <span style={{ color: '#EF4444', fontWeight: 700 }}>GATE LOCKED (FEE DUE)</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Automated WhatsApp Dues Queue */}
-                <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '14px', padding: '1.25rem', border: '1px solid rgba(255,255,255,0.08)' }}>
-                  <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fff', marginBottom: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <MessageCircle size={16} color="#25D366" /> Automated WhatsApp Fee Recovery Engine
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.82rem' }}>
-                    <div style={{ padding: '0.65rem 0.85rem', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94A3B8', fontSize: '0.72rem', marginBottom: '0.25rem' }}>
-                        <span>To: Amit Kulkarni (+91 9822******)</span>
-                        <span style={{ color: '#25D366' }}>SENT VIA WHATSAPP ✓✓</span>
-                      </div>
-                      <div style={{ color: '#E2E8F0', fontStyle: 'italic', fontSize: '0.78rem' }}>
-                        "Hi Amit, your FitCore Gold Pass renews in 2 days. Click here to pay ₹1,499 via UPI & keep your turnstile pass active: [pay.fitcore.in/r/942]"
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.25rem', fontSize: '0.78rem', color: '#94A3B8' }}>
-                      <span>Fee Collection Success: <strong>92.4%</strong></span>
-                      <span style={{ color: '#38BDF8' }}>Zero Manual Phone Calls</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: MEMBER MOBILE APP SIMULATION */}
-          {activeTab === 'mobile' && (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '2rem',
-                alignItems: 'center',
-                background: '#F8FAFC',
-                borderRadius: '24px',
-                padding: 'clamp(1.25rem, 3.5vw, 2.5rem)',
-                border: '1px solid #E2E8F0'
-              }}
-            >
-              {/* Left Column: Mobile App Mockup */}
-              <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+          <div className="product-workflow-grid" style={{ marginBottom: '2.5rem' }}>
+            {NFC_WORKFLOW_STEPS.map((item, idx) => {
+              const highlighted = gateSimStatus === 'GRANTED' || (gateSimStatus === 'SCANNING' && idx <= 1);
+              return (
                 <div
+                  key={item.step}
+                  className={`card-bento product-workflow-step ${highlighted ? 'is-active' : ''}`}
                   style={{
-                    width: '100%',
-                    maxWidth: '320px',
-                    borderRadius: '40px',
-                    background: '#0B132B',
-                    padding: '12px',
-                    boxShadow: '0 25px 60px -15px rgba(0,0,0,0.3)',
-                    border: '4px solid #1E293B',
-                    position: 'relative'
+                    borderColor: highlighted ? '#16A34A' : 'var(--border-color)',
+                    background: highlighted ? '#F0FDF4' : 'var(--bg-page)',
                   }}
                 >
-                  {/* Camera notch */}
-                  <div style={{ width: '120px', height: '18px', background: '#000', borderRadius: '0 0 12px 12px', margin: '0 auto 10px auto' }}></div>
-
-                  {/* App Screen Content */}
-                  <div style={{ background: '#0F172A', borderRadius: '28px', padding: '1.25rem', color: '#fff' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem' }}>🏋️</div>
-                        <span style={{ fontWeight: 800, fontSize: '0.9rem' }}>FitCore Member</span>
-                      </div>
-                      <span style={{ background: 'rgba(22,163,74,0.2)', color: '#4ADE80', fontSize: '0.68rem', fontWeight: 800, padding: '0.2rem 0.5rem', borderRadius: '999px' }}>
-                        ACTIVE VIP
-                      </span>
-                    </div>
-
-                    {/* Member Name */}
-                    <div style={{ marginBottom: '1.25rem' }}>
-                      <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Welcome back,</div>
-                      <div style={{ fontSize: '1.25rem', fontWeight: 800 }}>Rahul Sharma</div>
-                    </div>
-
-                    {/* Digital QR Gate Pass Card */}
-                    <div
-                      style={{
-                        background: mobileGateStatus === 'UNLOCKED' ? 'linear-gradient(135deg, #15803D, #16A34A)' : 'linear-gradient(135deg, #1E293B, #0F172A)',
-                        border: `2px solid ${mobileGateStatus === 'UNLOCKED' ? '#86EFAC' : '#334155'}`,
-                        borderRadius: '16px',
-                        padding: '1.25rem',
-                        textAlign: 'center',
-                        marginBottom: '1rem',
-                        transition: 'all 0.3s ease'
-                      }}
-                    >
-                      <div style={{ fontSize: '0.72rem', color: '#CBD5E1', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-                        DIGITAL TURNSTILE PASS
-                      </div>
-
-                      {/* QR Box */}
-                      <div
-                        style={{
-                          width: '130px',
-                          height: '130px',
-                          background: '#FFFFFF',
-                          borderRadius: '12px',
-                          margin: '0 auto 0.85rem auto',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          boxShadow: '0 4px 14px rgba(0,0,0,0.25)',
-                          position: 'relative'
-                        }}
-                      >
-                        <div style={{ fontSize: '3.5rem' }}>📱</div>
-                        {mobileGateStatus === 'SCANNING' && (
-                          <div style={{ position: 'absolute', inset: 0, background: 'rgba(22,163,74,0.3)', borderRadius: '12px', border: '2px solid #16A34A' }}></div>
-                        )}
-                      </div>
-
-                      <button
-                        onClick={triggerMobileGateTap}
-                        disabled={mobileGateStatus !== 'IDLE'}
-                        style={{
-                          width: '100%',
-                          background: mobileGateStatus === 'UNLOCKED' ? '#FFFFFF' : '#16A34A',
-                          color: mobileGateStatus === 'UNLOCKED' ? '#15803D' : '#FFFFFF',
-                          border: 'none',
-                          padding: '0.65rem',
-                          borderRadius: '8px',
-                          fontWeight: 800,
-                          fontSize: '0.85rem',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: '0.4rem'
-                        }}
-                      >
-                        {mobileGateStatus === 'IDLE' && '⚡ Tap to Test Gate Access'}
-                        {mobileGateStatus === 'SCANNING' && 'Verifying Token (160ms)...'}
-                        {mobileGateStatus === 'UNLOCKED' && '✅ Gate Unlocked! (162ms)'}
-                      </button>
-                    </div>
-
-                    {/* Today's Workout Routine */}
-                    <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.85rem', fontSize: '0.82rem' }}>
-                      <div style={{ fontWeight: 700, color: '#CBD5E1', marginBottom: '0.25rem' }}>Today's Target: Chest & Triceps</div>
-                      <div style={{ color: '#94A3B8', fontSize: '0.75rem' }}>Trainer: Coach Amit • 6:00 PM Slot</div>
-                    </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', fontWeight: 700, color: '#15803D', marginBottom: '0.45rem' }}>
+                    STEP {item.step}
                   </div>
+                  <h3 style={{ fontSize: '0.98rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>{item.title}</h3>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>{item.detail}</p>
                 </div>
-              </div>
+              );
+            })}
+          </div>
 
-              {/* Right Column: Key Mobile App Capabilities */}
-              <div>
-                <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  A Delighted Gym Member Experience
-                </div>
-                <h3 style={{ fontSize: '1.85rem', color: 'var(--color-navy)', marginBottom: '1rem' }}>
-                  No Plastic Cards. No Forgotten Keys. Just 1-Tap Entry.
-                </h3>
-                <p style={{ color: '#64748B', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                  Members download the branded FitCore Android or iOS app. Their digital QR token rotates dynamically every 15 seconds to completely prevent screenshot sharing and unauthorized guest entries.
-                </p>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Check size={16} color="#16A34A" />
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--color-navy)' }}>Dynamic Anti-Screenshot QR Code:</strong>
-                      <div style={{ color: '#64748B', fontSize: '0.88rem' }}>Rotating cryptographic token unlocks turnstiles under 200ms; cannot be forwarded on WhatsApp.</div>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Check size={16} color="#16A34A" />
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--color-navy)' }}>1-Tap In-App UPI Renewal:</strong>
-                      <div style={{ color: '#64748B', fontSize: '0.88rem' }}>Members renew via Google Pay, PhonePe, or Paytm; turnstile access renews instantly.</div>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                    <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Check size={16} color="#16A34A" />
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--color-navy)' }}>Live Crowd Radar:</strong>
-                      <div style={{ color: '#64748B', fontSize: '0.88rem' }}>Members can check live gym crowd levels from home before leaving for workout.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* Environment Video Reel (Optimized preload="metadata") */}
+          <div style={{ maxWidth: '820px', margin: '0 auto', background: '#071A3A', borderRadius: 'var(--radius-xl)', overflow: 'hidden', border: '1px solid #1E293B' }}>
+            <div style={{ padding: '0.8rem 1.15rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: '#E2E8F0', fontSize: '0.82rem', fontWeight: 700 }}>
+              <span>FitCore Environment Demo Reel</span>
+              <span style={{ color: '#86EFAC', fontSize: '0.74rem' }}>MP4 • On-Demand Playback</span>
             </div>
-          )}
+            <video
+              src="/assets/fitcore-reel.mp4"
+              controls
+              preload="metadata"
+              playsInline
+              style={{ width: '100%', maxHeight: '440px', display: 'block', background: '#000' }}
+            />
+          </div>
+        </div>
+      </section>
 
-          {/* TAB 3: REAL HARDWARE TURNSTILE VIDEO */}
-          {activeTab === 'video' && (
-            <div
-              style={{
-                background: '#040711',
-                borderRadius: '24px',
-                overflow: 'hidden',
-                border: '1px solid rgba(255,255,255,0.15)',
-                boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
-                maxWidth: '960px',
-                margin: '0 auto'
-              }}
-            >
-              <div style={{ padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                <div>
-                  <span style={{ fontWeight: 800, color: '#fff', fontSize: '1rem' }}>
-                    FitCore Hardware & Turnstile Flap Barrier Deployment Reel
-                  </span>
-                  <span style={{ display: 'block', color: '#94A3B8', fontSize: '0.78rem' }}>
-                    Real fitness club installation with sub-200ms optical turnstile gate trigger
-                  </span>
-                </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button
-                    onClick={togglePlay}
-                    style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', padding: '0.4rem 0.8rem', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem' }}
-                  >
-                    {isPlaying ? <><Pause size={14} /> Pause</> : <><Play size={14} /> Play</>}
-                  </button>
-                  <button
-                    onClick={toggleMute}
-                    style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', padding: '0.4rem 0.8rem', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem' }}
-                  >
-                    {isMuted ? <><VolumeX size={14} /> Unmute</> : <><Volume2 size={14} /> Mute</>}
-                  </button>
-                </div>
-              </div>
+      {/* E. PRESERVED INTERACTIVE ROI CALCULATOR */}
+      <section id="roi-calculator" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-page)', borderBottom: '1px solid var(--border-color)' }}>
+        <div ref={roiRef} className={`container reveal-ready ${roiVisible ? 'is-visible' : ''}`} style={{ maxWidth: '960px' }}>
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.25rem auto' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+              <Calculator size={15} /> Illustrative ROI Estimator
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Estimate Potential Fee Recovery &amp; Admin Time Saved
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
+              Adjust your club size and monthly fee below. Results are illustrative estimates based on a sample 12%
+              uncollected/proxy-entry assumption and are not guaranteed business outcomes.
+            </p>
+          </div>
 
-              <div style={{ position: 'relative', background: '#000' }}>
-                <video
-                  ref={videoRef}
-                  src="/assets/fitcore-reel.mp4"
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  controls
-                  style={{ width: '100%', maxHeight: '550px', display: 'block' }}
+          <div className="card-product">
+            <div className="product-two-col" style={{ marginBottom: '1.75rem' }}>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="fc-members">Active Gym Members</label>
+                  <span style={{ color: '#16A34A' }}>{memberCount} Members</span>
+                </div>
+                <input
+                  id="fc-members"
+                  type="range"
+                  min="50"
+                  max="1000"
+                  step="25"
+                  value={memberCount}
+                  onChange={(e) => setMemberCount(Number(e.target.value))}
+                  style={{ width: '100%', accentColor: '#16A34A' }}
                 />
               </div>
 
-              <div style={{ padding: '1.25rem 1.75rem', background: '#071A3A', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                <div style={{ fontSize: '0.85rem', color: '#CBD5E1' }}>
-                  Interested in installing this smart turnstile setup at your fitness club?
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.4rem' }}>
+                  <label htmlFor="fc-fee">Average Monthly Membership Fee (INR)</label>
+                  <span style={{ color: '#1769E0' }}>₹{avgMonthlyFee.toLocaleString('en-IN')}</span>
                 </div>
+                <input
+                  id="fc-fee"
+                  type="range"
+                  min="500"
+                  max="5000"
+                  step="100"
+                  value={avgMonthlyFee}
+                  onChange={(e) => setAvgMonthlyFee(Number(e.target.value))}
+                  style={{ width: '100%', accentColor: '#1769E0' }}
+                />
+              </div>
+            </div>
+
+            <div className="product-three-col">
+              <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#15803D', textTransform: 'uppercase' }}>
+                  Est. Monthly Recovery
+                </div>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#166534', margin: '0.25rem 0' }}>
+                  ₹{estimatedMonthlyRecovery.toLocaleString('en-IN')}
+                </div>
+                <div style={{ fontSize: '0.74rem', color: '#15803D' }}>Illustrative ({estimatedLeakagePercent}% assumption)</div>
+              </div>
+
+              <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase' }}>
+                  Est. Annual Impact
+                </div>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1D4ED8', margin: '0.25rem 0' }}>
+                  ₹{estimatedAnnualRecovery.toLocaleString('en-IN')}
+                </div>
+                <div style={{ fontSize: '0.74rem', color: '#1E40AF' }}>12-month illustrative projection</div>
+              </div>
+
+              <div style={{ background: 'var(--bg-page)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
+                  Est. Admin Time Saved
+                </div>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--color-navy)', margin: '0.25rem 0' }}>
+                  {estimatedHoursSaved} hrs/mo
+                </div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Automated reminders &amp; check-in</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F. PRICING & HARDWARE */}
+      <section id="pricing" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-white)', borderBottom: '1px solid var(--border-color)' }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem auto' }}>
+            <div style={{ color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+              Transparent Setup Options
+            </div>
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Software Subscriptions &amp; Turnstile Hardware Bundles
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+              Clear separation between annual cloud software, optional turnstile hardware, and enterprise onboarding.
+            </p>
+          </div>
+
+          <div className="product-three-col" style={{ marginBottom: '3.5rem', alignItems: 'stretch' }}>
+            {FITCORE_PRICING.map((tier) => (
+              <div
+                key={tier.id}
+                className="card-service"
+                style={{
+                  justifyContent: 'space-between',
+                  borderColor: tier.featured ? '#16A34A' : 'var(--border-color)',
+                  borderWidth: tier.featured ? '2px' : '1px',
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: tier.featured ? '#15803D' : 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+                    {tier.category}
+                  </div>
+                  <h3 style={{ fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>{tier.name}</h3>
+                  <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.25rem' }}>
+                    {tier.price}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>{tier.billing}</div>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+                    {tier.summary}
+                  </p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-dark)' }}>
+                    {tier.items.map((item) => (
+                      <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                        <CheckCircle2 size={15} color="#16A34A" style={{ flexShrink: 0 }} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <a
                   href="#book-demo"
-                  className="btn"
-                  style={{ background: '#16A34A', color: '#fff', padding: '0.55rem 1.25rem', fontSize: '0.85rem' }}
+                  className={tier.featured ? 'ui-btn ui-btn-primary' : 'ui-btn ui-btn-secondary'}
+                  style={tier.featured ? { background: '#16A34A', width: '100%' } : { width: '100%' }}
                 >
-                  Book Hardware Site Visit →
+                  Request Quote &amp; Demo
                 </a>
               </div>
-            </div>
-          )}
+            ))}
+          </div>
+
+          <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+            <h3 style={{ fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '1.1rem', textAlign: 'center' }}>
+              Frequently Asked Questions
+            </h3>
+            <Accordion items={FITCORE_FAQ} />
+          </div>
         </div>
       </section>
 
-      {/* 4. WHY GYM OWNERS ARE BUYING FITCORE (CORE ADVANTAGES) */}
-      <section id="why-fitcore" style={{ padding: '6rem 0', background: '#F8FAFC' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 3.5rem auto' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • THE GYM OWNER'S BIGGEST ADVANTAGE
+      {/* G. FITCORE DEMO FORM (Preserves POST /api/contact) */}
+      <section id="book-demo" style={{ padding: 'var(--space-section-y) 0', background: 'var(--bg-page)' }}>
+        <div className="container" style={{ maxWidth: '860px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <div style={{ color: '#15803D', fontWeight: 700, fontSize: 'var(--text-label)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
+              Book Live Demonstration
             </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--color-navy)', marginBottom: '1rem' }}>
-              Why Indian Gym Owners Are Switching to FitCore
+            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+              Schedule Your FitCore OS Walkthrough
             </h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Most gym software only keeps names on an Excel sheet. FitCore actually stops lost revenue at the front gate and recovers unpaid fees automatically.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem' }}>
+              See the owner dashboard, member mobile pass, and turnstile integration tailored to your gym.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.5rem' }}>
-            {/* Advantage 1 */}
-            <div className="saas-card" style={{ borderTop: '4px solid #EF4444' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#FEE2E2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', fontSize: '1.5rem' }}>
-                🛑
-              </div>
-              <h3 style={{ fontSize: '1.25rem', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                1. Stops Revenue Leakage & Proxy Entries
-              </h3>
-              <p style={{ color: '#64748B', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>The Problem:</strong> Traditional gyms lose ₹25,000 to ₹50,000 every single month. Friends sneak in, and members whose fees expired 2 weeks ago keep working out because trainers feel awkward stopping them.
-              </p>
-              <div style={{ background: '#EFF6FF', padding: '0.85rem', borderRadius: '10px', fontSize: '0.85rem', color: '#1E40AF', borderLeft: '3px solid #1769E0' }}>
-                <strong>FitCore Fix:</strong> Turnstile gate physically locks the instant membership expires. Sub-200ms QR checks guarantee only paid members enter.
-              </div>
-            </div>
-
-            {/* Advantage 2 */}
-            <div className="saas-card" style={{ borderTop: '4px solid #16A34A' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#DCFCE7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', fontSize: '1.5rem' }}>
-                💬
-              </div>
-              <h3 style={{ fontSize: '1.25rem', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                2. Automated WhatsApp Fee Recovery
-              </h3>
-              <p style={{ color: '#64748B', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>The Problem:</strong> Gym owners hate making uncomfortable fee collection calls. Paper receipt slips get thrown away, and receptionists forget to follow up.
-              </p>
-              <div style={{ background: '#F0FDF4', padding: '0.85rem', borderRadius: '10px', fontSize: '0.85rem', color: '#166534', borderLeft: '3px solid #16A34A' }}>
-                <strong>FitCore Fix:</strong> Automated friendly WhatsApp alerts with direct 1-click UPI links send reminders before expiry and on due date. Once paid, the gate immediately re-enables access!
-              </div>
-            </div>
-
-            {/* Advantage 3 */}
-            <div className="saas-card" style={{ borderTop: '4px solid #1769E0' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', fontSize: '1.5rem' }}>
-                📊
-              </div>
-              <h3 style={{ fontSize: '1.25rem', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                3. Total Peace of Mind from Anywhere
-              </h3>
-              <p style={{ color: '#64748B', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>The Problem:</strong> Owners are held hostage at the gym reception desk. If they leave for a day, cash receipts go missing and attendance registers are neglected.
-              </p>
-              <div style={{ background: '#EFF6FF', padding: '0.85rem', borderRadius: '10px', fontSize: '0.85rem', color: '#1E40AF', borderLeft: '3px solid #1769E0' }}>
-                <strong>FitCore Fix:</strong> Cloud telemetry gives live occupancy, today's collections, new admissions, and trainer attendance on the owner's phone 24/7 from anywhere in the world.
-              </div>
-            </div>
-
-            {/* Advantage 4 */}
-            <div className="saas-card" style={{ borderTop: '4px solid #9333EA' }}>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#F3E8FF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem', fontSize: '1.5rem' }}>
-                ⚙️
-              </div>
-              <h3 style={{ fontSize: '1.25rem', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                4. Single Hardware + Software Provider
-              </h3>
-              <p style={{ color: '#64748B', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1rem' }}>
-                <strong>The Problem:</strong> Software companies blame the biometric vendor; biometric vendors blame the turnstile fabricator. Gym owners are stuck in the middle.
-              </p>
-              <div style={{ background: '#FAF5FF', padding: '0.85rem', borderRadius: '10px', fontSize: '0.85rem', color: '#6B21A8', borderLeft: '3px solid #9333EA' }}>
-                <strong>FitCore Fix:</strong> Nexcoregen Technologies engineers both the turnstile IoT controllers and the cloud software in-house. Single trusted support team across India.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. BEFORE VS AFTER COMPARISON TABLE */}
-      <section id="comparison" style={{ padding: '5.5rem 0', background: '#FFFFFF', borderTop: '1px solid #E2E8F0', borderBottom: '1px solid #E2E8F0' }}>
-        <div className="container" style={{ maxWidth: '960px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • THE TRANSFORMATION
-            </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--color-navy)' }}>
-              Traditional Gym vs FitCore Smart Gym
-            </h2>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.92rem' }}>
-              <thead>
-                <tr style={{ background: '#F8FAFC', borderBottom: '2px solid #CBD5E1' }}>
-                  <th style={{ padding: '1.2rem', color: 'var(--color-navy)', fontWeight: 800 }}>Feature / Workflow</th>
-                  <th style={{ padding: '1.2rem', color: '#EF4444', fontWeight: 800, width: '42%' }}>❌ Traditional Gym (Manual / Excel)</th>
-                  <th style={{ padding: '1.2rem', color: '#15803D', fontWeight: 800, width: '42%', background: '#ECFDF5' }}>✅ FitCore Smart Gym (Automated)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--color-navy)' }}>Gate Access Control</td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>Open door; anyone can enter. Front desk manually glances at people.</td>
-                  <td style={{ padding: '1rem', color: '#166534', background: '#F0FDF4', fontWeight: 600 }}>Sub-200ms flap turnstile. Locks automatically if fee is unpaid.</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--color-navy)' }}>Fee Due Reminders</td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>Awkward phone calls, delayed messages, forgotten follow-ups.</td>
-                  <td style={{ padding: '1rem', color: '#166534', background: '#F0FDF4', fontWeight: 600 }}>Automated WhatsApp alerts with direct UPI payment links.</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--color-navy)' }}>Attendance & Registers</td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>Paper registers with forged signatures and lost records.</td>
-                  <td style={{ padding: '1rem', color: '#166534', background: '#F0FDF4', fontWeight: 600 }}>100% digital check-in logs with timestamp & photo verification.</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--color-navy)' }}>Owner Visibility</td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>Must physically sit at the desk to prevent cash theft.</td>
-                  <td style={{ padding: '1rem', color: '#166534', background: '#F0FDF4', fontWeight: 600 }}>Live telemetry on owner's phone: footfall, revenue, trainer logs.</td>
-                </tr>
-                <tr style={{ borderBottom: '1px solid #E2E8F0' }}>
-                  <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--color-navy)' }}>Member Mobile Pass</td>
-                  <td style={{ padding: '1rem', color: '#64748B' }}>Plastic ID cards that members forget at home or lose.</td>
-                  <td style={{ padding: '1rem', color: '#166534', background: '#F0FDF4', fontWeight: 600 }}>Dynamic anti-screenshot QR pass on member's mobile phone.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. INTERACTIVE GYM SAVINGS & ROI CALCULATOR */}
-      <section id="roi-calculator" style={{ padding: '6rem 0', background: 'radial-gradient(circle at 50% 100%, #ECFDF5 0%, #F8FAFC 70%)' }}>
-        <div className="container" style={{ maxWidth: '850px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • CALCULATE YOUR RETURN ON INVESTMENT
-            </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-              How Much Revenue Will FitCore Save Your Gym?
-            </h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem' }}>
-              Adjust the slider to your active member count and see your estimated uncollected fees recovered.
-            </p>
-          </div>
-
-          <div
-            style={{
-              background: '#FFFFFF',
-              borderRadius: '24px',
-              padding: '2.5rem',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 20px 45px -10px rgba(0,0,0,0.06)'
-            }}
-          >
-            {/* Slider Controls */}
-            <div style={{ marginBottom: '2.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <span style={{ fontWeight: 700, color: 'var(--color-navy)', fontSize: '1.1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Sliders size={18} color="#16A34A" /> Active Gym Members:
-                </span>
-                <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#16A34A' }}>
-                  {memberCount} Members
-                </span>
-              </div>
-              <input
-                type="range"
-                min="80"
-                max="800"
-                step="10"
-                value={memberCount}
-                onChange={(e) => setMemberCount(parseInt(e.target.value))}
-                style={{
-                  width: '100%',
-                  height: '10px',
-                  borderRadius: '5px',
-                  accentColor: '#16A34A',
-                  cursor: 'pointer'
-                }}
-              />
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94A3B8', fontSize: '0.8rem', marginTop: '0.5rem' }}>
-                <span>80 Members (Studio)</span>
-                <span>400 Members (Standard Club)</span>
-                <span>800 Members (Franchise)</span>
-              </div>
-            </div>
-
-            {/* Results Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '1rem', marginBottom: '2rem' }}>
-              <div style={{ background: '#F0FDF4', padding: '1.5rem', borderRadius: '16px', border: '1px solid #BBF7D0', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#15803D', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
-                  Monthly Fees Recovered
-                </div>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#166534' }}>
-                  ₹{uncollectedFeesRecovered.toLocaleString('en-IN')}
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#15803D', marginTop: '0.2rem' }}>
-                  Zero proxy workouts / missed dues
-                </div>
-              </div>
-
-              <div style={{ background: '#EFF6FF', padding: '1.5rem', borderRadius: '16px', border: '1px solid #BFDBFE', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#1E40AF', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
-                  Admin Time Saved
-                </div>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#1D4ED8' }}>
-                  {hoursSavedPerMonth} Hrs/mo
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#1E40AF', marginTop: '0.2rem' }}>
-                  Automated WhatsApp & QR entry
-                </div>
-              </div>
-
-              <div style={{ background: '#FEF3C7', padding: '1.5rem', borderRadius: '16px', border: '1px solid #FDE68A', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#B45309', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
-                  Annual Profit Boost
-                </div>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#92400E' }}>
-                  ₹{(annualProfitIncrease / 100000).toFixed(1)} Lakhs
-                </div>
-                <div style={{ fontSize: '0.75rem', color: '#B45309', marginTop: '0.2rem' }}>
-                  Direct to gym owner's bottom line
-                </div>
-              </div>
-            </div>
-
-            <div style={{ textAlign: 'center' }}>
-              <a
-                href="#book-demo"
-                className="btn"
-                style={{ background: '#16A34A', color: '#fff', padding: '0.85rem 2rem', fontSize: '0.95rem' }}
-              >
-                Claim Your Free Hardware Trial & Trial Access →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. HARDWARE & PRICING PACKAGES */}
-      <section id="pricing" style={{ padding: '6rem 0', background: '#FFFFFF', borderTop: '1px solid #E2E8F0' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem auto' }}>
-            <div style={{ color: '#16A34A', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • SIMPLE & TRANSPARENT PRICING
-            </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', color: 'var(--color-navy)', marginBottom: '1rem' }}>
-              Choose the Right Setup for Your Gym
-            </h2>
-            <p style={{ color: '#64748B', fontSize: '1.05rem' }}>
-              Whether you want cloud software with mobile QR entry or full automated turnstile flap barrier hardware, we have you covered.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', alignItems: 'stretch' }}>
-            {/* Tier 1: Starter */}
-            <div className="saas-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  FOR LOCAL FITNESS STUDIOS
-                </div>
-                <h3 style={{ fontSize: '1.6rem', color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-                  Starter Cloud
-                </h3>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-                  ₹14,999 <span style={{ fontSize: '0.9rem', color: '#64748B', fontWeight: 500 }}>/ year</span>
-                </div>
-                <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-                  Full software stack with mobile QR scanner. No hardware turnstile required.
-                </p>
-
-                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem', color: '#334155', marginBottom: '2rem' }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Up to 150 Active Members</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Web Admin Portal & Billing</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Digital Member Onboarding & KYC</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Mobile Phone QR Attendance Scanner</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Automated WhatsApp Reminders</li>
-                </ul>
-              </div>
-
-              <a
-                href="#book-demo"
-                className="btn btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
-              >
-                Choose Starter →
-              </a>
-            </div>
-
-            {/* Tier 2: Pro Studio (Most Popular with Turnstile) */}
-            <div
-              className="saas-card"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                border: '2px solid #16A34A',
-                boxShadow: '0 12px 30px rgba(22,163,74,0.15)',
-                position: 'relative'
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '-13px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  background: '#16A34A',
-                  color: '#fff',
-                  padding: '0.2rem 1rem',
-                  borderRadius: '999px',
-                  fontSize: '0.75rem',
-                  fontWeight: 800,
-                  letterSpacing: '0.05em'
-                }}
-              >
-                MOST POPULAR FOR CLUBS
-              </div>
-
-              <div>
-                <div style={{ fontSize: '0.8rem', color: '#16A34A', fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  TURNSTILE IOT HARDWARE SYNC
-                </div>
-                <h3 style={{ fontSize: '1.6rem', color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-                  Pro Studio + Turnstile
-                </h3>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#16A34A', marginBottom: '0.5rem' }}>
-                  ₹34,999 <span style={{ fontSize: '0.9rem', color: '#64748B', fontWeight: 500 }}>/ year + Hardware</span>
-                </div>
-                <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-                  The gold standard: Turnstile flap barrier syncs with cloud software in sub-200ms.
-                </p>
-
-                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem', color: '#334155', marginBottom: '2rem' }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> <strong>Sub-200ms Hardware Gate Trigger</strong></li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Up to 600 Active Members</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Branded Member Mobile App (Android/iOS)</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Auto-Lock Gate on Expired Membership</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Live Floor Occupancy Radar</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Priority SLA & Hardware Support</li>
-                </ul>
-              </div>
-
-              <a
-                href="#book-demo"
-                className="btn btn-primary"
-                style={{ width: '100%', textAlign: 'center', background: '#16A34A' }}
-              >
-                Book Pro Studio Demo →
-              </a>
-            </div>
-
-            {/* Tier 3: Enterprise Franchise */}
-            <div className="saas-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 700, textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  MULTI-BRANCH GYM CHAINS
-                </div>
-                <h3 style={{ fontSize: '1.6rem', color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-                  Enterprise Multi-Branch
-                </h3>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-                  ₹69,999 <span style={{ fontSize: '0.9rem', color: '#64748B', fontWeight: 500 }}>/ year + Hardware</span>
-                </div>
-                <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-                  Engineered for national fitness franchises with multi-lane turnstiles and biometric sync.
-                </p>
-
-                <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem', color: '#334155', marginBottom: '2rem' }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Unlimited Active Members</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Multi-Branch Central Franchise HUD</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Multi-Turnstile Gate & Biometric Sync</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Nutrition & POS Supplement Store Engine</li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Check size={16} color="#16A34A" /> Dedicated 24/7 Key Account Manager</li>
-                </ul>
-              </div>
-
-              <a
-                href="#book-demo"
-                className="btn btn-secondary"
-                style={{ width: '100%', textAlign: 'center' }}
-              >
-                Contact Enterprise Sales →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. BOOK LIVE DEMO SECTION */}
-      <section id="book-demo" style={{ padding: '6rem 0', background: '#071A3A', color: '#fff', position: 'relative' }}>
-        <div className="container" style={{ maxWidth: '850px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <div style={{ color: '#4ADE80', fontWeight: 800, fontSize: '0.85rem', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • SEE IT BEFORE YOU DECIDE
-            </div>
-            <h2 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', color: '#FFFFFF', marginBottom: '1rem' }}>
-              Book a Free 15-Minute Live Demo
-            </h2>
-            <p style={{ color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6 }}>
-              We will walk you through the Web Dashboard, Member Mobile App, and show how the sub-200ms Turnstile IoT Gateway integrates with your gym gates.
-            </p>
-          </div>
-
-          <div
-            style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              backdropFilter: 'blur(10px)',
-              borderRadius: '24px',
-              padding: '2.5rem',
-              border: '1px solid rgba(255, 255, 255, 0.15)'
-            }}
-          >
+          <div style={{ background: '#FFFFFF', borderRadius: 'var(--radius-xl)', padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-card)' }}>
             {demoSubmitted ? (
-              <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-                <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🎉</div>
-                <h3 style={{ fontSize: '1.6rem', color: '#fff', marginBottom: '0.5rem' }}>Demo Request Received!</h3>
-                <p style={{ color: '#CBD5E1', fontSize: '1rem', maxWidth: '500px', margin: '0 auto 1.5rem auto' }}>
-                  Thank you! Our technical lead will call you at <strong>{demoData.phone}</strong> within 4 hours to arrange your live screen-share or on-site turnstile hardware demonstration.
+              <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
+                <CheckCircle2 size={42} color="#16A34A" style={{ margin: '0 auto 0.75rem auto' }} />
+                <h3 style={{ fontSize: '1.4rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
+                  FitCore Demo Request Confirmed
+                </h3>
+                {demoRefId && (
+                  <div style={{ fontSize: '0.78rem', color: '#15803D', fontWeight: 700, marginBottom: '0.6rem' }}>
+                    Reference ID: {demoRefId}
+                  </div>
+                )}
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '1.35rem' }}>
+                  Thank you, <strong>{demoData.ownerName}</strong>. We have logged your FitCore demo request for{' '}
+                  <strong>{demoData.gymName}</strong>.
                 </p>
-                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <a
-                    href={`https://wa.me/919209282289?text=Hi%20Ankit,%20I%20just%20submitted%20a%20demo%20request%20for%20FitCore%20for%20my%20gym%20${encodeURIComponent(demoData.gymName)}`}
+                    href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=${encodeURIComponent(
+                      `FitCore Demo (${demoRefId || 'Request'}) for ${demoData.gymName}`
+                    )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn"
-                    style={{ background: '#25D366', color: '#fff' }}
+                    className="ui-btn"
+                    style={{ background: '#16A34A', color: '#FFFFFF' }}
                   >
-                    <MessageCircle size={16} /> Instant WhatsApp Connect
+                    <MessageCircle size={15} /> Optional: WhatsApp Connect
                   </a>
                   <button
-                    onClick={() => setDemoSubmitted(false)}
-                    className="btn btn-white"
+                    type="button"
+                    onClick={() => {
+                      setDemoSubmitted(false);
+                      setDemoRefId(undefined);
+                      setDemoData({ gymName: '', ownerName: '', email: '', phone: '', city: '', hasTurnstile: 'no', privacyConsent: false, website: '' });
+                    }}
+                    className="ui-btn ui-btn-secondary"
                   >
                     Submit Another Query
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleDemoSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '1.25rem' }}>
+              <form onSubmit={handleDemoSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <input
+                  type="text"
+                  name="website"
+                  value={demoData.website}
+                  onChange={(e) => setDemoData({ ...demoData, website: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+                />
+
+                {demoError && (
+                  <div role="alert" style={{ background: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', borderRadius: '8px', padding: '0.8rem 1rem', fontSize: '0.84rem', display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+                    <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{demoError}</span>
+                  </div>
+                )}
+
+                <div className="contact-form-grid">
                   <div>
-                    <label style={formLabel}>GYM / FITNESS CLUB NAME *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Iron Forge Gym"
-                      value={demoData.gymName}
-                      onChange={(e) => setDemoData({ ...demoData, gymName: e.target.value })}
-                      style={formInput}
-                    />
+                    <label htmlFor="fc-gym" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Gym / Fitness Club Name *
+                    </label>
+                    <input id="fc-gym" type="text" required placeholder="e.g. Iron Forge Gym" value={demoData.gymName} onChange={(e) => setDemoData({ ...demoData, gymName: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1' }} />
+                    {demoFieldErrors.organization && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{demoFieldErrors.organization}</div>}
                   </div>
                   <div>
-                    <label style={formLabel}>YOUR NAME *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Ankit Patil"
-                      value={demoData.ownerName}
-                      onChange={(e) => setDemoData({ ...demoData, ownerName: e.target.value })}
-                      style={formInput}
-                    />
+                    <label htmlFor="fc-owner" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Your Full Name *
+                    </label>
+                    <input id="fc-owner" type="text" required placeholder="Owner or Manager Name" value={demoData.ownerName} onChange={(e) => setDemoData({ ...demoData, ownerName: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1' }} />
+                    {demoFieldErrors.fullName && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{demoFieldErrors.fullName}</div>}
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))', gap: '1.25rem' }}>
+                <div className="contact-form-grid">
                   <div>
-                    <label style={formLabel}>PHONE / WHATSAPP NUMBER *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 9209282289"
-                      value={demoData.phone}
-                      onChange={(e) => setDemoData({ ...demoData, phone: e.target.value })}
-                      style={formInput}
-                    />
+                    <label htmlFor="fc-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Email Address *
+                    </label>
+                    <input id="fc-email" type="email" required placeholder="owner@yourgym.com" value={demoData.email} onChange={(e) => setDemoData({ ...demoData, email: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1' }} />
+                    {demoFieldErrors.email && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{demoFieldErrors.email}</div>}
                   </div>
                   <div>
-                    <label style={formLabel}>CITY / LOCATION *</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Nagpur, Maharashtra"
-                      value={demoData.city}
-                      onChange={(e) => setDemoData({ ...demoData, city: e.target.value })}
-                      style={formInput}
-                    />
+                    <label htmlFor="fc-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Phone Number *
+                    </label>
+                    <input id="fc-phone" type="tel" required placeholder={SITE_CONFIG.contact.phoneDisplay} value={demoData.phone} onChange={(e) => setDemoData({ ...demoData, phone: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1' }} />
+                    {demoFieldErrors.phone && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{demoFieldErrors.phone}</div>}
+                  </div>
+                </div>
+
+                <div className="contact-form-grid">
+                  <div>
+                    <label htmlFor="fc-city" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      City / Location
+                    </label>
+                    <input id="fc-city" type="text" placeholder="e.g. Nagpur, Maharashtra" value={demoData.city} onChange={(e) => setDemoData({ ...demoData, city: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1' }} />
+                  </div>
+                  <div>
+                    <label htmlFor="fc-hardware" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
+                      Hardware Preference
+                    </label>
+                    <select id="fc-hardware" value={demoData.hasTurnstile} onChange={(e) => setDemoData({ ...demoData, hasTurnstile: e.target.value })} style={{ width: '100%', padding: '0.72rem 0.9rem', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF' }}>
+                      <option value="no">Turnstile gate + software complete setup</option>
+                      <option value="existing">Integrate with existing turnstile / biometric</option>
+                      <option value="software-only">Cloud software + mobile QR scanner only</option>
+                    </select>
                   </div>
                 </div>
 
                 <div>
-                  <label style={formLabel}>DO YOU CURRENTLY HAVE A TURNSTILE OR BIOMETRIC GATE?</label>
-                  <select
-                    value={demoData.hasTurnstile}
-                    onChange={(e) => setDemoData({ ...demoData, hasTurnstile: e.target.value })}
-                    style={{ ...formInput, background: '#0A1B38' }}
-                  >
-                    <option value="no">No, we want a turnstile gate + software complete setup</option>
-                    <option value="existing">Yes, we have existing turnstile/biometric and want to integrate FitCore</option>
-                    <option value="software-only">We only want cloud software with mobile QR scanner</option>
-                  </select>
+                  <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--text-secondary)', cursor: 'pointer', lineHeight: 1.45 }}>
+                    <input type="checkbox" checked={demoData.privacyConsent} onChange={(e) => setDemoData({ ...demoData, privacyConsent: e.target.checked })} style={{ marginTop: '2px', width: '16px', height: '16px', flexShrink: 0 }} />
+                    <span>
+                      I agree to the{' '}
+                      <Link to={ROUTES.PRIVACY} style={{ color: '#15803D', textDecoration: 'underline', fontWeight: 600 }}>
+                        Privacy Policy
+                      </Link>{' '}
+                      for processing my FitCore demo request. *
+                    </span>
+                  </label>
+                  {demoFieldErrors.privacyConsent && <div style={{ color: '#DC2626', fontSize: '0.74rem', marginTop: '0.25rem' }}>{demoFieldErrors.privacyConsent}</div>}
                 </div>
 
-                <button
-                  type="submit"
-                  className="btn"
-                  style={{
-                    background: '#16A34A',
-                    color: '#fff',
-                    padding: '0.9rem',
-                    fontSize: '1rem',
-                    fontWeight: 700,
-                    borderRadius: '8px',
-                    width: '100%',
-                    marginTop: '0.5rem'
-                  }}
-                >
-                  Schedule Free Live Demonstration →
+                <button type="submit" disabled={demoSubmitting} className="ui-btn ui-btn-primary" style={{ background: '#16A34A', width: '100%', padding: '0.88rem' }}>
+                  {demoSubmitting ? 'Submitting Demo Request...' : <>Schedule FitCore Demonstration <ArrowRight size={16} /></>}
                 </button>
               </form>
             )}
 
-            {/* Direct WhatsApp Box */}
-            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Phone size={20} color="#fff" />
-                </div>
-                <div>
-                  <div style={{ fontSize: '0.78rem', color: '#94A3B8' }}>PREFER DIRECT WHATSAPP OR CALL?</div>
-                  <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#fff' }}>+91 9209282289</div>
-                </div>
+            <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.85rem' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                <ShieldCheck size={16} color="#16A34A" /> Direct Demo Line:{' '}
+                <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: 'var(--color-navy)', fontWeight: 700, textDecoration: 'underline' }}>
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+              </span>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} className="ui-btn ui-btn-secondary" style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
+                  <PhoneCall size={14} /> Call
+                </a>
+                <a href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20Ankit,%20I%20want%20a%20FitCore%20demo.`} target="_blank" rel="noreferrer" className="ui-btn" style={{ background: '#16A34A', color: '#FFFFFF', padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
+                  <MessageCircle size={14} /> WhatsApp
+                </a>
               </div>
-
-              <a
-                href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20want%20a%20demo%20of%20FitCore%20for%20my%20gym"
-                target="_blank"
-                rel="noreferrer"
-                className="btn"
-                style={{ background: '#25D366', color: '#fff', padding: '0.65rem 1.4rem', fontSize: '0.88rem' }}
-              >
-                <MessageCircle size={16} /> WhatsApp Now
-              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. FOOTER */}
-      <footer style={{ padding: '2.5rem 0', background: '#FFFFFF', borderTop: '1px solid #E2E8F0', textAlign: 'center', fontSize: '0.85rem', color: '#64748B' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            <div
-              onClick={onBackToHome}
-              style={{
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                background: '#071A3A',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)'
-              }}
-            >
-              <Logo variant="dark" size="sm" />
-            </div>
-            <div>
-              © {new Date().getFullYear()} <strong>FitCore OS</strong> • A Proprietary Platform of <strong>Nexcoregen Technologies</strong>.
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-            <button onClick={onBackToHome} style={{ background: 'none', border: 'none', color: '#1769E0', cursor: 'pointer', fontWeight: 600 }}>
-              Return to NexCoreGen Home
-            </button>
-            {onNavigateToContact && (
-              <button onClick={onNavigateToContact} style={{ background: 'none', border: 'none', color: '#1769E0', cursor: 'pointer', fontWeight: 600 }}>
-                Contact NexCoreGen
-              </button>
-            )}
-            <span
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              style={{ cursor: 'pointer', color: '#64748B' }}
-            >
-              Back to Top ↑
-            </span>
-          </div>
-        </div>
-      </footer>
+      </main>
+      <ProductFooter
+        productTitle="FitCore OS"
+        subtitle="Gym Management & Turnstile IoT Platform"
+        onBackToHome={onBackToHome}
+      />
     </div>
   );
-};
-
-const navLink: React.CSSProperties = {
-  color: '#475569',
-  textDecoration: 'none',
-  transition: 'color 0.2s ease'
-};
-
-const tabBtnStyle: React.CSSProperties = {
-  padding: '0.75rem 1.5rem',
-  borderRadius: '10px',
-  border: 'none',
-  fontWeight: 700,
-  fontSize: '0.92rem',
-  cursor: 'pointer',
-  transition: 'all 0.2s ease'
-};
-
-const formLabel: React.CSSProperties = {
-  display: 'block',
-  fontSize: '0.72rem',
-  fontWeight: 700,
-  color: '#CBD5E1',
-  marginBottom: '0.35rem',
-  letterSpacing: '0.04em'
-};
-
-const formInput: React.CSSProperties = {
-  width: '100%',
-  padding: '0.75rem 1rem',
-  background: 'rgba(255, 255, 255, 0.08)',
-  border: '1px solid rgba(255, 255, 255, 0.2)',
-  borderRadius: '8px',
-  color: '#FFFFFF',
-  fontSize: '0.88rem',
-  outline: 'none',
-  fontFamily: 'inherit'
 };

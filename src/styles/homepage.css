@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Phase 4 — Premium Corporate Homepage Layout & Interactive Styling
+   ========================================================================== */
+
+/* 1. Sticky Header Scroll Transition & Active Nav Indicator */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgba(248, 250, 252, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  padding: 0.9rem 0;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              padding var(--duration-base) var(--ease-standard);
+}
+
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--border-color);
+  box-shadow: 0 4px 20px -4px rgba(7, 26, 58, 0.08);
+  padding: 0.7rem 0;
+}
+
+.nav-link-item {
+  position: relative;
+}
+
+.nav-link-item.is-active {
+  color: var(--color-navy) !important;
+  background-color: var(--color-primary-light);
+}
+
+.nav-link-item.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+/* 2. Hero Technical Grid & Interactive 3D Perspective Canvas */
+.hero-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(23, 105, 224, 0.08) 0%, transparent 45%),
+    linear-gradient(to right, rgba(7, 26, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 26, 58, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(3.25rem, 6vw, 5.25rem) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.hero-visual-stage {
+  position: relative;
+  perspective: 1100px;
+}
+
+.hero-visual-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  background: var(--color-navy-surface);
+  border: 1px solid #1E293B;
+  box-shadow: 0 28px 60px -16px rgba(7, 26, 58, 0.34);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  transform: rotateY(calc(var(--mx, 0) * 5deg)) rotateX(calc(var(--my, 0) * -4deg));
+  transition: transform 220ms var(--ease-standard);
+  will-change: transform;
+}
+
+.hero-node-pulse {
+  animation: heroNodePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes heroNodePulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.hero-float-layer {
+  transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -8px), 0);
+  transition: transform 260ms var(--ease-standard);
+}
+
+@media (max-width: 979px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero-visual-card,
+  .hero-float-layer {
+    transform: none !important;
+  }
+}
+
+/* 3. Asymmetric Bento Grid for Technology Services */
+.bento-services-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-6 { grid-column: span 6; }
+
+/* Interactive pointer-lit & subtly tilted service cards (desktop fine-pointer only) */
+.service-interactive-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-out-expo),
+              box-shadow 240ms var(--ease-standard),
+              border-color 240ms var(--ease-standard);
+}
+
+.service-interactive-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--px, 50%) var(--py, 50%),
+    rgba(23, 105, 224, 0.11),
+    transparent 65%
+  );
+  transition: opacity 240ms var(--ease-standard);
+}
+
+.service-interactive-card.is-dark::before {
+  background: radial-gradient(
+    360px circle at var(--px, 50%) var(--py, 50%),
+    rgba(0, 210, 255, 0.16),
+    transparent 65%
+  );
+}
+
+.service-interactive-card .service-icon-box {
+  transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-interactive-card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, -3px, 0);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(23, 105, 224, 0.35);
+  }
+
+  .service-interactive-card:hover::before {
+    opacity: 1;
+  }
+
+  .service-interactive-card:hover .service-icon-box {
+    transform: translate3d(0, -2px, 0) scale(1.06);
+  }
+}
+
+.service-interactive-card:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.16);
+}
+
+/* Product Showcase Layered Depth & NFC Signal Ripple */
+.product-dashboard-layered {
+  position: relative;
+  transition: transform 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-dashboard-layered:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 26px 50px -16px rgba(7, 26, 58, 0.38);
+  }
+}
+
+.nfc-pulse-shell {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+}
+
+.nfc-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(74, 222, 128, 0.65);
+  animation: ncgNfcRipple 2.2s var(--ease-out-expo) infinite;
+  pointer-events: none;
+}
+
+.nfc-pulse-ring.is-delayed {
+  animation-delay: 0.9s;
+}
+
+/* Interactive Technology Architecture Strip */
+.arch-flow-panel {
+  background: var(--color-navy-surface);
+  border: 1px solid #1E293B;
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.5rem;
+  color: #FFFFFF;
+}
+
+.arch-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  position: relative;
+}
+
+.arch-flow-node {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.65rem;
+  color: #CBD5E1;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out-expo),
+              border-color 200ms var(--ease-standard),
+              background-color 200ms var(--ease-standard);
+}
+
+.arch-flow-node:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(23, 105, 224, 0.14);
+}
+
+.arch-flow-node.is-selected {
+  border-color: #00D2FF;
+  background: rgba(0, 210, 255, 0.16);
+  color: #FFFFFF;
+  transform: translate3d(0, -2px, 0);
+}
+
+.arch-flow-node.is-connected {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(23, 105, 224, 0.12);
+}
+
+.tech-category-card {
+  transition: border-color 220ms var(--ease-standard),
+              box-shadow 220ms var(--ease-standard),
+              transform 220ms var(--ease-out-expo);
+}
+
+.tech-category-card.is-highlighted {
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 26px -10px rgba(23, 105, 224, 0.25);
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (max-width: 959px) {
+  .arch-flow-nodes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .arch-flow-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Compact AdmissionZen Animated Pipeline Strip */
+.mini-pipeline-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.mini-pipeline-step {
+  position: relative;
+  overflow: hidden;
+  padding: 0.42rem 0.35rem;
+  border-radius: 7px;
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.mini-pipeline-step.is-active {
+  border-color: #D97706;
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+@media (max-width: 560px) {
+  .mini-pipeline-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-interactive-card:hover,
+  .product-dashboard-layered:hover,
+  .arch-flow-node.is-selected,
+  .tech-category-card.is-highlighted {
+    transform: none !important;
+  }
+
+  .nfc-pulse-ring {
+    animation: none !important;
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bento-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-4,
+  .bento-span-6 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .bento-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 4. Product Showcase Split */
+.product-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (max-width: 979px) {
+  .product-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5. Progressive Animated Development Timeline (Horizontal Desktop / Vertical Mobile) */
+.process-timeline-wrap {
+  position: relative;
+}
+
+.process-timeline-track {
+  position: absolute;
+  top: 26px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: var(--border-color);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.process-timeline-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-out-expo);
+}
+
+.process-timeline-wrap.is-visible .process-timeline-progress {
+  transform: scaleX(1);
+}
+
+.process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 959px) {
+  .process-timeline-track {
+    display: none;
+  }
+
+  .process-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border-color);
+  }
+}
+
+/* 6. Categorized Tech Stack Grid */
+.tech-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 1023px) {
+  .tech-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .tech-categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 7. Corporate Multi-Column Footer */
+.corporate-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 959px) {
+  .corporate-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .corporate-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

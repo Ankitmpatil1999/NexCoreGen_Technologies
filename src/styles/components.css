@@ -1,0 +1,240 @@
+/* ==========================================================================
+   NexCoreGen Technologies — Shared UI Components & Card Design Patterns
+   ========================================================================== */
+
+/* Accessible Keyboard Focus Indicator */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.025em;
+  color: var(--color-navy);
+  line-height: var(--leading-tight);
+}
+
+/* Reusable Button Variants */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-button);
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              border-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ui-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-btn-primary {
+  background: var(--color-primary);
+  color: var(--text-on-dark);
+  box-shadow: 0 4px 12px rgba(23, 105, 224, 0.24);
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(23, 105, 224, 0.32);
+}
+
+.ui-btn-secondary {
+  background: var(--bg-white);
+  color: var(--color-navy);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-page);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.ui-btn-text {
+  background: transparent;
+  color: var(--color-primary);
+  padding: 0.25rem 0.1rem;
+  border-radius: var(--radius-xs);
+}
+
+.ui-btn-text:hover:not(:disabled) {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ui-btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--color-navy);
+  border: 1px solid var(--border-color);
+}
+
+.ui-btn-icon:hover:not(:disabled) {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-color: #BFDBFE;
+}
+
+/* ==========================================================================
+   6 Distinct Professional Card Design Patterns
+   ========================================================================== */
+
+/* 1. Minimal Corporate Service Card */
+.card-service {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+  box-shadow: var(--shadow-xs);
+}
+
+.card-service:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* 2. Bento-Grid Card */
+.card-bento {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard);
+}
+
+.card-bento:hover {
+  background: var(--bg-white);
+  border-color: #BFDBFE;
+}
+
+/* 3. Product Showcase Card */
+.card-product {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-2xl);
+  padding: clamp(1.35rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-card);
+}
+
+/* 4. Case Study Card */
+.card-case-study {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+
+.card-case-study:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+
+/* 5. Technical Capability Card */
+.card-capability {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+
+.card-capability:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* 6. Interactive Dashboard Preview Card (Dark Contrast) */
+.card-dashboard {
+  background: var(--color-navy-surface);
+  color: var(--text-on-dark);
+  border: 1px solid #1E293B;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Reusable Badges */
+.ui-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  color: var(--color-navy);
+  font-size: 0.82rem;
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--shadow-xs);
+}
+
+.ui-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Responsive Multi-Breakpoint Container Scale (360px -> 1920px) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+}

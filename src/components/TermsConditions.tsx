@@ -48,8 +48,8 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
           padding: '1rem 0'
         }}
       >
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={onBackToHome}
               className="btn btn-secondary"
@@ -109,9 +109,9 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
               Terms & Conditions
             </h1>
             <p style={{ color: 'var(--text-muted)', fontSize: '1.08rem', lineHeight: 1.6, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
-              Terms of Service and Master Services Agreement governing the access and usage of <strong>Nexcoregen Technologies</strong> software, SaaS products, and custom engineering services.
+              Terms of Service governing the access and usage of <strong>Nexcoregen Technologies</strong> websites, custom software engineering services, and platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong>, and <strong>AdmissionZen</strong>.
             </p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '1.5rem', fontSize: '0.85rem', color: 'var(--text-muted)', background: '#FFFFFF', padding: '0.5rem 1.25rem', borderRadius: '9999px', border: '1px solid var(--border-color)' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', background: '#FFFFFF', padding: '0.5rem 1.25rem', borderRadius: '9999px', border: '1px solid var(--border-color)' }}>
               <span>Effective Date: <strong>September 19, 2026</strong></span>
               <span>•</span>
               <span>Jurisdiction: <strong>Nagpur, Maharashtra, India</strong></span>
@@ -121,13 +121,12 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
       </div>
 
       {/* Main Content Layout */}
-      <div className="container" style={{ padding: '4rem 1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3.5rem', alignItems: 'flex-start' }}>
+      <div className="container" style={{ padding: 'clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 1.5rem)' }}>
+        <div className="legal-layout-grid">
           {/* Quick Table of Contents Sticky Sidebar */}
           <aside
+            className="legal-toc-aside"
             style={{
-              position: 'sticky',
-              top: '90px',
               background: '#FFFFFF',
               borderRadius: '16px',
               padding: '1.5rem',

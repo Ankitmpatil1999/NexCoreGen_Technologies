@@ -46,8 +46,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
           padding: '1rem 0'
         }}
       >
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={onBackToHome}
               className="btn btn-secondary"
@@ -119,13 +119,12 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
       </div>
 
       {/* Main Content Layout */}
-      <div className="container" style={{ padding: '4rem 1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3.5rem', alignItems: 'flex-start' }}>
+      <div className="container" style={{ padding: 'clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 1.5rem)' }}>
+        <div className="legal-layout-grid">
           {/* Quick Table of Contents Sidebar */}
           <aside
+            className="legal-toc-aside"
             style={{
-              position: 'sticky',
-              top: '90px',
               background: '#FFFFFF',
               borderRadius: '16px',
               padding: '1.5rem',
@@ -187,10 +186,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 1. Introduction & Overview
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Welcome to <strong>Nexcoregen Technologies</strong> ("Nexcoregen", "we", "our", or "us"), founded by <strong>Ankit Patil</strong> and headquartered in Nagpur, Maharashtra, India. We specialize in designing and engineering high-impact digital solutions, custom web and mobile applications, backend microservices, and specialized SaaS operating systems such as <strong>FitCore OS</strong> (Gym Management & Turnstile Access) and <strong>BhishiPe</strong>.
+                Welcome to <strong>Nexcoregen Technologies</strong> (&quot;Nexcoregen&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), founded by <strong>Ankit Patil</strong> and based in Nagpur, Maharashtra, India. We engineer custom web and mobile applications, backend systems, and SaaS platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong> (Gym Management &amp; Turnstile IoT), <strong>AdmissionZen</strong> (Student Admission CRM &amp; WhatsApp Outreach), and <strong>BhishiPe</strong>.
               </p>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                This Privacy Policy explains how we collect, store, process, and safeguard the information you provide when you interact with our website, utilize our SaaS platforms, or partner with us for bespoke development services. We adhere strictly to the applicable laws of India, including the <strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong> and the <strong>Information Technology Act, 2000</strong>.
+                This Privacy Policy explains how we collect, store, process, and safeguard information provided through our website contact and product demo forms, optional WhatsApp inquiries, third-party email delivery providers (such as Resend), and our software platforms. Our practices are designed to align with applicable Indian data protection laws, including the <strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong> and the <strong>Information Technology Act, 2000</strong>.
               </p>
             </section>
 
