@@ -15,7 +15,12 @@ import {
   PhoneCall,
   School,
   ChevronRight,
-  MessageCircle
+  MessageCircle,
+  Activity,
+  Lock,
+  Mail,
+  Clock,
+  BarChart3
 } from 'lucide-react';
 import { Logo } from './Logo';
 
@@ -26,6 +31,7 @@ interface CampusOnePageProps {
 
 export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) => {
   const [activeTab, setActiveTab] = useState<'architecture' | 'modules' | 'ledger' | 'compliance' | 'srs'>('architecture');
+  const [previewRole, setPreviewRole] = useState<'principal' | 'accounts' | 'iqac'>('principal');
 
   // Ledger Simulator State (Strictly in Paise)
   const [studentStrength, setStudentStrength] = useState<number>(3500);
@@ -101,7 +107,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       setFormSubmitted(true);
       try {
         window.open(waUrl, '_blank');
-      } catch (err) {
+      } catch {
         // popup fallback
       }
     }
@@ -173,7 +179,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
                       whiteSpace: 'nowrap'
                     }}
                   >
-                    Enterprise OS
+                    College ERP OS
                   </span>
                 </div>
                 <div className="co-hide-mobile" style={{ fontSize: '0.68rem', color: '#64748B', fontWeight: 600 }}>
@@ -183,7 +189,34 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <nav className="desktop-nav-links" style={{ display: 'none', alignItems: 'center', gap: '0.25rem' }}>
+            <a href="#erp-preview" className="nav-link-item" style={{ fontSize: '0.84rem' }}>Live ERP Console</a>
+            <a href="#erp-specs" className="nav-link-item" style={{ fontSize: '0.84rem' }}>20+ Modules</a>
+            <a href="#demo-request" className="nav-link-item" style={{ fontSize: '0.84rem' }}>Institutional Demo</a>
+          </nav>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <a
+              href="tel:+919209282289"
+              style={{
+                padding: '0.42rem 0.78rem',
+                fontSize: '0.78rem',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                color: '#0F172A',
+                background: '#F1F5F9',
+                border: '1px solid #CBD5E1',
+                textDecoration: 'none'
+              }}
+              title="Call for CampusOne College ERP Demo"
+            >
+              <PhoneCall size={14} color="#1D4ED8" />
+              <span className="co-hide-xs">+91 9209282289</span>
+            </a>
             <a
               href="#demo-request"
               className="btn btn-primary"
@@ -207,13 +240,13 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       {/* 2. HERO SECTION */}
       <section
         style={{
-          padding: 'clamp(3.5rem, 6vw, 5.5rem) 0 3.5rem 0',
-          background: 'radial-gradient(circle at 50% 0%, #EFF6FF 0%, #F8FAFC 80%)',
+          padding: 'clamp(3rem, 5.5vw, 4.75rem) 0 3.5rem 0',
+          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, #DBEAFE 0%, #F8FAFC 65%)',
           borderBottom: '1px solid #E2E8F0',
           textAlign: 'center'
         }}
       >
-        <div className="container" style={{ maxWidth: '960px' }}>
+        <div className="container" style={{ maxWidth: '1080px' }}>
           {/* Statutory Tag */}
           <div
             style={{
@@ -221,75 +254,292 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.4rem 1rem',
-              background: '#EFF6FF',
+              background: '#FFFFFF',
               border: '1px solid #BFDBFE',
               borderRadius: '999px',
-              fontSize: '0.8rem',
+              fontSize: '0.78rem',
               fontWeight: 800,
               color: '#1D4ED8',
-              marginBottom: '1.5rem',
-              letterSpacing: '0.04em'
+              marginBottom: '1.35rem',
+              letterSpacing: '0.04em',
+              boxShadow: '0 2px 10px rgba(29, 78, 216, 0.08)'
             }}
           >
-            <Shield size={14} color="#1D4ED8" /> AICTE • UGC • NBA • NAAC • NEP 2020 ACCREDITATION READY
+            <Shield size={14} color="#1D4ED8" /> COLLEGE ERP • AICTE • UGC • NBA • NAAC • NEP 2020 READY
           </div>
 
           <h1
             style={{
-              fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
+              fontSize: 'clamp(2.25rem, 4.6vw, 3.65rem)',
               fontWeight: 900,
-              lineHeight: 1.15,
+              lineHeight: 1.12,
               color: '#071A3A',
-              marginBottom: '1.25rem'
+              marginBottom: '1.2rem',
+              maxWidth: '940px',
+              marginLeft: 'auto',
+              marginRight: 'auto'
             }}
           >
-            Unified Smart Campus Operating System for{' '}
-            <span style={{ background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            Enterprise College ERP & Smart Campus OS for{' '}
+            <span style={{ background: 'linear-gradient(135deg, #1E40AF 0%, #2563EB 50%, #0284C7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               Engineering Colleges & Universities.
             </span>
           </h1>
 
-          <p style={{ fontSize: 'clamp(1rem, 2vw, 1.18rem)', color: '#475569', lineHeight: 1.65, maxWidth: '820px', margin: '0 auto 2.25rem auto' }}>
-            CampusOne Enterprise consolidates <strong>Academic ERP</strong>, <strong>Dual-Database Multi-Tenant Isolation</strong>, an <strong>Immutable 64-bit Paise Financial Ledger</strong>, <strong>Biometric/RFID IoT Turnstiles</strong>, and <strong>Automated NBA/NAAC Outcome-Based Accreditation</strong> into one battle-tested institutional platform.
+          <p style={{ fontSize: 'clamp(1rem, 1.9vw, 1.14rem)', color: '#475569', lineHeight: 1.65, maxWidth: '800px', margin: '0 auto 2rem auto' }}>
+            CampusOne Enterprise unifies <strong>Admissions-to-Alumni College ERP</strong>, <strong>Dual-Database Multi-Tenant Isolation</strong>, an <strong>Immutable 64-bit Paise Financial Ledger</strong>, <strong>Biometric/RFID IoT Turnstiles</strong>, and <strong>Automated NBA/NAAC Accreditation</strong> into one institutional platform.
           </p>
 
-          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '3rem' }}>
+          <div style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
             <a
               href="#demo-request"
               className="btn btn-primary"
               style={{
-                padding: '0.9rem 2rem',
-                fontSize: '1rem',
+                padding: '0.9rem 1.85rem',
+                fontSize: '0.96rem',
                 fontWeight: 700,
                 borderRadius: '10px',
-                boxShadow: '0 8px 24px rgba(29, 78, 216, 0.25)',
+                boxShadow: '0 8px 24px rgba(29, 78, 216, 0.28)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem'
               }}
             >
-              Schedule Campus Walkthrough <ArrowRight size={18} />
+              Book Live College ERP Demo <ArrowRight size={17} />
             </a>
 
             <a
-              href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20am%20interested%20in%20deploying%20CampusOne%20Enterprise%20for%20our%20Engineering%20College"
+              href="tel:+919209282289"
+              className="btn btn-secondary"
+              style={{
+                padding: '0.9rem 1.5rem',
+                fontSize: '0.96rem',
+                fontWeight: 700,
+                borderRadius: '10px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: '#071A3A',
+                borderColor: '#CBD5E1'
+              }}
+            >
+              <PhoneCall size={17} color="#1D4ED8" /> Call Demo Desk: +91 9209282289
+            </a>
+
+            <a
+              href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20would%20like%20a%20live%20demo%20of%20CampusOne%20College%20ERP%20for%20our%20institution."
               target="_blank"
               rel="noreferrer"
               className="btn"
               style={{
-                background: '#25D366',
+                background: '#16A34A',
                 color: '#fff',
-                padding: '0.9rem 1.8rem',
-                fontSize: '1rem',
+                padding: '0.9rem 1.5rem',
+                fontSize: '0.96rem',
                 fontWeight: 700,
                 borderRadius: '10px',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.5rem'
+                gap: '0.5rem',
+                boxShadow: '0 6px 18px rgba(22, 163, 74, 0.24)'
               }}
             >
-              <PhoneCall size={18} /> Direct Architect Line
+              <MessageCircle size={17} /> WhatsApp Demo
             </a>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap', fontSize: '0.8rem', color: '#64748B', fontWeight: 600, marginBottom: '2.75rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}><CheckCircle2 size={14} color="#16A34A" /> On-Premise or Dedicated Cloud</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}><CheckCircle2 size={14} color="#16A34A" /> DPDP Act 2023 Compliant</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}><CheckCircle2 size={14} color="#16A34A" /> Zero-Downtime Migration from Legacy ERP</span>
+          </div>
+
+          {/* LIVE INTERACTIVE COLLEGE ERP CONSOLE PREVIEW */}
+          <div
+            id="erp-preview"
+            style={{
+              background: '#0B132B',
+              borderRadius: '20px',
+              border: '1px solid #1E293B',
+              boxShadow: '0 28px 60px -15px rgba(7, 26, 58, 0.32)',
+              overflow: 'hidden',
+              marginBottom: '2.5rem',
+              textAlign: 'left'
+            }}
+          >
+            {/* Browser Top Chrome */}
+            <div style={{ background: '#0F172A', padding: '0.75rem 1.15rem', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '0.4rem' }}>
+                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#EF4444' }} />
+                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#F59E0B' }} />
+                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#22C55E' }} />
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', padding: '0.25rem 0.7rem', fontSize: '0.74rem', color: '#CBD5E1', fontFamily: 'var(--font-mono)' }}>
+                  <Lock size={11} color="#22C55E" /> erp.campusone.edu.in/console/{previewRole}
+                </div>
+              </div>
+
+              {/* Interactive Role Switcher */}
+              <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                {[
+                  { id: 'principal' as const, label: 'Principal / Dean' },
+                  { id: 'accounts' as const, label: 'Accounts & Fee Ledger' },
+                  { id: 'iqac' as const, label: 'NBA / NAAC IQAC' }
+                ].map((role) => (
+                  <button
+                    key={role.id}
+                    type="button"
+                    onClick={() => setPreviewRole(role.id)}
+                    style={{
+                      padding: '0.3rem 0.7rem',
+                      borderRadius: '6px',
+                      border: previewRole === role.id ? '1px solid #38BDF8' : '1px solid rgba(255,255,255,0.12)',
+                      background: previewRole === role.id ? 'rgba(56, 189, 248, 0.18)' : 'transparent',
+                      color: previewRole === role.id ? '#FFFFFF' : '#94A3B8',
+                      fontSize: '0.73rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    {role.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Dashboard Body */}
+            <div style={{ padding: 'clamp(1rem, 2.5vw, 1.75rem)', color: '#F8FAFC' }}>
+              {/* Top KPI Strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '0.9rem', marginBottom: '1.25rem' }}>
+                {previewRole === 'principal' && (
+                  <>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Active Students (AY 2026-27)</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#FFFFFF', margin: '0.2rem 0' }}>4,820</div>
+                      <div style={{ fontSize: '0.73rem', color: '#4ADE80', fontWeight: 600 }}>● 93.4% Biometric Attendance Today</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Tuition Reconciled (Paise Ledger)</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#38BDF8', margin: '0.2rem 0' }}>₹14.62 Cr</div>
+                      <div style={{ fontSize: '0.73rem', color: '#93C5FD', fontWeight: 600 }}>0.00 Paise Audit Variance</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>NBA CO-PO Attainment</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#C084FC', margin: '0.2rem 0' }}>84.6%</div>
+                      <div style={{ fontSize: '0.73rem', color: '#D8B4FE', fontWeight: 600 }}>6 Accredited B.Tech Programs</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Campus IoT Turnstiles</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#4ADE80', margin: '0.2rem 0' }}>12 / 12</div>
+                      <div style={{ fontSize: '0.73rem', color: '#94A3B8', fontWeight: 600 }}>Avg Gate Unlock: 158ms</div>
+                    </div>
+                  </>
+                )}
+
+                {previewRole === 'accounts' && (
+                  <>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Today's Fee Receipts</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#4ADE80', margin: '0.2rem 0' }}>₹18,45,000</div>
+                      <div style={{ fontSize: '0.73rem', color: '#86EFAC', fontWeight: 600 }}>UPI + NEFT Auto-Reconciled</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Govt Scholarship / TFW Queue</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#FBBF24', margin: '0.2rem 0' }}>612 Claims</div>
+                      <div style={{ fontSize: '0.73rem', color: '#FDE68A', fontWeight: 600 }}>MahaDBT / NSP Mapped</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Hostel & Mess Rebates</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#38BDF8', margin: '0.2rem 0' }}>₹2,14,800</div>
+                      <div style={{ fontSize: '0.73rem', color: '#93C5FD', fontWeight: 600 }}>Auto-credited on Leave Approval</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Double-Entry Integrity</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#4ADE80', margin: '0.2rem 0' }}>100% BALANCED</div>
+                      <div style={{ fontSize: '0.73rem', color: '#94A3B8', fontWeight: 600 }}>64-bit BIGINT Paise Vouchers</div>
+                    </div>
+                  </>
+                )}
+
+                {previewRole === 'iqac' && (
+                  <>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>NAAC SSR Readiness</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#4ADE80', margin: '0.2rem 0' }}>96.2%</div>
+                      <div style={{ fontSize: '0.73rem', color: '#86EFAC', fontWeight: 600 }}>7 Criteria QnM Evidence Hashed</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>CO-PO Direct Attainment</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#38BDF8', margin: '0.2rem 0' }}>2.74 / 3.0</div>
+                      <div style={{ fontSize: '0.73rem', color: '#93C5FD', fontWeight: 600 }}>Bloom's Taxonomy Auto-Tagged</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>NEP 2020 ABC Credits</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#C084FC', margin: '0.2rem 0' }}>4,791 Synced</div>
+                      <div style={{ fontSize: '0.73rem', color: '#D8B4FE', fontWeight: 600 }}>DigiLocker NAD Verified</div>
+                    </div>
+                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Faculty PBAS / API Score</div>
+                      <div style={{ fontSize: '1.65rem', fontWeight: 900, color: '#FBBF24', margin: '0.2rem 0' }}>218 Scopus</div>
+                      <div style={{ fontSize: '0.73rem', color: '#FDE68A', fontWeight: 600 }}>Publications & Patents Indexed</div>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Lower Split: Live Telemetry & Schema Isolation Indicator */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.9rem' }}>
+                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#E2E8F0', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <Activity size={15} color="#38BDF8" /> Live Institutional Activity Stream
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.76rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', padding: '0.45rem 0.65rem', background: 'rgba(34,197,94,0.08)', borderRadius: '6px', borderLeft: '3px solid #22C55E', flexWrap: 'wrap' }}>
+                      <span><strong>Exam Cell:</strong> Sem-VI Hall Tickets Generated (Fee-Cleared)</span>
+                      <span style={{ color: '#4ADE80', fontWeight: 700 }}>1,140 QR Issued</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', padding: '0.45rem 0.65rem', background: 'rgba(56,189,248,0.08)', borderRadius: '6px', borderLeft: '3px solid #38BDF8', flexWrap: 'wrap' }}>
+                      <span><strong>TPO Drive:</strong> TCS / Infosys Eligibility Filter Executed</span>
+                      <span style={{ color: '#38BDF8', fontWeight: 700 }}>342 Shortlisted</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', padding: '0.45rem 0.65rem', background: 'rgba(250,204,21,0.08)', borderRadius: '6px', borderLeft: '3px solid #FACC15', flexWrap: 'wrap' }}>
+                      <span><strong>Main Gate IoT:</strong> RFID Turnstile Batch Sync</span>
+                      <span style={{ color: '#FDE047', fontWeight: 700 }}>154ms Avg</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '1rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#E2E8F0', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <BarChart3 size={15} color="#C084FC" /> Active Tenant Health & Compliance
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.76rem', color: '#CBD5E1' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>Physical Tenant Schema</span>
+                        <code style={{ color: '#4ADE80' }}>campusone_cug (Isolated)</code>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>Outbox Notification Queue</span>
+                        <span style={{ color: '#38BDF8', fontWeight: 700 }}>0 Pending • 99.98% SLA</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span>Statutory Audit Trail</span>
+                        <span style={{ color: '#FDE047', fontWeight: 700 }}>SHA-256 Immutable</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ marginTop: '0.85rem', paddingTop: '0.65rem', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <span style={{ fontSize: '0.74rem', color: '#94A3B8' }}>Want to see this live with your college data?</span>
+                    <a href="tel:+919209282289" style={{ fontSize: '0.76rem', fontWeight: 800, color: '#38BDF8', textDecoration: 'none' }}>
+                      Call +91 9209282289 →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* 4 Architectural Metrics */}
@@ -347,7 +597,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       </section>
 
       {/* 3. INTERACTIVE TABBED SPECIFICATION EXPLORER */}
-      <section style={{ padding: '4.5rem 0', background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
+      <section id="erp-specs" style={{ padding: '4.5rem 0', background: '#FFFFFF', borderBottom: '1px solid #E2E8F0' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <div style={{ color: '#1D4ED8', fontWeight: 800, fontSize: '0.82rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
@@ -380,11 +630,11 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
             aria-label="CampusOne System Capabilities"
           >
             {[
-              { id: 'architecture', label: '1. Architecture & Dual-DB', icon: Layers },
-              { id: 'modules', label: '2. 20+ Production Modules', icon: School },
-              { id: 'ledger', label: '3. Zero-Leakage Paise Ledger', icon: Calculator },
-              { id: 'compliance', label: '4. NBA, NAAC & AICTE', icon: Award },
-              { id: 'srs', label: '5. IEEE SRS Documentation', icon: FileText }
+              { id: 'architecture' as const, label: '1. Architecture & Dual-DB', icon: Layers },
+              { id: 'modules' as const, label: '2. 20+ Production Modules', icon: School },
+              { id: 'ledger' as const, label: '3. Zero-Leakage Paise Ledger', icon: Calculator },
+              { id: 'compliance' as const, label: '4. NBA, NAAC & AICTE', icon: Award },
+              { id: 'srs' as const, label: '5. IEEE SRS Documentation', icon: FileText }
             ].map((tab) => {
               const Icon = tab.icon;
               const isSelected = activeTab === tab.id;
@@ -396,7 +646,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
                   id={`tab-${tab.id}`}
                   aria-selected={isSelected}
                   aria-controls={`panel-${tab.id}`}
-                  onClick={() => setActiveTab(tab.id as any)}
+                  onClick={() => setActiveTab(tab.id)}
                   style={{
                     position: 'relative',
                     padding: '0.65rem 1rem',
@@ -906,29 +1156,114 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       </section>
 
       {/* 4. INSTITUTIONAL ONBOARDING & DEMO REQUEST */}
-      <section id="demo-request" style={{ padding: '5rem 0', background: '#F8FAFC' }}>
-        <div className="container" style={{ maxWidth: '800px' }}>
+      <section id="demo-request" style={{ padding: 'clamp(3.5rem, 6vw, 5.5rem) 0', background: '#F8FAFC' }}>
+        <div className="container" style={{ maxWidth: '1100px' }}>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
             <div style={{ color: '#1D4ED8', fontWeight: 800, fontSize: '0.82rem', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              • INSTITUTIONAL PARTNERSHIP
+              • INSTITUTIONAL PARTNERSHIP & LIVE DEMO
             </div>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.8rem)', color: '#071A3A', fontWeight: 800 }}>
-              Deploy CampusOne Enterprise at Your Institution
+            <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', color: '#071A3A', fontWeight: 900 }}>
+              Deploy CampusOne College ERP at Your Institution
             </h2>
-            <p style={{ color: '#64748B', fontSize: '1rem', marginTop: '0.4rem' }}>
-              Schedule an executive consultation with our Lead Systems Architect. Tailored for Deans, Principals, Registrars, and IT Directors.
+            <p style={{ color: '#64748B', fontSize: '1rem', marginTop: '0.5rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto' }}>
+              Schedule a 45-minute executive demo with our Lead Systems Architect. Tailored for Deans, Principals, Registrars, Trustees, and IT Directors.
             </p>
           </div>
 
-          <div
-            style={{
-              background: '#FFFFFF',
-              borderRadius: '20px',
-              padding: 'clamp(1.5rem, 4vw, 2.5rem)',
-              border: '1px solid #E2E8F0',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.06)'
-            }}
-          >
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))', gap: '1.75rem', alignItems: 'stretch' }}>
+            {/* Left Column: Direct Demo Hotline Card */}
+            <div
+              style={{
+                background: 'linear-gradient(160deg, #071A3A 0%, #0F295C 100%)',
+                borderRadius: '20px',
+                padding: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+                color: '#FFFFFF',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                boxShadow: '0 20px 45px rgba(7, 26, 58, 0.18)',
+                border: '1px solid rgba(255,255,255,0.1)'
+              }}
+            >
+              <div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.3rem 0.75rem', borderRadius: '999px', background: 'rgba(56, 189, 248, 0.16)', color: '#38BDF8', fontSize: '0.74rem', fontWeight: 800, marginBottom: '1rem' }}>
+                  <Clock size={13} /> DIRECT DEMO HOTLINE • FAST RESPONSE
+                </div>
+
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.6rem', lineHeight: 1.25 }}>
+                  Speak Directly with the Architect Desk
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                  Skip generic sales calls. Call or WhatsApp directly to schedule an on-campus or online walkthrough of CampusOne College ERP.
+                </p>
+
+                {/* Direct Contact Number Box */}
+                <div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '14px', padding: '1.1rem', marginBottom: '1.25rem' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.35rem' }}>
+                    Direct Call & WhatsApp (Demo Booking)
+                  </div>
+                  <a
+                    href="tel:+919209282289"
+                    style={{ fontSize: 'clamp(1.35rem, 3vw, 1.65rem)', fontWeight: 900, color: '#FFFFFF', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', letterSpacing: '0.01em' }}
+                  >
+                    <PhoneCall size={22} color="#38BDF8" /> +91 9209282289
+                  </a>
+                  <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.9rem' }}>
+                    <a
+                      href="tel:+919209282289"
+                      className="btn"
+                      style={{ background: '#1D4ED8', color: '#FFFFFF', padding: '0.55rem 1rem', fontSize: '0.82rem', borderRadius: '8px', flex: 1, minWidth: '120px' }}
+                    >
+                      <PhoneCall size={15} /> Call Now
+                    </a>
+                    <a
+                      href="https://wa.me/919209282289?text=Hello%20Ankit,%20please%20schedule%20a%20CampusOne%20College%20ERP%20Demo%20for%20our%20college."
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn"
+                      style={{ background: '#25D366', color: '#FFFFFF', padding: '0.55rem 1rem', fontSize: '0.82rem', borderRadius: '8px', flex: 1, minWidth: '120px' }}
+                    >
+                      <MessageCircle size={15} /> WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                {/* What's covered */}
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#93C5FD', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.65rem' }}>
+                  Included in Your 45-Min Live Demo:
+                </div>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.84rem', color: '#E2E8F0' }}>
+                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <CheckCircle2 size={16} color="#4ADE80" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>Complete College ERP flow (Admissions, Attendance, Exam Cell & Hall Tickets)</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <CheckCircle2 size={16} color="#4ADE80" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>64-bit Paise Fee Ledger, Scholarship & Hostel Mess Rebate audit demo</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <CheckCircle2 size={16} color="#4ADE80" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>One-click NBA CO-PO Matrices & NAAC SSR / AQAR report compilation</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', color: '#94A3B8' }}>
+                <Mail size={15} color="#38BDF8" />
+                <span>nexcoregen@ankitpatil1999.online</span>
+              </div>
+            </div>
+
+            {/* Right Column: Institutional Form */}
+            <div
+              style={{
+                background: '#FFFFFF',
+                borderRadius: '20px',
+                padding: 'clamp(1.5rem, 3.5vw, 2.25rem)',
+                border: '1px solid #E2E8F0',
+                boxShadow: '0 12px 36px rgba(0,0,0,0.06)'
+              }}
+            >
             {formSubmitted ? (
               <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: '#DCFCE7', color: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
@@ -1113,6 +1448,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
                 </button>
               </form>
             )}
+            </div>
           </div>
         </div>
       </section>
@@ -1121,16 +1457,31 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       <footer style={{ background: '#071A3A', color: '#94A3B8', padding: '3.5rem 0 2rem 0', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
               <Logo variant="dark" size="sm" />
-              <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1rem' }}>CampusOne Enterprise</span>
+              <span style={{ color: '#FFFFFF', fontWeight: 800, fontSize: '1rem' }}>CampusOne College ERP</span>
             </div>
-            <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+            <div style={{ fontSize: '0.82rem', color: '#CBD5E1', marginBottom: '0.35rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <a href="tel:+919209282289" style={{ color: '#38BDF8', textDecoration: 'none', fontWeight: 700 }}>
+                📞 Demo Desk: +91 9209282289
+              </a>
+              <a href="https://wa.me/919209282289" target="_blank" rel="noreferrer" style={{ color: '#4ADE80', textDecoration: 'none', fontWeight: 700 }}>
+                💬 WhatsApp Support
+              </a>
+            </div>
+            <div style={{ fontSize: '0.78rem', color: '#64748B' }}>
               Corporate Technology Provider: NexCoreGen Technology Pvt Ltd. All Rights Reserved © 2026.
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <a
+              href="tel:+919209282289"
+              className="btn btn-primary"
+              style={{ fontSize: '0.82rem', padding: '0.45rem 0.95rem', borderRadius: '6px' }}
+            >
+              <PhoneCall size={14} /> Call +91 9209282289
+            </a>
             <button
               type="button"
               onClick={onBackToHome}
@@ -1147,6 +1498,9 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       <style>{`
         @media (max-width: 640px) {
           .co-hide-mobile { display: none !important; }
+        }
+        @media (max-width: 440px) {
+          .co-hide-xs { display: none !important; }
         }
       `}</style>
     </div>

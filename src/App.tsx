@@ -1231,34 +1231,42 @@ export function App() {
                 letterSpacing: '0.04em'
               }}
             >
-              • FLAGSHIP HIGHER EDUCATION OS
+              • FLAGSHIP COLLEGE ERP & HIGHER EDUCATION OS
             </div>
 
             <h2 style={{ fontSize: 'clamp(2.4rem, 4.5vw, 3.4rem)', color: 'var(--color-navy)', marginBottom: '0.75rem', fontWeight: 900 }}>
-              CampusOne <span style={{ color: '#1D4ED8' }}>— Unified Smart Campus Operating System</span>
+              CampusOne <span style={{ color: '#1D4ED8' }}>— Unified College ERP & Smart Campus OS</span>
             </h2>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.6, marginBottom: '2rem' }}>
-              Engineered by NexCoreGen for Indian Engineering Colleges & Universities. Unifies <strong>Academic ERP</strong>, <strong>Dual-DB Multi-Tenancy</strong>, an <strong>Immutable 64-bit Paise Financial Ledger</strong>, <strong>Biometric/RFID IoT Turnstiles</strong>, and <strong>Automated NBA/NAAC Outcome-Based Accreditation</strong> into one resilient platform.
+              Engineered by NexCoreGen for Indian Engineering Colleges & Universities. Unifies <strong>Complete College ERP</strong>, <strong>Dual-DB Multi-Tenancy</strong>, an <strong>Immutable 64-bit Paise Financial Ledger</strong>, <strong>Biometric/RFID IoT Turnstiles</strong>, and <strong>Automated NBA/NAAC Outcome-Based Accreditation</strong> into one resilient platform.
             </p>
 
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => navigateTo('campusone')}
                 className="btn"
-                style={{ background: '#1D4ED8', color: '#fff', padding: '0.85rem 1.8rem', borderRadius: '10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 6px 20px rgba(29, 78, 216, 0.25)' }}
+                style={{ background: '#1D4ED8', color: '#fff', padding: '0.85rem 1.65rem', borderRadius: '10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.5rem', boxShadow: '0 6px 20px rgba(29, 78, 216, 0.25)' }}
               >
-                Explore CampusOne Enterprise Page →
+                Explore College ERP Live Console →
               </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('campusone')}
+              <a
+                href="tel:+919209282289"
                 className="btn btn-secondary"
-                style={{ padding: '0.85rem 1.8rem', borderRadius: '10px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                style={{ padding: '0.85rem 1.45rem', borderRadius: '10px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontWeight: 700 }}
               >
-                <Calculator size={16} color="#1D4ED8" /> Test 64-bit Paise Ledger Simulator
-              </button>
+                <Phone size={16} color="#1D4ED8" /> Demo Call: +91 9209282289
+              </a>
+              <a
+                href="https://wa.me/919209282289?text=Hello%20Ankit,%20I%20want%20to%20schedule%20a%20live%20demo%20of%20CampusOne%20College%20ERP."
+                target="_blank"
+                rel="noreferrer"
+                className="btn"
+                style={{ background: '#16A34A', color: '#fff', padding: '0.85rem 1.45rem', borderRadius: '10px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+              >
+                <MessageCircle size={16} /> WhatsApp Demo
+              </a>
             </div>
           </div>
 
