@@ -60,7 +60,7 @@ export const ProductHeader: React.FC<ProductHeaderProps> = ({
               {icon}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.98rem', color: 'var(--color-navy)' }}>
+              <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '0.98rem', color: '#F8FAFC' }}>
                 {productName}
               </span>
               <span

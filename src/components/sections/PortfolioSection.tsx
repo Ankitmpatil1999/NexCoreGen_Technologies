@@ -144,10 +144,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     }}
                   >
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      <strong style={{ color: 'var(--color-navy)' }}>Challenge:</strong> {proj.problem}
+                      <strong style={{ color: '#F8FAFC' }}>Challenge:</strong> {proj.problem}
                     </div>
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      <strong style={{ color: 'var(--color-primary)' }}>Solution:</strong> {proj.solution}
+                      <strong style={{ color: '#38BDF8' }}>Solution:</strong> {proj.solution}
                     </div>
                   </div>
 
@@ -155,18 +155,18 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   {proj.id === 'admissionzen' && (
                     <div
                       style={{
-                        background: '#FFFBEB',
-                        border: '1px solid #FDE68A',
+                        background: 'rgba(245, 158, 11, 0.08)',
+                        border: '1px solid rgba(245, 158, 11, 0.28)',
                         borderRadius: 'var(--radius-md)',
                         padding: '0.85rem',
                         marginBottom: '1.15rem',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.55rem', flexWrap: 'wrap', gap: '0.35rem' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#92400E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#FCD34D', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                           Interactive Admission Workflow Preview
                         </span>
-                        <span style={{ fontSize: '0.67rem', color: '#B45309' }}>Illustrative Stages</span>
+                        <span style={{ fontSize: '0.67rem', color: '#FBBF24' }}>Illustrative Stages</span>
                       </div>
                       <div className="mini-pipeline-strip" role="tablist" aria-label="AdmissionZen workflow stages">
                         {ADMISSION_PIPELINE_PREVIEW.map((stage, idx) => (
@@ -185,7 +185,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       <div
                         key={activePipelineIdx}
                         className="motion-tab-panel"
-                        style={{ fontSize: '0.76rem', color: '#78350F', lineHeight: 1.45 }}
+                        style={{ fontSize: '0.76rem', color: '#FDE68A', lineHeight: 1.45 }}
                       >
                         {ADMISSION_PIPELINE_PREVIEW[activePipelineIdx].detail}
                       </div>
@@ -258,7 +258,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
         {/* Compact Flagship Product Case Study Links (no duplicate product showcase) */}
         <div
           style={{
-            background: '#FFFFFF',
+            background: 'var(--bg-card)',
             border: '1px solid var(--border-color)',
             borderRadius: 'var(--radius-lg)',
             padding: '1.15rem 1.4rem',

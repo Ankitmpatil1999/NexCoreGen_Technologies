@@ -135,16 +135,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 className={`card-service service-interactive-card ${isFeaturedDark ? 'is-dark' : ''} ${spanClass}`}
                 style={{
                   background: isFeaturedDark
-                    ? 'var(--color-navy)'
+                    ? 'linear-gradient(155deg, rgba(79, 70, 229, 0.22) 0%, #12121E 100%)'
                     : isSoftTint
-                    ? 'var(--color-primary-light)'
-                    : 'var(--bg-white)',
+                    ? 'rgba(139, 92, 246, 0.1)'
+                    : 'var(--bg-card)',
                   borderColor: isFeaturedDark
-                    ? '#1E293B'
+                    ? 'rgba(139, 92, 246, 0.42)'
                     : isSoftTint
-                    ? '#BFDBFE'
+                    ? 'rgba(139, 92, 246, 0.28)'
                     : 'var(--border-color)',
-                  color: isFeaturedDark ? '#FFFFFF' : 'var(--text-dark)',
+                  color: '#F8FAFC',
                   justifyContent: 'space-between',
                 }}
               >
@@ -157,9 +157,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                         height: '44px',
                         borderRadius: 'var(--radius-md)',
                         background: isFeaturedDark
-                          ? 'rgba(0, 210, 255, 0.12)'
+                          ? 'rgba(0, 210, 255, 0.14)'
                           : isSoftTint
-                          ? '#FFFFFF'
+                          ? 'rgba(59, 130, 246, 0.2)'
                           : 'var(--color-primary-light)',
                         display: 'flex',
                         alignItems: 'center',

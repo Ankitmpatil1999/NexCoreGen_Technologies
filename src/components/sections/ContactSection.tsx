@@ -318,7 +318,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <div
             id="contact-form"
             style={{
-              background: '#FFFFFF',
+              background: 'var(--bg-card)',
               borderRadius: 'var(--radius-xl)',
               padding: 'clamp(1.65rem, 3.8vw, 2.5rem)',
               border: '1px solid var(--border-color)',

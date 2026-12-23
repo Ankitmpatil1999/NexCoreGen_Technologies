@@ -189,37 +189,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                padding: '0.35rem 0.9rem',
+                padding: '0.38rem 0.95rem',
                 borderRadius: 'var(--radius-pill)',
-                background: '#FFFFFF',
-                border: '1px solid var(--border-color)',
-                color: 'var(--color-primary)',
+                background: 'rgba(15, 27, 52, 0.88)',
+                border: '1px solid rgba(59, 130, 246, 0.35)',
+                color: '#38BDF8',
                 fontSize: 'var(--text-label)',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
                 textTransform: 'uppercase',
                 marginBottom: '1.25rem',
-                boxShadow: 'var(--shadow-xs)',
+                boxShadow: '0 4px 18px rgba(37, 99, 235, 0.22)',
               }}
             >
-              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--color-primary)' }} />
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#00D2FF' }} />
               Software Products &amp; Custom Engineering
             </div>
 
             <h1
               className="motion-slide-up motion-stagger-1"
               style={{
-                fontSize: 'clamp(2.35rem, 4.4vw, 3.75rem)',
+                fontSize: 'clamp(2.4rem, 4.4vw, 3.85rem)',
                 fontWeight: 700,
                 lineHeight: 1.08,
-                color: 'var(--color-navy)',
+                color: '#F8FAFC',
                 marginBottom: '1.25rem',
                 letterSpacing: '-0.03em',
               }}
             >
               Engineering Technology.
               <br />
-              <span style={{ color: 'var(--color-primary)' }}>Building What&apos;s Next.</span>
+              <span className="gradient-title-blue">Building What&apos;s Next.</span>
             </h1>
 
             <p

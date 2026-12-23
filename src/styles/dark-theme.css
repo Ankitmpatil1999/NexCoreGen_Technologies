@@ -1,0 +1,261 @@
+/* ==========================================================================
+   NexCoreGen Technologies — Deep Charcoal & Soft Violet/Indigo Aurora Theme
+   Modern AI / Linear Aesthetic (Zero Grid Lines, Smooth Aurora Depth)
+   ========================================================================== */
+
+html,
+body {
+  background-color: #09090E;
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #F8FAFC !important;
+}
+
+/* Sticky Corporate & Product Headers */
+.site-header {
+  background: rgba(9, 9, 14, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.site-header.is-scrolled {
+  background: rgba(9, 9, 14, 0.94);
+  border-bottom-color: rgba(139, 92, 246, 0.22);
+  box-shadow: 0 10px 32px -8px rgba(0, 0, 0, 0.72);
+}
+
+.product-sticky-header {
+  background: rgba(9, 9, 14, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Navigation Links & Active Pills */
+.nav-link-item {
+  color: #B4B4C7;
+}
+
+.nav-link-item:hover {
+  color: #FFFFFF !important;
+  background-color: rgba(139, 92, 246, 0.14);
+}
+
+.nav-link-item.is-active {
+  color: #FFFFFF !important;
+  background-color: rgba(139, 92, 246, 0.18);
+}
+
+.nav-link-item.is-active::after {
+  background: linear-gradient(90deg, #818CF8, #C084FC);
+}
+
+.dropdown-item-hover:hover {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
+
+/* Deep Charcoal + Soft Violet/Indigo Aurora Hero (NO Grid Lines) */
+.hero-surface {
+  background-color: #09090E;
+  background-image:
+    radial-gradient(ellipse 64% 52% at 76% 18%, rgba(124, 58, 237, 0.22) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 48% at 22% 12%, rgba(79, 70, 229, 0.18) 0%, transparent 64%),
+    radial-gradient(ellipse 46% 42% at 50% 92%, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+  background-size: 100% 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-visual-card {
+  background: linear-gradient(155deg, rgba(22, 22, 36, 0.96) 0%, rgba(12, 12, 20, 0.98) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.26);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.78), 0 0 48px -16px rgba(124, 58, 237, 0.22);
+}
+
+/* Product Hero Soft Aurora (NO Grid Lines) */
+.product-hero-section {
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(124, 58, 237, 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(79, 70, 229, 0.14) 0%, transparent 65%),
+    #09090E !important;
+  background-size: 100% 100% !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Elevated Charcoal Glass Cards */
+.card-service,
+.card-bento,
+.card-product,
+.card-case-study,
+.card-capability,
+.saas-card,
+.tech-card-sabado {
+  background: #12121D;
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #E4E4F0;
+}
+
+.card-service:hover,
+.card-bento:hover,
+.card-case-study:hover {
+  background: #171726;
+  border-color: rgba(139, 92, 246, 0.38);
+  box-shadow: 0 20px 44px -14px rgba(124, 58, 237, 0.22);
+}
+
+.card-dashboard {
+  background: linear-gradient(160deg, #141422 0%, #0C0C15 100%);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.68);
+}
+
+/* Primary Indigo/Violet & Secondary Glass Buttons */
+.ui-btn-primary {
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 22px -4px rgba(99, 102, 241, 0.5);
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+  box-shadow: 0 10px 28px -4px rgba(124, 58, 237, 0.62);
+}
+
+.ui-btn-secondary,
+.btn-secondary {
+  background: rgba(24, 24, 38, 0.85);
+  color: #F4F4FA;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ui-btn-secondary:hover:not(:disabled),
+.btn-secondary:hover {
+  background: rgba(34, 34, 54, 0.95);
+  border-color: rgba(139, 92, 246, 0.45);
+  color: #FFFFFF;
+}
+
+.ui-btn-text {
+  color: #A5B4FC;
+}
+
+.ui-btn-text:hover {
+  color: #C7D2FE;
+}
+
+/* Badges & Tabs */
+.ui-tech-badge {
+  background: rgba(24, 24, 38, 0.9) !important;
+  color: #D4D4E4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.product-pill-tab {
+  background: #12121D;
+  color: #C4C4D6;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.product-pill-tab:hover {
+  border-color: rgba(139, 92, 246, 0.48);
+  color: #FFFFFF;
+}
+
+/* Form Controls */
+input:not([type='checkbox']):not([type='radio']):not([type='range']),
+select,
+textarea {
+  background-color: #0D0D16 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #71718A !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #818CF8 !important;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22) !important;
+  outline: none;
+}
+
+label {
+  color: #D4D4E4 !important;
+}
+
+/* Mobile Drawer & Modals */
+.mobile-drawer {
+  background: #0D0D16;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+}
+
+.modal-overlay {
+  background: rgba(5, 5, 10, 0.82);
+}
+
+/* Animated Bespoke Dark Tech Artwork Frame */
+.dark-art-frame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: #09090E;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.78), 0 0 44px -12px rgba(124, 58, 237, 0.32);
+}
+
+.dark-art-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1.01);
+  animation: darkArtFloat 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.dark-art-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 25%,
+    rgba(167, 139, 250, 0.1) 48%,
+    rgba(99, 102, 241, 0.12) 52%,
+    transparent 75%
+  );
+  animation: darkArtSheen 7s ease-in-out infinite;
+}
+
+@keyframes darkArtFloat {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes darkArtSheen {
+  0% {
+    transform: translate3d(-65%, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(65%, 0, 0);
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-art-img,
+  .dark-art-sheen {
+    animation: none !important;
+    transform: none !important;
+  }
+}

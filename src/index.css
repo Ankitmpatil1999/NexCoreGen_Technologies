@@ -80,20 +80,20 @@ p, span, a, code, pre, h1, h2, h3, h4, h5, h6 {
   word-break: break-word;
 }
 
-/* Layout Containers */
+/* Layout Containers — Full-Width Responsive (eliminates wasted side whitespace) */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(1rem, 3.5vw, 1.5rem);
-  padding-right: clamp(1rem, 3.5vw, 1.5rem);
+  padding-left: clamp(1rem, 2.6vw, 2.25rem);
+  padding-right: clamp(1rem, 2.6vw, 2.25rem);
 }
 
 @media (max-width: 768px) {
   .container {
-    padding-left: 1.15rem;
-    padding-right: 1.15rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 

@@ -493,31 +493,31 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
             </div>
 
             <div className="product-three-col">
-              <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#15803D', textTransform: 'uppercase' }}>
+              <div style={{ background: 'rgba(34, 197, 94, 0.1)', border: '1px solid rgba(34, 197, 94, 0.3)', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#86EFAC', textTransform: 'uppercase' }}>
                   Est. Monthly Recovery
                 </div>
-                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#166534', margin: '0.25rem 0' }}>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#4ADE80', margin: '0.25rem 0' }}>
                   ₹{estimatedMonthlyRecovery.toLocaleString('en-IN')}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: '#15803D' }}>Illustrative ({estimatedLeakagePercent}% assumption)</div>
+                <div style={{ fontSize: '0.74rem', color: '#86EFAC' }}>Illustrative ({estimatedLeakagePercent}% assumption)</div>
               </div>
 
-              <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#1E40AF', textTransform: 'uppercase' }}>
+              <div style={{ background: 'rgba(59, 130, 246, 0.12)', border: '1px solid rgba(59, 130, 246, 0.32)', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#93C5FD', textTransform: 'uppercase' }}>
                   Est. Annual Impact
                 </div>
-                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#1D4ED8', margin: '0.25rem 0' }}>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#38BDF8', margin: '0.25rem 0' }}>
                   ₹{estimatedAnnualRecovery.toLocaleString('en-IN')}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: '#1E40AF' }}>12-month illustrative projection</div>
+                <div style={{ fontSize: '0.74rem', color: '#93C5FD' }}>12-month illustrative projection</div>
               </div>
 
               <div style={{ background: 'var(--bg-page)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.25rem', textAlign: 'center' }}>
                 <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
                   Est. Admin Time Saved
                 </div>
-                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--color-navy)', margin: '0.25rem 0' }}>
+                <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F8FAFC', margin: '0.25rem 0' }}>
                   {estimatedHoursSaved} hrs/mo
                 </div>
                 <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Automated reminders &amp; check-in</div>
@@ -557,8 +557,8 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, color: tier.featured ? '#15803D' : 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.45rem' }}>
                     {tier.category}
                   </div>
-                  <h3 style={{ fontSize: '1.35rem', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>{tier.name}</h3>
-                  <div style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--color-navy)', marginBottom: '0.25rem' }}>
+                  <h3 style={{ fontSize: '1.35rem', color: '#F8FAFC', marginBottom: '0.45rem' }}>{tier.name}</h3>
+                  <div style={{ fontSize: '1.85rem', fontWeight: 800, color: '#F8FAFC', marginBottom: '0.25rem' }}>
                     {tier.price}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>{tier.billing}</div>
@@ -610,7 +610,7 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
             </p>
           </div>
 
-          <div style={{ background: '#FFFFFF', borderRadius: 'var(--radius-xl)', padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-card)' }}>
+          <div style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius-xl)', padding: 'clamp(1.5rem, 3.5vw, 2.25rem)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-card)' }}>
             {demoSubmitted ? (
               <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
                 <CheckCircle2 size={42} color="#16A34A" style={{ margin: '0 auto 0.75rem auto' }} />

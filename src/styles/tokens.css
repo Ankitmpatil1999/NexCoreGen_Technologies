@@ -1,46 +1,46 @@
 /* ==========================================================================
-   NexCoreGen Technologies — Centralized Design System Tokens
+   NexCoreGen Technologies — Dark Obsidian & Electric Blue Design Tokens
    ========================================================================== */
 
 :root {
   /* 1. Brand & Semantic Colours */
-  --color-navy: #071A3A;
-  --color-navy-light: #0A2552;
-  --color-navy-surface: #0B132B;
-  --color-primary: #1769E0;
-  --color-primary-hover: #1255B8;
-  --color-primary-light: #EFF6FF;
-  --color-accent: #00D2FF;
+  --color-navy: #0D0D16;
+  --color-navy-light: #161626;
+  --color-navy-surface: #11111B;
+  --color-primary: #6366F1;
+  --color-primary-hover: #4F46E5;
+  --color-primary-light: rgba(139, 92, 246, 0.14);
+  --color-accent: #A78BFA;
 
-  /* Product Accent Tokens (preserved for product differentiation) */
-  --color-campusone: #1D4ED8;
-  --color-green: #16A34A;
-  --color-green-light: #DCFCE7;
-  --color-amber: #D97706;
-  --color-amber-light: #FEF3C7;
-  --color-cyan: #0284C7;
-  --color-danger: #DC2626;
-  --color-danger-light: #FEF2F2;
+  /* Product Accent Tokens */
+  --color-campusone: #6366F1;
+  --color-green: #22C55E;
+  --color-green-light: rgba(34, 197, 94, 0.14);
+  --color-amber: #F59E0B;
+  --color-amber-light: rgba(245, 158, 11, 0.14);
+  --color-cyan: #38BDF8;
+  --color-danger: #F87171;
+  --color-danger-light: rgba(248, 113, 113, 0.14);
 
-  /* 2. Background & Surface Colours */
-  --bg-page: #F8FAFC;
-  --bg-white: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F1F5F9;
+  /* 2. Deep Charcoal Background & Surface Colours (Linear / Modern AI Style) */
+  --bg-page: #09090E;
+  --bg-white: #0E0E16;
+  --bg-card: #13131F;
+  --bg-subtle: #1A1A2B;
 
-  /* 3. Text Colours */
-  --text-dark: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --text-light: #94A3B8;
+  /* 3. High-Contrast Text Colours (WCAG AA on Deep Charcoal) */
+  --text-dark: #F8FAFC;
+  --text-secondary: #A1A1B5;
+  --text-muted: #9898AD;
+  --text-light: #D4D4E4;
   --text-on-dark: #FFFFFF;
-  --text-on-dark-muted: #CBD5E1;
+  --text-on-dark-muted: #D4D4E4;
 
-  /* 4. Border Colours */
-  --border-color: #E2E8F0;
-  --border-light: #F1F5F9;
-  --border-strong: #CBD5E1;
-  --border-dark: rgba(255, 255, 255, 0.12);
+  /* 4. Subtle Hairline Borders */
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-dark: rgba(255, 255, 255, 0.1);
 
   /* 5. Typography Families */
   --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,11 +48,11 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* 6. Responsive Typography Scale (Fluid with clamp) */
-  --text-hero: clamp(2.15rem, 4vw, 3.5rem);
+  --text-hero: clamp(2.25rem, 4.2vw, 3.65rem);
   --text-page: clamp(1.95rem, 3.6vw, 3rem);
-  --text-section: clamp(1.65rem, 3vw, 2.5rem);
-  --text-card: clamp(1.1rem, 1.4vw, 1.3rem);
-  --text-body-lg: clamp(1rem, 1.2vw, 1.1rem);
+  --text-section: clamp(1.7rem, 3vw, 2.55rem);
+  --text-card: clamp(1.12rem, 1.4vw, 1.32rem);
+  --text-body-lg: clamp(1rem, 1.2vw, 1.12rem);
   --text-body: 0.95rem;
   --text-label: 0.78rem;
   --text-support: 0.85rem;
@@ -82,7 +82,7 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-20: 5rem;
-  --space-section-y: clamp(3.5rem, 6vw, 5.75rem);
+  --space-section-y: clamp(3.5rem, 6vw, 5.5rem);
 
   /* 9. Border Radius Scale */
   --radius-xs: 6px;
@@ -93,20 +93,19 @@
   --radius-2xl: 24px;
   --radius-pill: 9999px;
 
-  /* 10. Elevation / Shadows */
-  --shadow-xs: 0 1px 2px rgba(7, 26, 58, 0.04);
-  --shadow-sm: 0 1px 3px rgba(7, 26, 58, 0.06);
-  --shadow-card: 0 8px 24px -6px rgba(7, 26, 58, 0.06), 0 2px 6px rgba(7, 26, 58, 0.03);
-  --shadow-hover: 0 18px 34px -10px rgba(23, 105, 224, 0.14), 0 2px 6px rgba(7, 26, 58, 0.05);
-  --shadow-amber-hover: 0 18px 34px -10px rgba(217, 119, 6, 0.18), 0 4px 12px rgba(217, 119, 6, 0.08);
-  --shadow-lg: 0 24px 48px -12px rgba(7, 26, 58, 0.22);
+  /* 10. Elevation / Dark Glow Shadows */
+  --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(148, 163, 184, 0.08);
+  --shadow-hover: 0 20px 44px -12px rgba(37, 99, 235, 0.28), 0 0 0 1px rgba(59, 130, 246, 0.35);
+  --shadow-amber-hover: 0 20px 44px -12px rgba(245, 158, 11, 0.24), 0 0 0 1px rgba(245, 158, 11, 0.35);
+  --shadow-lg: 0 28px 60px -14px rgba(0, 0, 0, 0.65);
 
-  /* 11. Layout Container Widths & Breakpoint Reference */
-  /* Breakpoints: 360px | 390px | 768px | 980px | 1024px | 1280px | 1440px | 1920px */
-  --container-sm: 820px;
-  --container-md: 1040px;
-  --container-lg: 1200px;
-  --container-xl: 1280px;
+  /* 11. Layout Container Widths (Full-Width Responsive — No Wasted Side Margins) */
+  --container-sm: 920px;
+  --container-md: 1200px;
+  --container-lg: 1440px;
+  --container-xl: 1560px;
 
   /* 12. Motion Durations & Easing */
   --duration-fast: 150ms;

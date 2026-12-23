@@ -176,10 +176,10 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
                           gap: '0.5rem',
                           fontSize: '0.84rem',
                           fontWeight: 600,
-                          color: 'var(--color-navy)',
+                          color: '#E2E8F0',
                         }}
                       >
-                        <Icon size={15} color="#1D4ED8" style={{ flexShrink: 0 }} />
+                        <Icon size={15} color="#38BDF8" style={{ flexShrink: 0 }} />
                         <span>{mod.label}</span>
                       </div>
                     );
@@ -504,10 +504,10 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
                           gap: '0.5rem',
                           fontSize: '0.84rem',
                           fontWeight: 600,
-                          color: 'var(--color-navy)',
+                          color: '#E2E8F0',
                         }}
                       >
-                        <Icon size={15} color="#16A34A" style={{ flexShrink: 0 }} />
+                        <Icon size={15} color="#4ADE80" style={{ flexShrink: 0 }} />
                         <span>{mod.label}</span>
                       </div>
                     );
@@ -534,7 +534,7 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
                     type="button"
                     onClick={onOpenFitCoreVideo}
                     className="ui-btn ui-btn-text"
-                    style={{ color: 'var(--color-navy)', fontWeight: 700, paddingLeft: '0.4rem' }}
+                    style={{ color: '#E2E8F0', fontWeight: 700, paddingLeft: '0.4rem' }}
                   >
                     <Play size={14} /> Watch Demo Reel
                   </button>

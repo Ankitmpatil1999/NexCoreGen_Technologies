@@ -302,20 +302,20 @@
   overflow: hidden;
   padding: 0.42rem 0.35rem;
   border-radius: 7px;
-  border: 1px solid var(--border-color);
-  background: #FFFFFF;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 27, 52, 0.85);
   font-size: 0.68rem;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: #CBD5E1;
   text-align: center;
   cursor: pointer;
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .mini-pipeline-step.is-active {
-  border-color: #D97706;
-  background: #FEF3C7;
-  color: #92400E;
+  border-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
 }
 
 @media (max-width: 560px) {

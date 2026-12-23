@@ -99,7 +99,7 @@ export const Accordion: React.FC<{ items: AccordionItem[] }> = ({ items }) => {
                 textAlign: 'left',
                 fontWeight: 700,
                 fontSize: '0.96rem',
-                color: 'var(--color-navy)',
+                color: '#F8FAFC',
                 cursor: 'pointer',
               }}
             >

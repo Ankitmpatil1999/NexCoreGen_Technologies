@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute, onScrollToSecti
               higher education ERPs, and connected IoT systems.
             </p>
             <div style={{ fontSize: '0.78rem', color: '#38BDF8', fontWeight: 600 }}>
-              {SITE_CONFIG.tagline}
+              {SITE_CONFIG.tagline} • Live Since {SITE_CONFIG.establishedDate}
             </div>
             {/* Render social links only when verified URLs are configured */}
             {SITE_CONFIG.socialLinks.length > 0 && (

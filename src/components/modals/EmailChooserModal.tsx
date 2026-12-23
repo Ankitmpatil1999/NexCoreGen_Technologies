@@ -45,7 +45,8 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
         style={{
           maxWidth: '520px',
           width: '100%',
-          background: '#FFFFFF',
+          background: '#0D162B',
+          border: '1px solid rgba(59, 130, 246, 0.28)',
           borderRadius: '24px',
           padding: 'clamp(1.25rem, 3.5vw, 2rem)',
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',

@@ -33,7 +33,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         style={{
           maxWidth: '680px',
           width: '100%',
-          background: '#FFFFFF',
+          background: '#0D162B',
+          border: '1px solid rgba(59, 130, 246, 0.28)',
           borderRadius: '20px',
           padding: 'clamp(1.35rem, 3.5vw, 2.5rem)',
           boxShadow: 'var(--shadow-lg)',

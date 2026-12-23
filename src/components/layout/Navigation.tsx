@@ -82,7 +82,7 @@ export const Navigation: React.FC<NavigationProps> = ({
           onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
           className={`nav-link-item ${activeSection === 'products' ? 'is-active' : ''}`}
           style={{
-            background: productsDropdownOpen ? '#F1F5F9' : undefined,
+            background: productsDropdownOpen ? 'rgba(59, 130, 246, 0.16)' : 'transparent',
             border: 'none',
             cursor: 'pointer',
             fontFamily: 'inherit',
@@ -97,7 +97,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             style={{
               transition: 'transform 180ms ease',
               transform: productsDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-              color: '#64748B',
+              color: '#94A3B8',
             }}
           />
         </button>
@@ -113,9 +113,9 @@ export const Navigation: React.FC<NavigationProps> = ({
               transform: 'translateX(-50%)',
               width: 'min(390px, calc(100vw - 2rem))',
               maxWidth: 'calc(100vw - 2rem)',
-              background: '#FFFFFF',
+              background: '#0C162B',
               borderRadius: 'var(--radius-lg)',
-              boxShadow: '0 20px 44px -10px rgba(7, 26, 58, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08)',
+              boxShadow: '0 24px 50px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.28)',
               padding: '0.75rem',
               zIndex: 'var(--z-dropdown)',
               display: 'flex',
@@ -165,7 +165,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.15rem' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-navy)' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#F8FAFC' }}>
                       {item.name}
                     </span>
                     <span
@@ -207,7 +207,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                   setProductsDropdownOpen(false);
                   onScrollToSection('products');
                 }}
-                style={{ fontSize: '0.76rem', color: 'var(--color-navy)', fontWeight: 600, textDecoration: 'none' }}
+                style={{ fontSize: '0.76rem', color: '#E2E8F0', fontWeight: 600, textDecoration: 'none' }}
               >
                 Product Overview
               </a>

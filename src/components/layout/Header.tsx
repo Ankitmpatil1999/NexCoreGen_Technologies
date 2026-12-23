@@ -120,9 +120,9 @@ export const Header: React.FC<HeaderProps> = ({
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: mobileMenuOpen ? '#EFF6FF' : '#FFFFFF',
-                border: '1px solid var(--border-strong)',
-                color: 'var(--color-navy)',
+                background: mobileMenuOpen ? 'rgba(59, 130, 246, 0.2)' : '#0D162B',
+                border: '1px solid rgba(148, 163, 184, 0.28)',
+                color: '#F8FAFC',
                 cursor: 'pointer',
               }}
             >
