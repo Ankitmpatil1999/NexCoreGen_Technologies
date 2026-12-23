@@ -29,37 +29,33 @@ export interface SocialLink {
 }
 
 /**
- * Registered office as stated in the company's legal documents.
- * PENDING CONFIRMATION against the Certificate of Incorporation (COI) before publishing.
+ * Verified public location details.
+ * Complete street address, CIN, and authorized representative remain gated
+ * as `null` until explicitly verified against the Certificate of Incorporation (COI).
  */
-const REGISTERED_OFFICE = {
-  street: 'P.No. 88, Naik Nagar, Chandranagar',
+const VERIFIED_LOCATION = {
   city: 'Nagpur',
   state: 'Maharashtra',
-  postalCode: '440027',
   country: 'India',
   countryCode: 'IN',
 } as const;
 
 /**
  * Centralized company configuration (single source of truth).
- * Confirmed public details are populated; any unconfirmed field stays `null`
- * so no placeholder or invented data is ever published.
+ * Confirmed public details are populated; unverified registration fields stay `null`
+ * so no unverified company registration details or placeholders are ever published.
  */
 export const SITE_CONFIG = {
   brandName: 'NexCoreGen',
   legalEntityName: 'NEXCOREGEN TECHNOLOGY PRIVATE LIMITED',
   tagline: 'Ideas Today. A Better Tomorrow.',
   establishedDate: '22 December 2026',
-  location: 'Nagpur, Maharashtra, India',
-  registeredOffice: REGISTERED_OFFICE,
-  registeredAddress: `${REGISTERED_OFFICE.street}, ${REGISTERED_OFFICE.city}, ${REGISTERED_OFFICE.state} ${REGISTERED_OFFICE.postalCode}, ${REGISTERED_OFFICE.country}`,
-  // PENDING CONFIRMATION: verify the exact CIN against the COI before publishing.
-  cin: 'U58202ME2026PTC478140',
+  location: `${VERIFIED_LOCATION.city}, ${VERIFIED_LOCATION.state}, ${VERIFIED_LOCATION.country}`,
+  registeredOffice: VERIFIED_LOCATION,
+  registeredAddress: null as string | null, // Pending COI verification — do not publish unverified address
+  cin: null as string | null, // Pending COI verification — do not publish unverified CIN
   gstin: null as string | null, // Not provided — never publish a placeholder
-  // Shown ONLY in required legal/company contact sections (never on marketing pages).
-  // PENDING CONFIRMATION of authorization.
-  authorizedContactPerson: 'Ankit Patil',
+  authorizedContactPerson: null as string | null, // Pending formal authorization confirmation
   portalUrl: 'https://ankitpatil1999.online/',
   products: {
     campusone: 'CampusOne ERP',

@@ -5,7 +5,7 @@ import path from 'node:path';
 const SCREENSHOT_DIR = path.resolve(process.cwd(), 'qa-screenshots');
 
 const PAGES = [
-  { id: 'home', path: '/', expectedH1: /Engineering Technology/i },
+  { id: 'home', path: '/', expectedH1: /Engineering software/i },
   { id: 'campusone', path: '/products/campusone', expectedH1: /One Platform/i },
   { id: 'fitcore', path: '/products/fitcore', expectedH1: /Run Your Gym/i },
   { id: 'admissionzen', path: '/products/admissionzen', expectedH1: /AdmissionZen/i },

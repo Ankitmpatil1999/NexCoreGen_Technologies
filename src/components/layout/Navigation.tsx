@@ -13,18 +13,14 @@ interface NavigationProps {
 const renderProductIcon = (id: 'campusone' | 'fitcore' | 'admissionzen') => {
   switch (id) {
     case 'campusone':
-      return <GraduationCap size={20} />;
+      return <GraduationCap size={18} />;
     case 'fitcore':
-      return <Activity size={20} />;
+      return <Activity size={18} />;
     case 'admissionzen':
-      return <Smartphone size={20} />;
+      return <Smartphone size={18} />;
   }
 };
 
-/**
- * Skiper UI `skiper57` Vercel-inspired Navigation Bar with sliding hover highlight pill
- * and accessible Products mega-dropdown.
- */
 export const Navigation: React.FC<NavigationProps> = ({
   activeSection,
   productsDropdownOpen,
@@ -73,12 +69,12 @@ export const Navigation: React.FC<NavigationProps> = ({
   return (
     <nav
       ref={navRef}
-      className="desktop-nav-links ncg-nav-pill-shell"
+      className="cd-nav-pill"
       aria-label="Main navigation"
       onMouseLeave={() => setSlider((prev) => ({ ...prev, visible: false }))}
     >
-      <div
-        className="ncg-nav-hover-slider"
+      <span
+        className="cd-nav-slider"
         aria-hidden="true"
         style={{
           width: `${slider.width}px`,
@@ -88,18 +84,6 @@ export const Navigation: React.FC<NavigationProps> = ({
       />
 
       <a
-        href="#home"
-        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
-        onFocus={(e) => moveSliderTo(e.currentTarget)}
-        onClick={(e) => {
-          e.preventDefault();
-          onScrollToSection('home');
-        }}
-        className={`nav-link-item ${activeSection === 'home' ? 'is-active' : ''}`}
-      >
-        Home
-      </a>
-      <a
         href="#about"
         onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
         onFocus={(e) => moveSliderTo(e.currentTarget)}
@@ -107,10 +91,11 @@ export const Navigation: React.FC<NavigationProps> = ({
           e.preventDefault();
           onScrollToSection('about');
         }}
-        className={`nav-link-item ${activeSection === 'about' ? 'is-active' : ''}`}
+        className={`cd-nav-link ${activeSection === 'about' ? 'is-active' : ''}`}
       >
-        About Us
+        About
       </a>
+
       <a
         href="#services"
         onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
@@ -119,12 +104,11 @@ export const Navigation: React.FC<NavigationProps> = ({
           e.preventDefault();
           onScrollToSection('services');
         }}
-        className={`nav-link-item ${activeSection === 'services' ? 'is-active' : ''}`}
+        className={`cd-nav-link ${activeSection === 'services' ? 'is-active' : ''}`}
       >
         Services
       </a>
 
-      {/* Products Dropdown */}
       <div
         className="products-dropdown-container"
         onMouseEnter={() => {
@@ -151,15 +135,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             openedByHoverRef.current = false;
             setProductsDropdownOpen((open) => !open);
           }}
-          className={`nav-link-item ${activeSection === 'products' ? 'is-active' : ''}`}
-          style={{
-            border: 'none',
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.3rem',
-          }}
+          className={`cd-nav-link ${activeSection === 'products' ? 'is-active' : ''}`}
           aria-expanded={productsDropdownOpen}
           aria-haspopup="menu"
         >
@@ -183,17 +159,16 @@ export const Navigation: React.FC<NavigationProps> = ({
               top: 'calc(100% + 10px)',
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 'min(400px, calc(100vw - 2rem))',
-              maxWidth: 'calc(100vw - 2rem)',
-              background: 'rgba(8, 17, 36, 0.96)',
-              backdropFilter: 'blur(18px)',
-              borderRadius: '18px',
-              boxShadow: '0 26px 56px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.24)',
-              padding: '0.75rem',
+              width: 'min(390px, calc(100vw - 2rem))',
+              background: '#0C1528',
+              border: '1px solid rgba(148, 163, 184, 0.24)',
+              borderRadius: '16px',
+              boxShadow: '0 24px 56px -14px rgba(0, 0, 0, 0.78)',
+              padding: '0.65rem',
               zIndex: 'var(--z-dropdown)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.35rem',
+              gap: '0.25rem',
             }}
           >
             {PRODUCT_NAV_ITEMS.map((item) => (
@@ -209,25 +184,25 @@ export const Navigation: React.FC<NavigationProps> = ({
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '0.8rem',
-                  padding: '0.72rem',
-                  borderRadius: '12px',
+                  gap: '0.75rem',
+                  padding: '0.7rem',
+                  borderRadius: '11px',
                   background: 'transparent',
                   border: 'none',
                   cursor: 'pointer',
                   textAlign: 'left',
                   width: '100%',
-                  transition: 'background 150ms ease',
                   fontFamily: 'inherit',
                 }}
               >
                 <div
                   style={{
-                    width: '38px',
-                    height: '38px',
-                    borderRadius: '10px',
-                    background: item.iconBg,
-                    color: item.iconColor,
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '9px',
+                    background: 'rgba(56, 189, 248, 0.1)',
+                    border: '1px solid rgba(148, 163, 184, 0.18)',
+                    color: item.id === 'fitcore' ? '#34D399' : item.id === 'admissionzen' ? '#FBBF24' : '#60A5FA',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -238,23 +213,24 @@ export const Navigation: React.FC<NavigationProps> = ({
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.15rem' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#F8FAFC' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#F8FAFC' }}>
                       {item.name}
                     </span>
                     <span
                       style={{
-                        background: item.badgeBg,
-                        color: item.badgeColor,
+                        background: 'rgba(255, 255, 255, 0.06)',
+                        border: '1px solid rgba(148, 163, 184, 0.2)',
+                        color: '#CBD5E1',
                         fontSize: '0.64rem',
-                        fontWeight: 700,
-                        padding: '0.12rem 0.48rem',
+                        fontWeight: 600,
+                        padding: '0.1rem 0.45rem',
                         borderRadius: '9999px',
                       }}
                     >
                       {item.badge}
                     </span>
                   </div>
-                  <p style={{ margin: 0, fontSize: '0.76rem', color: '#94A3B8', lineHeight: 1.45 }}>
+                  <p style={{ margin: 0, fontSize: '0.75rem', color: '#94A3B8', lineHeight: 1.45 }}>
                     {item.description}
                   </p>
                 </div>
@@ -264,36 +240,35 @@ export const Navigation: React.FC<NavigationProps> = ({
             <div
               style={{
                 borderTop: '1px solid rgba(148, 163, 184, 0.14)',
-                paddingTop: '0.65rem',
+                paddingTop: '0.55rem',
                 marginTop: '0.2rem',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                paddingLeft: '0.5rem',
-                paddingRight: '0.5rem',
+                paddingInline: '0.5rem',
               }}
             >
               <a
-                href="#products"
+                href="#campusone"
                 onClick={(e) => {
                   e.preventDefault();
                   setProductsDropdownOpen(false);
-                  onScrollToSection('products');
+                  onScrollToSection('campusone');
                 }}
-                style={{ fontSize: '0.76rem', color: '#E2E8F0', fontWeight: 600, textDecoration: 'none' }}
+                style={{ fontSize: '0.76rem', color: '#CBD5E1', fontWeight: 600, textDecoration: 'none' }}
               >
-                Product Overview
+                CampusOne Overview
               </a>
               <a
-                href="#portfolio"
+                href="#fitcore"
                 onClick={(e) => {
                   e.preventDefault();
                   setProductsDropdownOpen(false);
-                  onScrollToSection('portfolio');
+                  onScrollToSection('fitcore');
                 }}
-                style={{ fontSize: '0.76rem', color: '#22D3EE', fontWeight: 700, textDecoration: 'none' }}
+                style={{ fontSize: '0.76rem', color: '#38BDF8', fontWeight: 600, textDecoration: 'none' }}
               >
-                View Case Studies →
+                FitCore Overview &rarr;
               </a>
             </div>
           </div>
@@ -308,21 +283,35 @@ export const Navigation: React.FC<NavigationProps> = ({
           e.preventDefault();
           onScrollToSection('portfolio');
         }}
-        className={`nav-link-item ${activeSection === 'portfolio' ? 'is-active' : ''}`}
+        className={`cd-nav-link ${activeSection === 'portfolio' ? 'is-active' : ''}`}
       >
-        Portfolio
+        Projects
       </a>
+
       <a
-        href="#contact"
+        href="#process"
         onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
         onFocus={(e) => moveSliderTo(e.currentTarget)}
         onClick={(e) => {
           e.preventDefault();
-          onScrollToSection('contact');
+          onScrollToSection('process');
         }}
-        className={`nav-link-item ${activeSection === 'contact' ? 'is-active' : ''}`}
+        className={`cd-nav-link ${activeSection === 'process' ? 'is-active' : ''}`}
       >
-        Contact
+        Process
+      </a>
+
+      <a
+        href="#faq"
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('faq');
+        }}
+        className={`cd-nav-link ${activeSection === 'faq' ? 'is-active' : ''}`}
+      >
+        FAQ
       </a>
     </nav>
   );

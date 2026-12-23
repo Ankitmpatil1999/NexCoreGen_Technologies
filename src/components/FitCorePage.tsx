@@ -163,7 +163,7 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
       <section
         id="overview"
         className="product-hero-section"
-        style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, #ECFDF5 0%, #F8FAFC 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 75% 50% at 50% 0%, rgba(16, 185, 129, 0.16) 0%, transparent 64%), linear-gradient(180deg, #071A1D 0%, #060B17 100%)' }}
       >
         <div className="container">
           <div className="product-hero-grid">
@@ -188,8 +188,11 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
                 <Activity size={14} /> Gym Management &amp; Access Control
               </div>
 
-              <h1 style={{ fontSize: 'var(--text-hero)', color: 'var(--color-navy)', marginBottom: '1rem', lineHeight: 1.1 }}>
-                Run Your Gym. <span style={{ color: '#16A34A' }}>Grow Your Business.</span>
+              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-page)', color: '#FFFFFF', marginBottom: '1rem', lineHeight: 1.08, letterSpacing: '-0.035em' }}>
+                Run Your Gym.{' '}
+                <em style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: '#34D399' }}>
+                  Grow Your Business.
+                </em>
               </h1>
 
               <p style={{ fontSize: 'var(--text-body-lg)', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '1.75rem', maxWidth: '540px' }}>

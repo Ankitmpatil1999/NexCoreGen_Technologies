@@ -10,55 +10,106 @@ export interface LogoProps {
   onClick?: () => void;
 }
 
+const OrbitalANMark: React.FC<{ sizePx: number }> = ({ sizePx }) => (
+  <span
+    aria-hidden="true"
+    style={{
+      width: `${sizePx}px`,
+      height: `${sizePx}px`,
+      borderRadius: `${Math.round(sizePx * 0.26)}px`,
+      background: 'linear-gradient(155deg, #10244E 0%, #09152E 100%)',
+      border: '1px solid rgba(96, 165, 250, 0.42)',
+      display: 'grid',
+      placeItems: 'center',
+      flexShrink: 0,
+    }}
+  >
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      style={{ width: `${Math.round(sizePx * 0.76)}px`, height: `${Math.round(sizePx * 0.76)}px`, display: 'block' }}
+    >
+      <ellipse
+        cx="32"
+        cy="32"
+        rx="26"
+        ry="11"
+        transform="rotate(-34 32 32)"
+        stroke="#38BDF8"
+        strokeWidth="2"
+        opacity="0.82"
+      />
+      <ellipse
+        cx="32"
+        cy="32"
+        rx="26"
+        ry="11"
+        transform="rotate(34 32 32)"
+        stroke="#60A5FA"
+        strokeWidth="1.8"
+        opacity="0.72"
+      />
+      <path
+        d="M16 44 L24.5 20 L33 44 M19 36 H30"
+        stroke="#FFFFFF"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M35.5 44 V20 L48 44 V20"
+        stroke="#38BDF8"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </span>
+);
+
 export const Logo: React.FC<LogoProps> = ({
   variant = 'dark',
   size = 'md',
   iconOnly = false,
-  showTagline = true,
+  showTagline = false,
   style,
   className = '',
-  onClick
+  onClick,
 }) => {
-  let iconH = 36;
-  let titleSize = '1.3rem';
+  let iconH = 42;
+  let titleSize = '1.24rem';
   let subtitleSize = '0.56rem';
-  let tagSize = '0.46rem';
 
   if (typeof size === 'number') {
     iconH = size;
   } else {
     switch (size) {
       case 'sm':
-        iconH = 32;
-        titleSize = '1.2rem';
-        subtitleSize = '0.52rem';
-        tagSize = '0.42rem';
+        iconH = 38;
+        titleSize = '1.16rem';
+        subtitleSize = '0.54rem';
         break;
       case 'md':
-        iconH = 38;
-        titleSize = '1.38rem';
-        subtitleSize = '0.58rem';
-        tagSize = '0.48rem';
+        iconH = 42;
+        titleSize = '1.24rem';
+        subtitleSize = '0.56rem';
         break;
       case 'lg':
         iconH = 48;
-        titleSize = '1.7rem';
-        subtitleSize = '0.7rem';
-        tagSize = '0.56rem';
+        titleSize = '1.52rem';
+        subtitleSize = '0.64rem';
         break;
       case 'xl':
-        iconH = 64;
-        titleSize = '2.2rem';
-        subtitleSize = '0.86rem';
-        tagSize = '0.68rem';
+        iconH = 60;
+        titleSize = '1.95rem';
+        subtitleSize = '0.74rem';
         break;
     }
   }
 
-  // If icon-only is requested (Ribbon 'N' with floating digital pixels)
   if (iconOnly) {
     return (
-      <div
+      <span
         className={className}
         onClick={onClick}
         style={{
@@ -67,125 +118,82 @@ export const Logo: React.FC<LogoProps> = ({
           justifyContent: 'center',
           cursor: onClick ? 'pointer' : 'default',
           userSelect: 'none',
-          ...style
+          ...style,
         }}
       >
-        <img
-          src="/assets/nexcoregen-icon-2x.webp"
-          alt="NexCoreGen Icon"
-          width={iconH}
-          height={iconH}
-          style={{
-            height: `${iconH}px`,
-            width: `${iconH}px`,
-            display: 'block',
-            objectFit: 'cover',
-            borderRadius: '24%'
-          }}
-          loading="eager"
-        />
-      </div>
+        <OrbitalANMark sizePx={iconH} />
+      </span>
     );
   }
 
   const isDark = variant === 'dark';
 
   return (
-    <div
+    <span
       className={className}
       onClick={onClick}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '0.65rem',
+        gap: '12px',
         cursor: onClick ? 'pointer' : 'default',
         userSelect: 'none',
-        lineHeight: 1.1,
-        ...style
+        lineHeight: 1.08,
+        flexShrink: 0,
+        ...style,
       }}
     >
-      <img
-        src="/assets/nexcoregen-icon-2x.webp"
-        alt="NexCoreGen Orbital Nexus Logo"
-        width={iconH}
-        height={iconH}
-        style={{
-          height: `${iconH}px`,
-          width: `${iconH}px`,
-          display: 'block',
-          objectFit: 'cover',
-          borderRadius: '24%',
-          boxShadow: '0 0 0 1px rgba(139, 92, 246, 0.35), 0 4px 14px rgba(99, 102, 241, 0.35)'
-        }}
-        loading="eager"
-      />
+      <OrbitalANMark sizePx={iconH} />
 
-      {/* Subtle vertical divider matching approved brand layout */}
-      <div
+      <span
+        aria-hidden="true"
         style={{
           width: '1px',
-          height: `${iconH * 0.78}px`,
-          background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(15, 23, 42, 0.18)',
-          margin: '0 0.1rem'
+          height: `${Math.round(iconH * 0.68)}px`,
+          background: isDark ? 'rgba(148, 163, 184, 0.28)' : 'rgba(15, 23, 42, 0.18)',
         }}
       />
 
-      {/* Official Nexcoregen Typography */}
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-          <span
-            style={{
-              fontWeight: 800,
-              fontSize: titleSize,
-              letterSpacing: '-0.03em',
-              color: isDark ? '#FFFFFF' : '#0F172A'
-            }}
-          >
-            NexCore
-          </span>
-          <span
-            style={{
-              fontWeight: 800,
-              fontSize: titleSize,
-              letterSpacing: '-0.03em',
-              color: '#00D2FF',
-              textShadow: '0 0 12px rgba(0, 210, 255, 0.45)'
-            }}
-          >
-            Gen
-          </span>
-        </div>
-
-        <div
+      <span style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <span
           style={{
-            fontSize: subtitleSize,
+            fontFamily: 'var(--font-display)',
+            fontSize: titleSize,
             fontWeight: 700,
+            letterSpacing: '-0.03em',
+            color: isDark ? '#FFFFFF' : '#060B17',
+          }}
+        >
+          NexCore<span style={{ color: '#38BDF8' }}>Gen</span>
+        </span>
+        <span
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: subtitleSize,
+            fontWeight: 600,
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
-            color: isDark ? 'rgba(255, 255, 255, 0.8)' : '#475569',
-            fontFamily: "'Space Grotesk', sans-serif",
-            marginTop: '1px'
+            color: isDark ? '#CBD5E1' : '#475569',
+            marginTop: '2px',
           }}
         >
           TECHNOLOGY
-        </div>
-
+        </span>
         {showTagline && (
-          <div
+          <span
             style={{
-              fontSize: tagSize,
+              fontSize: '0.52rem',
               fontWeight: 500,
               letterSpacing: '0.04em',
-              color: '#38BDF8',
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              marginTop: '1px'
+              color: '#94A3B8',
+              marginTop: '2px',
             }}
           >
             Ideas Today. A Better Tomorrow.
-          </div>
+          </span>
         )}
-      </div>
-    </div>
+      </span>
+    </span>
   );
 };
 

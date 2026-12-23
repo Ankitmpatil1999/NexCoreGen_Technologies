@@ -21,6 +21,7 @@ test.describe('Homepage Functional, Modal, Form & Accessibility QA', () => {
     await expect(page.getByRole('menu')).toBeHidden();
 
     // Service preselection updates contact form select
+    await page.locator('#services').getByRole('tab', { name: /Mobile App Development/i }).click();
     await page.getByRole('button', { name: /Discuss Mobile App Development/i }).click();
     await expect(page.locator('#contact-service')).toHaveValue('Mobile App Development');
 
@@ -271,8 +272,8 @@ test.describe('Routing, Legacy Hash Redirects & History QA', () => {
   });
 });
 
-test.describe('Hero Visuals, Interactive Redesign & Performance Telemetry QA', () => {
-  test('desktop renders Aurora/Beams Hero, dual-product switcher, Pause motion control, 7-stage process timeline & survives navigation', async ({ page }) => {
+test.describe('Concept D 3D Hero, Interactive Showcases & Performance Telemetry QA', () => {
+  test('desktop renders Concept D 3D Hero, Pause 3D control, CampusOne tabs, FitCore NFC check-in, 7-stage process & survives navigation', async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -282,23 +283,23 @@ test.describe('Hero Visuals, Interactive Redesign & Performance Telemetry QA', (
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
 
-    await expect(page.locator('.ncg-aurora-backdrop').first()).toBeVisible();
-    await expect(page.locator('.ncg-hero-stage-card')).toBeVisible();
-    await expect(page.getByText('Sample data', { exact: true })).toBeVisible();
-    await expect(page.locator('#industries')).toBeVisible();
-
-    // Test Hero dual-product switcher (CampusOne -> FitCore)
-    const fitCoreTab = page.locator('.ncg-hero-switcher').getByRole('tab', { name: /FitCore OS/i });
-    await fitCoreTab.click();
-    await expect(fitCoreTab).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByText(/FitCore IoT Access Stream/i)).toBeVisible();
-
-    // Test accessible Pause/Resume background motion toggle
-    const pauseBtn = page.getByRole('button', { name: /Pause background motion/i });
+    // Concept D 3D canvas & Pause/Resume control
+    await expect(page.locator('.cd-hero-3d-canvas')).toBeVisible();
+    const pauseBtn = page.getByRole('button', { name: /Pause 3D animation/i });
     await pauseBtn.click();
-    await expect(page.getByRole('button', { name: /Resume background motion/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Resume 3D animation/i })).toBeVisible();
 
-    // Test 7-stage interactive development process timeline
+    // CampusOne interactive module tabs on homepage
+    const feeTab = page.locator('#campusone').getByRole('tab', { name: /Fee Ledger/i });
+    await feeTab.click();
+    await expect(feeTab).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#campusone')).toContainText(/100% Balanced/i);
+
+    // FitCore interactive NFC check-in simulator on homepage
+    await page.locator('#fitcore').getByRole('button', { name: /Simulate Check-In/i }).click();
+    await expect(page.locator('#fitcore')).toContainText(/Check-In Verified/i);
+
+    // 7-stage interactive development process timeline
     const supportTab = page.locator('#process').getByRole('tab', { name: /Support/i });
     await supportTab.click();
     await expect(supportTab).toHaveAttribute('aria-selected', 'true');
@@ -313,21 +314,21 @@ test.describe('Hero Visuals, Interactive Redesign & Performance Telemetry QA', (
     expect(consoleErrors).toEqual([]);
   });
 
-  test('mobile (390px) NEVER downloads unused Three.js HeroCore3D chunk and renders responsive hero cleanly', async ({ page }) => {
+  test('mobile (390px) NEVER downloads unused Three.js HeroCore3D chunk and renders responsive Concept D hero cleanly', async ({ page }) => {
     const hero3dRequests: string[] = [];
     page.on('request', (req) => {
-      if (req.url().includes('HeroCore3D')) hero3dRequests.push(req.url());
+      if (req.url().includes('HeroCore3D') || req.url().includes('three')) hero3dRequests.push(req.url());
     });
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
 
-    expect(hero3dRequests, 'Mobile must NOT download Three.js HeroCore3D chunk').toEqual([]);
-    await expect(page.locator('.ncg-hero-stage-card')).toBeVisible();
+    expect(hero3dRequests, 'Mobile must NOT download Three.js chunk').toEqual([]);
+    await expect(page.locator('.cd-hero-3d-canvas')).toBeVisible();
   });
 
-  test('prefers-reduced-motion NEVER downloads HeroCore3D chunk and disables shooting stars safely on desktop', async ({ browser }) => {
+  test('prefers-reduced-motion NEVER downloads Three.js chunk and defaults 3D hero to paused state', async ({ browser }) => {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       reducedMotion: 'reduce',
@@ -335,15 +336,14 @@ test.describe('Hero Visuals, Interactive Redesign & Performance Telemetry QA', (
     const page = await context.newPage();
     const hero3dRequests: string[] = [];
     page.on('request', (req) => {
-      if (req.url().includes('HeroCore3D')) hero3dRequests.push(req.url());
+      if (req.url().includes('HeroCore3D') || req.url().includes('three')) hero3dRequests.push(req.url());
     });
 
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.waitForTimeout(300);
 
-    expect(hero3dRequests, 'Reduced-motion desktop must NOT download Three.js HeroCore3D chunk').toEqual([]);
-    await expect(page.locator('.ncg-hero-stage-card')).toBeVisible();
-    await expect(page.locator('.hero-shooting-stars rect')).toHaveCount(0);
+    expect(hero3dRequests, 'Reduced-motion desktop must NOT download Three.js chunk').toEqual([]);
+    await expect(page.getByRole('button', { name: /Resume 3D animation/i })).toBeVisible();
     await context.close();
   });
 

@@ -17,12 +17,10 @@ export const ProductFooter: React.FC<ProductFooterProps> = ({
   return (
     <footer
       style={{
-        background: 'rgba(4, 9, 23, 0.84)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        background: '#040812',
         color: '#94A3B8',
-        padding: '3rem 0 2rem 0',
-        borderTop: '1px solid rgba(56, 189, 248, 0.16)',
+        padding: '3.25rem 0 2.25rem 0',
+        borderTop: '1px solid var(--hair)',
       }}
     >
       <div
@@ -36,13 +34,13 @@ export const ProductFooter: React.FC<ProductFooterProps> = ({
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-            <Logo variant="dark" size="sm" />
-            <span style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '0.65rem', flexWrap: 'wrap' }}>
+            <Logo variant="dark" size="sm" showTagline={false} />
+            <span style={{ color: '#FFFFFF', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.98rem' }}>
               {productTitle}
             </span>
           </div>
-          <div style={{ fontSize: '0.82rem', color: '#CBD5E1', marginBottom: '0.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ fontSize: '0.82rem', color: '#CBD5E1', marginBottom: '0.55rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <a
               href={`tel:+${SITE_CONFIG.contact.phoneDigits}`}
               style={{ color: '#38BDF8', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
@@ -59,21 +57,21 @@ export const ProductFooter: React.FC<ProductFooterProps> = ({
               href={SITE_CONFIG.contact.whatsappBaseUrl}
               target="_blank"
               rel="noreferrer"
-              style={{ color: '#4ADE80', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+              style={{ color: '#34D399', textDecoration: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
             >
               <MessageCircle size={14} /> WhatsApp
             </a>
           </div>
           <div style={{ fontSize: '0.76rem', color: '#64748B' }}>
-            {subtitle} • © {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}.
+            {subtitle} &bull; &copy; {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}.
           </div>
         </div>
 
         <button
           type="button"
           onClick={onBackToHome}
-          className="ui-btn ui-btn-secondary"
-          style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}
+          className="cd-btn-subtle"
+          style={{ fontSize: '0.84rem', padding: '0.58rem 1.2rem' }}
         >
           Return to NexCoreGen Home
         </button>

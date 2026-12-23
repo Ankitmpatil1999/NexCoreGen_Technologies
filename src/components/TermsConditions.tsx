@@ -351,46 +351,48 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 Formal legal notices, contract renewal requests, or regulatory communications should be directed to:
               </p>
 
-              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(139, 92, 246, 0.28)', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
-                <div style={{ fontWeight: 800, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
+              <div style={{ background: 'var(--surface-solid)', border: '1px solid var(--hair-strong)', color: '#fff', borderRadius: '18px', padding: '2rem' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
                   {SITE_CONFIG.legalEntityName}
                 </div>
-                <div style={{ color: '#A78BFA', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
                   ATTN: Legal &amp; Commercial Contracts
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.92rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Scale size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
-                    <span>Authorized Contact: {SITE_CONFIG.authorizedContactPerson}</span>
-                  </div>
+                  {SITE_CONFIG.authorizedContactPerson && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <Scale size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
+                      <span>Authorized Contact: {SITE_CONFIG.authorizedContactPerson}</span>
+                    </div>
+                  )}
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Mail size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <Mail size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                     <span>Official Email: <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: '#fff', textDecoration: 'underline' }}>{SITE_CONFIG.contact.email}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Phone size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <Phone size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                     <span>Phone: <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: '#fff' }}>{SITE_CONFIG.contact.phoneDisplay}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                    <MapPin size={18} color="#A78BFA" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span>Registered Office: {SITE_CONFIG.registeredAddress}</span>
+                    <MapPin size={18} color="#38BDF8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>Location: {SITE_CONFIG.registeredAddress || SITE_CONFIG.location}</span>
                   </div>
 
                   {SITE_CONFIG.cin && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#D4D4E4' }}>
-                      <CheckCircle2 size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#CBD5E1' }}>
+                      <CheckCircle2 size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                       <span>CIN: {SITE_CONFIG.cin}</span>
                     </div>
                   )}
                 </div>
 
-                <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+                <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid var(--hair)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                   <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Business hours: Monday to Saturday, 9:30 AM to 6:30 PM IST.</span>
-                  <button onClick={onBackToHome} className="btn btn-white" style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}>
+                  <button onClick={onBackToHome} className="cd-btn-subtle" style={{ fontSize: '0.82rem', padding: '0.52rem 1.1rem' }}>
                     Return to Homepage
                   </button>
                 </div>

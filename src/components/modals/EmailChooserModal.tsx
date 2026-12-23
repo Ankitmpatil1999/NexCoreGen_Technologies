@@ -43,20 +43,20 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
         tabIndex={-1}
         className="motion-modal-panel"
         style={{
-          maxWidth: '520px',
+          maxWidth: '500px',
           width: '100%',
-          background: '#0D162B',
-          border: '1px solid rgba(59, 130, 246, 0.28)',
-          borderRadius: '24px',
+          background: '#0C1528',
+          border: '1px solid var(--hair-strong)',
+          borderRadius: '20px',
           padding: 'clamp(1.25rem, 3.5vw, 2rem)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+          boxShadow: 'var(--shadow-lg)',
           position: 'relative',
           maxHeight: '90vh',
           overflowY: 'auto',
+          color: '#E2E8F0',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           id="email-modal-close"
           type="button"
@@ -66,158 +66,135 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
             position: 'absolute',
             top: '1.25rem',
             right: '1.25rem',
-            background: '#F1F5F9',
-            border: 'none',
-            borderRadius: '50%',
-            width: '32px',
-            height: '32px',
+            background: 'rgba(255, 255, 255, 0.05)',
+            border: '1px solid var(--hair)',
+            borderRadius: '9px',
+            width: '34px',
+            height: '34px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
+            color: '#F8FAFC',
           }}
         >
-          <X size={18} color="var(--color-navy)" />
+          <X size={17} />
         </button>
 
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', marginBottom: '1.25rem' }}>
           <div
             style={{
-              width: '46px',
-              height: '46px',
-              borderRadius: '12px',
-              background: 'linear-gradient(135deg, #1769E0, #38BDF8)',
+              width: '42px',
+              height: '42px',
+              borderRadius: '11px',
+              background: 'rgba(37, 99, 235, 0.2)',
+              border: '1px solid rgba(96, 165, 250, 0.35)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#fff',
-              boxShadow: '0 4px 14px rgba(23, 105, 224, 0.3)',
+              color: '#38BDF8',
+              flexShrink: 0,
             }}
           >
-            <Mail size={22} />
+            <Mail size={20} />
           </div>
           <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--color-navy)', margin: 0 }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, color: '#FFFFFF', margin: 0 }}>
               Send an Email
             </h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: '0.15rem 0 0 0' }}>
+            <p style={{ color: 'var(--ink-muted)', fontSize: '0.82rem', margin: '0.15rem 0 0 0' }}>
               Choose your email client or copy the address below
             </p>
           </div>
         </div>
 
-        {/* Email Address + Copy Bar */}
+        {/* Email Copy Bar */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '0.75rem 1rem',
-            background: '#F8FAFC',
-            border: '1px solid #E2E8F0',
-            borderRadius: '12px',
-            marginBottom: '1.25rem',
+            padding: '0.72rem 0.95rem',
+            background: '#060B17',
+            border: '1px solid var(--hair)',
+            borderRadius: '11px',
+            marginBottom: '1.15rem',
             gap: '0.5rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', overflow: 'hidden' }}>
-            <Mail size={15} color="var(--color-primary)" />
-            <span
-              style={{
-                fontWeight: 700,
-                fontSize: '0.88rem',
-                color: 'var(--color-navy)',
-                textOverflow: 'ellipsis',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {email}
-            </span>
-          </div>
+          <span
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.82rem',
+              color: '#FFFFFF',
+              textOverflow: 'ellipsis',
+              overflow: 'hidden',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {email}
+          </span>
           <button
             id="btn-copy-email"
             type="button"
             onClick={handleCopyEmail}
             style={{
-              background: copiedEmail ? '#DCFCE7' : '#FFFFFF',
-              border: `1px solid ${copiedEmail ? '#86EFAC' : '#CBD5E1'}`,
-              color: copiedEmail ? '#15803D' : 'var(--color-navy)',
-              padding: '0.4rem 0.8rem',
-              borderRadius: '6px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
+              background: copiedEmail ? 'rgba(16, 185, 129, 0.16)' : 'rgba(255, 255, 255, 0.06)',
+              border: `1px solid ${copiedEmail ? 'rgba(52, 211, 153, 0.45)' : 'var(--hair-strong)'}`,
+              color: copiedEmail ? '#6EE7B7' : '#FFFFFF',
+              padding: '0.38rem 0.78rem',
+              borderRadius: '7px',
+              fontSize: '0.76rem',
+              fontWeight: 600,
               cursor: 'pointer',
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
               flexShrink: 0,
+              fontFamily: 'inherit',
             }}
           >
             {copiedEmail ? (
               <>
-                <Check size={14} color="#15803D" /> Copied!
+                <Check size={13} /> Copied
               </>
             ) : (
               <>
-                <Copy size={14} /> Copy Address
+                <Copy size={13} /> Copy
               </>
             )}
           </button>
         </div>
 
-        {/* Options List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', marginBottom: '1.25rem' }}>
-          {/* Option 1: Gmail */}
+        {/* Mail Options */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginBottom: '1.15rem' }}>
           <a
             id="link-open-gmail"
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Project%20Enquiry%20%7C%20NexCoreGen&body=Hello%20NexCoreGen%20Team,%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AService%20Needed:%20%0ABudget:%20%0A%0AThanks!`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Project%20Enquiry%20%7C%20NexCoreGen`}
             target="_blank"
             rel="noreferrer"
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0.9rem 1rem',
-              background: '#FFFFFF',
-              border: '2px solid #BFDBFE',
-              borderRadius: '12px',
+              padding: '0.85rem 1rem',
+              background: '#060B17',
+              border: '1px solid rgba(56, 189, 248, 0.36)',
+              borderRadius: '11px',
               textDecoration: 'none',
-              boxShadow: '0 2px 8px rgba(23, 105, 224, 0.08)',
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#1769E0';
-              e.currentTarget.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#BFDBFE';
-              e.currentTarget.style.transform = 'none';
+              color: '#FFFFFF',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#EFF6FF', color: '#1769E0', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Mail size={18} />
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+              <Mail size={18} color="#38BDF8" />
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--color-navy)' }}>
-                    Google Gmail (Browser)
-                  </span>
-                  <span style={{ background: '#EFF6FF', color: 'var(--color-primary)', fontSize: '0.65rem', fontWeight: 800, padding: '0.15rem 0.45rem', borderRadius: '999px', border: '1px solid #BFDBFE' }}>
-                    RECOMMENDED
-                  </span>
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  Opens Gmail compose directly in browser — 100% reliable
-                </div>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Google Gmail (Browser)</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Opens Gmail compose directly</div>
               </div>
             </div>
-            <ArrowRight size={16} color="var(--color-primary)" />
+            <ArrowRight size={15} color="#38BDF8" />
           </a>
 
-          {/* Option 2: Outlook Web */}
           <a
             id="link-open-outlook"
             href={`https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=Project%20Enquiry%20%7C%20NexCoreGen`}
@@ -227,39 +204,24 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0.9rem 1rem',
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              borderRadius: '12px',
+              padding: '0.85rem 1rem',
+              background: '#060B17',
+              border: '1px solid var(--hair)',
+              borderRadius: '11px',
               textDecoration: 'none',
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#94A3B8';
-              e.currentTarget.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#E2E8F0';
-              e.currentTarget.style.transform = 'none';
+              color: '#FFFFFF',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#E0F2FE', color: '#0284C7', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Inbox size={18} />
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+              <Inbox size={18} color="#60A5FA" />
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-navy)' }}>
-                  Microsoft Outlook Web
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  Opens Outlook.com webmail in a new tab
-                </div>
+                <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Microsoft Outlook Web</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Opens Outlook webmail</div>
               </div>
             </div>
-            <ExternalLink size={15} color="var(--text-muted)" />
+            <ExternalLink size={14} color="#64748B" />
           </a>
 
-          {/* Option 3: Default Desktop Mail App */}
           <a
             id="link-open-mailto"
             href={`mailto:${email}?subject=Project%20Enquiry%20%7C%20NexCoreGen`}
@@ -267,41 +229,26 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '0.9rem 1rem',
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              borderRadius: '12px',
+              padding: '0.85rem 1rem',
+              background: '#060B17',
+              border: '1px solid var(--hair)',
+              borderRadius: '11px',
               textDecoration: 'none',
-              transition: 'all 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#94A3B8';
-              e.currentTarget.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#E2E8F0';
-              e.currentTarget.style.transform = 'none';
+              color: '#FFFFFF',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-              <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: '#F1F5F9', color: '#0F172A', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <Monitor size={18} />
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+              <Monitor size={18} color="#94A3B8" />
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-navy)' }}>
-                  Default Desktop App (Mailto)
-                </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  Opens Windows Mail, Mac Mail or Outlook Desktop
-                </div>
+                <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>Default Mail App</div>
+                <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>Uses your device&apos;s default email client</div>
               </div>
             </div>
-            <ExternalLink size={15} color="var(--text-muted)" />
+            <ExternalLink size={14} color="#64748B" />
           </a>
         </div>
 
-        {/* Footer Form Shortcut */}
-        <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '0.9rem', textAlign: 'center' }}>
+        <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '0.85rem', textAlign: 'center' }}>
           <button
             id="btn-scroll-to-form"
             type="button"
@@ -312,13 +259,14 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
             style={{
               background: 'none',
               border: 'none',
-              color: 'var(--color-primary)',
-              fontWeight: 700,
+              color: 'var(--cyan)',
+              fontWeight: 600,
               fontSize: '0.82rem',
               cursor: 'pointer',
+              fontFamily: 'inherit',
             }}
           >
-            Or fill the Project Enquiry form below ↓
+            Or complete the Project Inquiry form below &darr;
           </button>
         </div>
       </div>

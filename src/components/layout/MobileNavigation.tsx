@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, X, GraduationCap, Activity, Smartphone, MessageCircle, Mail } from 'lucide-react';
 import { Logo } from '../Logo';
-import { PRODUCT_NAV_ITEMS, MOBILE_SECTION_LINKS } from '../../data/navigation';
+import { PRODUCT_NAV_ITEMS } from '../../data/navigation';
 import { SITE_CONFIG } from '../../config/site';
 import { useDialogA11y } from '../../hooks/useDialogA11y';
 
@@ -13,14 +13,23 @@ interface MobileNavigationProps {
   onOpenEmailModal: () => void;
 }
 
+const SECTION_ITEMS = [
+  { label: 'About Us', sectionId: 'about' },
+  { label: 'Services', sectionId: 'services' },
+  { label: 'Projects', sectionId: 'portfolio' },
+  { label: 'Process', sectionId: 'process' },
+  { label: 'FAQ', sectionId: 'faq' },
+  { label: 'Contact', sectionId: 'contact' },
+];
+
 const renderMobileIcon = (id: 'campusone' | 'fitcore' | 'admissionzen') => {
   switch (id) {
     case 'campusone':
-      return <GraduationCap size={18} />;
+      return <GraduationCap size={17} />;
     case 'fitcore':
-      return <Activity size={18} />;
+      return <Activity size={17} />;
     case 'admissionzen':
-      return <Smartphone size={18} />;
+      return <Smartphone size={17} />;
   }
 };
 
@@ -52,14 +61,12 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            paddingBottom: '1.25rem',
-            borderBottom: '1px solid #E2E8F0',
+            paddingBottom: '1rem',
+            borderBottom: '1px solid var(--hair)',
             marginBottom: '1.25rem',
           }}
         >
-          <div style={{ background: '#071A3A', padding: '0.35rem 0.8rem', borderRadius: '10px' }}>
-            <Logo variant="dark" size="sm" />
-          </div>
+          <Logo variant="dark" size="sm" showTagline={false} />
           <button
             type="button"
             onClick={onClose}
@@ -67,105 +74,109 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
             style={{
               width: '36px',
               height: '36px',
-              borderRadius: '50%',
-              background: '#F1F5F9',
-              border: 'none',
+              borderRadius: '9px',
+              background: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid var(--hair)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: 'var(--color-navy)',
+              color: '#F8FAFC',
             }}
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Products Group */}
+        {/* Dedicated Product Pages */}
         <div style={{ marginBottom: '1.25rem' }}>
           <div
             style={{
-              fontSize: '0.72rem',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
               textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              color: '#94A3B8',
-              fontWeight: 700,
-              marginBottom: '0.5rem',
-              paddingLeft: '0.25rem',
+              letterSpacing: '0.12em',
+              color: 'var(--ink-dim)',
+              marginBottom: '0.6rem',
             }}
           >
-            Flagship Systems & Products
+            Platforms &amp; Projects
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {PRODUCT_NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  onNavigateRoute(item.route);
-                  onClose();
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '0.75rem 0.95rem',
-                  borderRadius: '12px',
-                  background: item.mobileCardBg,
-                  border: `1px solid ${item.mobileCardBorder}`,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  width: '100%',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div
-                    style={{
-                      width: '34px',
-                      height: '34px',
-                      borderRadius: '8px',
-                      background: item.badgeBg,
-                      color: item.iconColor,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    {renderMobileIcon(item.id)}
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.88rem', color: item.mobileTitleColor }}>
-                      {item.mobileName}
+            {PRODUCT_NAV_ITEMS.map((item) => {
+              const accent =
+                item.id === 'fitcore' ? '#34D399' : item.id === 'admissionzen' ? '#FBBF24' : '#60A5FA';
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    onNavigateRoute(item.route);
+                    onClose();
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0.72rem 0.9rem',
+                    borderRadius: '11px',
+                    background: '#0C1528',
+                    border: '1px solid var(--hair)',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    width: '100%',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+                    <div
+                      style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '8px',
+                        background: 'rgba(255, 255, 255, 0.04)',
+                        border: '1px solid var(--hair)',
+                        color: accent,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {renderMobileIcon(item.id)}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: item.mobileSubtitleColor }}>
-                      {item.mobileSubtitle}
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#F8FAFC' }}>
+                        {item.mobileName}
+                      </div>
+                      <div style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                        {item.mobileSubtitle}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowRight size={16} color={item.iconColor} />
-              </button>
-            ))}
+                  <ArrowRight size={15} color={accent} />
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* General Navigation Group */}
-        <div style={{ marginBottom: '1.5rem' }}>
+        {/* Homepage Sections */}
+        <div style={{ marginBottom: '1.35rem' }}>
           <div
             style={{
-              fontSize: '0.72rem',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.68rem',
               textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              color: '#94A3B8',
-              fontWeight: 700,
+              letterSpacing: '0.12em',
+              color: 'var(--ink-dim)',
               marginBottom: '0.5rem',
-              paddingLeft: '0.25rem',
             }}
           >
             Navigation
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            {MOBILE_SECTION_LINKS.map((link) => (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+            {SECTION_ITEMS.map((link) => (
               <button
                 key={link.sectionId}
                 type="button"
@@ -177,60 +188,51 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '0.75rem 0.95rem',
-                  borderRadius: '10px',
-                  color: 'var(--color-navy)',
-                  background: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  padding: '0.72rem 0.65rem',
+                  borderRadius: '9px',
+                  color: '#E2E8F0',
+                  background: 'transparent',
+                  border: 'none',
+                  borderBottom: '1px solid rgba(148, 163, 184, 0.08)',
                   fontWeight: 600,
-                  fontSize: '0.9rem',
+                  fontSize: '0.92rem',
                   cursor: 'pointer',
                   textAlign: 'left',
-                  transition: 'all 0.15s ease',
                   width: '100%',
+                  fontFamily: 'inherit',
                 }}
               >
                 <span>{link.label}</span>
-                <ArrowRight size={15} color="#94A3B8" />
+                <ArrowRight size={14} color="#64748B" />
               </button>
             ))}
           </div>
         </div>
 
-        {/* Quick Contact & Action CTA */}
-        <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid #E2E8F0' }}>
-          <div
-            style={{
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              color: 'var(--text-muted)',
-              textTransform: 'uppercase',
-              marginBottom: '0.75rem',
-              letterSpacing: '0.04em',
-            }}
-          >
-            Instant Connect
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
+        {/* Direct Contact + Primary CTA */}
+        <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--hair)' }}>
+          <div style={{ display: 'flex', gap: '0.55rem', marginBottom: '0.9rem' }}>
             <a
               href={SITE_CONFIG.contact.whatsappBaseUrl}
               target="_blank"
               rel="noreferrer"
               style={{
-                display: 'flex',
+                flex: 1,
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.65rem',
-                padding: '0.7rem 0.9rem',
-                background: '#F0FDF4',
-                border: '1px solid #BBF7D0',
+                justifyContent: 'center',
+                gap: '0.45rem',
+                padding: '0.68rem',
+                background: 'rgba(16, 185, 129, 0.12)',
+                border: '1px solid rgba(52, 211, 153, 0.28)',
                 borderRadius: '10px',
-                color: '#15803D',
+                color: '#6EE7B7',
                 textDecoration: 'none',
-                fontSize: '0.88rem',
+                fontSize: '0.82rem',
                 fontWeight: 600,
               }}
             >
-              <MessageCircle size={18} /> Chat on WhatsApp
+              <MessageCircle size={15} /> WhatsApp
             </a>
             <button
               type="button"
@@ -239,22 +241,23 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                 onOpenEmailModal();
               }}
               style={{
-                display: 'flex',
+                flex: 1,
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.65rem',
-                padding: '0.7rem 0.9rem',
-                background: '#EFF6FF',
-                border: '1px solid #BFDBFE',
+                justifyContent: 'center',
+                gap: '0.45rem',
+                padding: '0.68rem',
+                background: 'rgba(56, 189, 248, 0.08)',
+                border: '1px solid var(--hair-strong)',
                 borderRadius: '10px',
-                color: 'var(--color-primary)',
-                fontSize: '0.88rem',
+                color: '#E2E8F0',
+                fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                width: '100%',
-                textAlign: 'left',
+                fontFamily: 'inherit',
               }}
             >
-              <Mail size={18} /> Send an Email
+              <Mail size={15} /> Email
             </button>
           </div>
 
@@ -264,10 +267,10 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
               onClose();
               onScrollToSection('contact-form');
             }}
-            className="ui-btn ui-btn-primary"
-            style={{ width: '100%', padding: '0.85rem', borderRadius: '12px' }}
+            className="cd-btn-main"
+            style={{ width: '100%' }}
           >
-            Start a Project <ArrowRight size={16} />
+            Start a Project &rarr;
           </button>
         </div>
       </div>

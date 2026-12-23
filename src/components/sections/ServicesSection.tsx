@@ -1,288 +1,169 @@
 import React, { useState } from 'react';
-import {
-  ArrowRight,
-  Code,
-  Smartphone,
-  Layers,
-  Cloud,
-  Palette,
-  Server,
-  Compass,
-  Headphones,
-  Check,
-} from 'lucide-react';
 import { SERVICES_DATA, type ServiceItem } from '../../data/services';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { SpotlightCard } from '../ui/motion/SpotlightCard';
-import { MagneticButton } from '../ui/motion/MagneticButton';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
 }
 
-const renderServiceIcon = (item: ServiceItem, color: string) => {
-  switch (item.iconName) {
+const renderServiceArt = (iconName: ServiceItem['iconName']) => {
+  switch (iconName) {
     case 'code':
-      return <Code size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="248" fill="none" aria-hidden="true">
+          <rect x="16" y="16" width="248" height="144" rx="12" stroke="#38BDF8" strokeWidth="1.4" fill="rgba(37,99,235,0.08)" />
+          <line x1="16" y1="46" x2="264" y2="46" stroke="rgba(148,163,184,0.24)" />
+          <circle cx="34" cy="31" r="3.5" fill="#60A5FA" />
+          <circle cx="46" cy="31" r="3.5" fill="#38BDF8" />
+          <rect x="34" y="64" width="118" height="12" rx="4" fill="rgba(255,255,255,0.18)" />
+          <rect x="34" y="86" width="88" height="8" rx="4" fill="rgba(148,163,184,0.22)" />
+          <rect x="172" y="64" width="74" height="72" rx="9" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" />
+        </svg>
+      );
     case 'smartphone':
-      return <Smartphone size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="232" fill="none" aria-hidden="true">
+          <rect x="92" y="10" width="96" height="156" rx="20" stroke="#34D399" strokeWidth="1.6" fill="rgba(16,185,129,0.08)" />
+          <rect x="116" y="24" width="48" height="5" rx="2.5" fill="rgba(255,255,255,0.2)" />
+          <circle cx="140" cy="84" r="22" stroke="#38BDF8" strokeWidth="1.5" fill="rgba(56,189,248,0.1)" />
+          <rect x="112" y="128" width="56" height="15" rx="7.5" fill="#10B981" />
+        </svg>
+      );
     case 'layers':
-      return <Layers size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="248" fill="none" aria-hidden="true">
+          <rect x="24" y="32" width="76" height="46" rx="9" stroke="#60A5FA" fill="rgba(37,99,235,0.1)" />
+          <rect x="180" y="32" width="76" height="46" rx="9" stroke="#38BDF8" fill="rgba(56,189,248,0.1)" />
+          <rect x="102" y="104" width="76" height="46" rx="9" stroke="#34D399" fill="rgba(16,185,129,0.1)" />
+          <path d="M100 55H180M62 78L120 104M218 78L160 104" stroke="#60A5FA" strokeDasharray="4 4" />
+        </svg>
+      );
     case 'cloud':
-      return <Cloud size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="248" fill="none" aria-hidden="true">
+          <circle cx="140" cy="88" r="60" stroke="rgba(148,163,184,0.28)" strokeDasharray="4 4" />
+          <circle cx="140" cy="88" r="30" fill="rgba(37,99,235,0.18)" stroke="#38BDF8" />
+          <circle cx="140" cy="28" r="7" fill="#38BDF8" />
+          <circle cx="200" cy="88" r="7" fill="#34D399" />
+          <circle cx="80" cy="88" r="7" fill="#60A5FA" />
+        </svg>
+      );
     case 'palette':
-      return <Palette size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="248" fill="none" aria-hidden="true">
+          <rect x="30" y="22" width="92" height="130" rx="12" stroke="#60A5FA" fill="rgba(37,99,235,0.08)" />
+          <rect x="140" y="22" width="110" height="58" rx="12" stroke="#38BDF8" fill="rgba(56,189,248,0.1)" />
+          <rect x="140" y="94" width="110" height="58" rx="12" stroke="#34D399" fill="rgba(16,185,129,0.08)" />
+        </svg>
+      );
     case 'server':
-      return <Server size={21} color={color} />;
+      return (
+        <svg viewBox="0 0 280 176" width="248" fill="none" aria-hidden="true">
+          <rect x="32" y="32" width="216" height="28" rx="7" stroke="#60A5FA" fill="rgba(37,99,235,0.1)" />
+          <rect x="32" y="74" width="216" height="28" rx="7" stroke="#38BDF8" fill="rgba(56,189,248,0.1)" />
+          <rect x="32" y="116" width="216" height="28" rx="7" stroke="#34D399" fill="rgba(16,185,129,0.1)" />
+        </svg>
+      );
     case 'compass':
-      return <Compass size={21} color={color} />;
     case 'headphones':
-      return <Headphones size={21} color={color} />;
+    default:
+      return (
+        <svg viewBox="0 0 280 176" width="232" fill="none" aria-hidden="true">
+          <path d="M140 18L206 46V98C206 134 176 154 140 162C104 154 74 134 74 98V46L140 18Z" stroke="#34D399" strokeWidth="1.6" fill="rgba(16,185,129,0.08)" />
+          <path d="M116 90L132 106L166 72" stroke="#38BDF8" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
   }
 };
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
-  const [expandedId, setExpandedId] = useState<string>('web-development');
-
-  const coreServices = SERVICES_DATA.slice(0, 4);
-  const specialistServices = SERVICES_DATA.slice(4);
+  const activeService = SERVICES_DATA[activeIndex] || SERVICES_DATA[0];
 
   return (
-    <section
-      id="services"
-      className="section-dark-elevated ncg-pad-y"
-      style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}
-    >
+    <section id="services" className="cd-chapter cd-chap-services">
       <div
         ref={ref}
-        className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}
+        className={`cd-wrap reveal-ready ${isVisible ? 'is-visible' : ''}`}
       >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            flexWrap: 'wrap',
-            gap: '1.25rem',
-            marginBottom: '2.75rem',
-          }}
-        >
-          <div style={{ maxWidth: '660px' }}>
-            <div className="ncg-eyebrow-dark">
-              <span className="ncg-eyebrow-dot" /> Technology Services
-            </div>
-            <h2 style={{ fontSize: 'var(--text-section)', color: '#FFFFFF', marginBottom: '0.6rem' }}>
-              End-to-End Engineering for{' '}
-              <span className="ncg-gradient-text-dark">Modern Businesses</span>
-            </h2>
-            <p style={{ color: '#94A3B8', fontSize: 'var(--text-body-lg)', lineHeight: 1.65 }}>
-              Hover or select a core capability below to explore deliverables and pre-fill your engineering inquiry.
-            </p>
+        <h2 className="cd-h2">
+          Capabilities built for <em>real operations.</em>
+        </h2>
+        <p className="cd-lead">
+          Select any service to preview our engineering deliverables and scope your project directly.
+        </p>
+
+        <div className="cd-srv-split">
+          <div className="cd-srv-index" role="tablist" aria-label="NexCoreGen engineering services">
+            {SERVICES_DATA.map((service, idx) => {
+              const isActive = idx === activeIndex;
+              const num = String(idx + 1).padStart(2, '0');
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`cd-srv-item ${isActive ? 'is-active' : ''}`}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
+                >
+                  <div className="cd-srv-head">
+                    <div className="cd-srv-head-left">
+                      <span className="cd-srv-n">{num}</span>
+                      <span className="cd-srv-name">{service.title}</span>
+                    </div>
+                    <span className="cd-srv-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                  <div className="cd-srv-body">{service.description}</div>
+                </button>
+              );
+            })}
           </div>
 
-          <MagneticButton
-            variant="ghost"
-            onClick={() => onSelectService('Web Development')}
-            style={{ padding: '0.76rem 1.35rem' }}
-          >
-            Request a Project Quote <ArrowRight size={15} />
-          </MagneticButton>
-        </div>
-
-        {/* Row 1: Skiper UI `skiper35`-inspired Hover Expand Interactive Deck (Top 4 Core Services) */}
-        <div className="ncg-hover-expand-deck">
-          {coreServices.map((service, idx) => {
-            const isExpanded = expandedId === service.id;
-            return (
-              <article
-                key={service.id}
-                onMouseEnter={() => setExpandedId(service.id)}
-                onClick={() => setExpandedId(service.id)}
-                className={`ncg-expand-panel ${isExpanded ? 'is-expanded' : ''}`}
+          <div className="cd-srv-stage" role="tabpanel" aria-live="polite">
+            <div>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.12em',
+                  color: 'var(--cyan)',
+                  textTransform: 'uppercase',
+                  marginBottom: '10px',
+                }}
               >
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '0.65rem',
-                      marginBottom: '1.15rem',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '46px',
-                        height: '46px',
-                        borderRadius: '13px',
-                        background: service.iconBg,
-                        border: `1px solid ${service.iconColor}44`,
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      {renderServiceIcon(service, service.iconColor)}
-                    </div>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        color: isExpanded ? '#22D3EE' : '#64748B',
-                      }}
-                    >
-                      0{idx + 1} / {service.badge}
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontSize: '1.22rem', color: '#FFFFFF', marginBottom: '0.55rem' }}>
-                    {service.title}
-                  </h3>
-
-                  <p style={{ color: '#CBD5E1', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.1rem' }}>
-                    {service.description}
-                  </p>
-
-                  <ul
-                    style={{
-                      listStyle: 'none',
-                      padding: 0,
-                      margin: 0,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.4rem',
-                    }}
-                  >
-                    {service.highlights.map((item) => (
-                      <li
-                        key={item}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.45rem',
-                          fontSize: '0.8rem',
-                          color: isExpanded ? '#E2E8F0' : '#94A3B8',
-                        }}
-                      >
-                        <Check size={14} color={service.iconColor} style={{ flexShrink: 0 }} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div style={{ paddingTop: '0.9rem', borderTop: '1px solid rgba(148, 163, 184, 0.14)' }}>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectService(service.title);
-                    }}
-                    className="ui-btn ui-btn-text"
-                    style={{
-                      color: isExpanded ? '#22D3EE' : '#93C5FD',
-                      fontWeight: 700,
-                      fontSize: '0.86rem',
-                      padding: 0,
-                    }}
-                  >
-                    Discuss {service.title} <ArrowRight size={14} />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Row 2: Aceternity Card Spotlight Grid (Specialist Services: UI/UX, API, Consulting, Support) */}
-        <div className="ncg-secondary-services-grid">
-          {specialistServices.map((service) => (
-            <SpotlightCard
-              key={service.id}
-              as="article"
-              tone="dark"
-              accentColor={`${service.iconColor}24`}
-              style={{
-                padding: '1.45rem',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                  <div
-                    style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '11px',
-                      background: service.iconBg,
-                      border: `1px solid ${service.iconColor}40`,
-                      display: 'grid',
-                      placeItems: 'center',
-                    }}
-                  >
-                    {renderServiceIcon(service, service.iconColor)}
-                  </div>
-                  <span
-                    style={{
-                      fontSize: '0.68rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: service.iconColor,
-                    }}
-                  >
-                    {service.badge}
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.08rem', color: '#FFFFFF', marginBottom: '0.45rem' }}>
-                  {service.title}
-                </h3>
-                <p style={{ color: '#94A3B8', fontSize: '0.84rem', lineHeight: 1.58, marginBottom: '0.95rem' }}>
-                  {service.description}
-                </p>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-                  {service.highlights.map((hl) => (
-                    <span
-                      key={hl}
-                      style={{
-                        fontSize: '0.72rem',
-                        color: '#CBD5E1',
-                        padding: '0.2rem 0.52rem',
-                        borderRadius: '6px',
-                        background: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(148, 163, 184, 0.14)',
-                      }}
-                    >
-                      {hl}
-                    </span>
-                  ))}
-                </div>
+                {String(activeIndex + 1).padStart(2, '0')} / {activeService.badge.toUpperCase()}
               </div>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.65rem',
+                  color: '#FFFFFF',
+                  marginBottom: '8px',
+                }}
+              >
+                {activeService.title}
+              </h3>
+              <p style={{ fontSize: '0.92rem', lineHeight: 1.62, color: 'var(--ink-muted)' }}>
+                {activeService.description}
+              </p>
+            </div>
 
-              <div style={{ paddingTop: '0.75rem', borderTop: '1px solid rgba(148, 163, 184, 0.12)' }}>
-                <button
-                  type="button"
-                  onClick={() => onSelectService(service.title)}
-                  className="ui-btn ui-btn-text"
-                  style={{
-                    color: service.iconColor,
-                    fontWeight: 700,
-                    fontSize: '0.82rem',
-                    padding: 0,
-                  }}
-                >
-                  Discuss {service.title} <ArrowRight size={13} />
-                </button>
-              </div>
-            </SpotlightCard>
-          ))}
+            <div className="cd-srv-art">{renderServiceArt(activeService.iconName)}</div>
+
+            <div>
+              <button
+                type="button"
+                className="cd-btn-subtle"
+                style={{ padding: '10px 20px', fontSize: '0.86rem' }}
+                onClick={() => onSelectService(activeService.title)}
+              >
+                Discuss {activeService.title} &rarr;
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

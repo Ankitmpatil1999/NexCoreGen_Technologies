@@ -153,7 +153,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
       <section
         id="overview"
         className="product-hero-section"
-        style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, #EFF6FF 0%, #F8FAFC 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 75% 50% at 50% 0%, rgba(37, 99, 235, 0.2) 0%, transparent 64%), linear-gradient(180deg, #07132B 0%, #060B17 100%)' }}
       >
         <div className="container">
           <div className="product-hero-grid">
@@ -180,14 +180,18 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
 
               <h1
                 style={{
-                  fontSize: 'var(--text-hero)',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'var(--text-page)',
                   color: '#FFFFFF',
                   marginBottom: '1rem',
-                  lineHeight: 1.1,
+                  lineHeight: 1.08,
+                  letterSpacing: '-0.035em',
                 }}
               >
                 One Platform.{' '}
-                <span style={{ color: '#38BDF8' }}>Complete Institution Management.</span>
+                <em style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400, color: '#7DD3FC' }}>
+                  Complete Institution Management.
+                </em>
               </h1>
 
               <p

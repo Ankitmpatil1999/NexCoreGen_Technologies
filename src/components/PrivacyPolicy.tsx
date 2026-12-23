@@ -155,7 +155,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 1. Introduction & Overview
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Welcome to <strong>{SITE_CONFIG.brandName}</strong>, operated by <strong>{SITE_CONFIG.legalEntityName}</strong> (&quot;NexCoreGen&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), a private limited company incorporated under the Companies Act, 2013, with its registered office at {SITE_CONFIG.registeredAddress}. We engineer custom web and mobile applications, backend systems, and SaaS platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong> (Gym Management &amp; Turnstile IoT), <strong>AdmissionZen</strong> (Student Admission CRM &amp; WhatsApp Outreach), and <strong>BhishiPe</strong>.
+                Welcome to <strong>{SITE_CONFIG.brandName}</strong>, operated by <strong>{SITE_CONFIG.legalEntityName}</strong> (&quot;NexCoreGen&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), based in {SITE_CONFIG.location}. We engineer custom web and mobile applications, backend systems, and SaaS platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong> (Gym Management &amp; Turnstile IoT), <strong>AdmissionZen</strong> (Student Admission CRM &amp; WhatsApp Outreach), and <strong>BhishiPe</strong>.
               </p>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
                 This Privacy Policy explains how we collect, store, process, and safeguard information provided through our website contact and product demo forms, optional WhatsApp inquiries, third-party email delivery providers (such as Resend), and our software platforms. Our practices are designed to align with applicable Indian data protection laws, including the <strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong> and the <strong>Information Technology Act, 2000</strong>.
@@ -341,46 +341,48 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 In accordance with the Information Technology Act 2000 and DPDPA Rules, if you have any questions, feedback, or grievance regarding our privacy practices, please contact our designated office:
               </p>
 
-              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(139, 92, 246, 0.28)', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
-                <div style={{ fontWeight: 800, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
+              <div style={{ background: 'var(--surface-solid)', border: '1px solid var(--hair-strong)', color: '#fff', borderRadius: '18px', padding: '2rem' }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
                   {SITE_CONFIG.legalEntityName}
                 </div>
-                <div style={{ color: '#A78BFA', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', color: '#38BDF8', fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>
                   ATTN: Data Protection &amp; Grievance Cell
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.92rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Shield size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
-                    <span>Grievance Officer: {SITE_CONFIG.authorizedContactPerson}</span>
-                  </div>
+                  {SITE_CONFIG.authorizedContactPerson && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <Shield size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
+                      <span>Grievance Officer: {SITE_CONFIG.authorizedContactPerson}</span>
+                    </div>
+                  )}
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Mail size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <Mail size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                     <span>Email: <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: '#fff', textDecoration: 'underline' }}>{SITE_CONFIG.contact.email}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Phone size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <Phone size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                     <span>Phone: <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: '#fff' }}>{SITE_CONFIG.contact.phoneDisplay}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-                    <MapPin size={18} color="#A78BFA" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span>Registered Office: {SITE_CONFIG.registeredAddress}</span>
+                    <MapPin size={18} color="#38BDF8" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>Location: {SITE_CONFIG.registeredAddress || SITE_CONFIG.location}</span>
                   </div>
 
                   {SITE_CONFIG.cin && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#D4D4E4' }}>
-                      <Lock size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#CBD5E1' }}>
+                      <Lock size={18} color="#38BDF8" style={{ flexShrink: 0 }} />
                       <span>CIN: {SITE_CONFIG.cin}</span>
                     </div>
                   )}
                 </div>
 
-                <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+                <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid var(--hair)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                   <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Response time: Usually within 24 to 48 business hours.</span>
-                  <button onClick={onBackToHome} className="btn btn-white" style={{ fontSize: '0.82rem', padding: '0.5rem 1rem' }}>
+                  <button onClick={onBackToHome} className="cd-btn-subtle" style={{ fontSize: '0.82rem', padding: '0.52rem 1.1rem' }}>
                     Return to Homepage
                   </button>
                 </div>

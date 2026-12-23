@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Logo } from '../Logo';
 import { Navigation } from './Navigation';
 import { MobileNavigation } from './MobileNavigation';
-import { ScrollProgressBar } from '../ui/motion/ScrollProgressBar';
-import { MagneticButton } from '../ui/motion/MagneticButton';
 import { ROUTES } from '../../config/site';
 
 interface HeaderProps {
@@ -13,7 +11,7 @@ interface HeaderProps {
   onOpenEmailModal: () => void;
 }
 
-const OBSERVED_SECTIONS = ['home', 'about', 'services', 'products', 'portfolio', 'why-us', 'process', 'contact'];
+const OBSERVED_SECTIONS = ['home', 'about', 'services', 'products', 'portfolio', 'process', 'faq', 'contact'];
 
 export const Header: React.FC<HeaderProps> = ({
   onNavigateRoute,
@@ -23,11 +21,15 @@ export const Header: React.FC<HeaderProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 18);
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, y / max) : 0);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -49,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
           }
         }
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
+      { rootMargin: '-32% 0px -56% 0px', threshold: 0.01 }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -58,31 +60,26 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <ScrollProgressBar />
-      <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
-        <div
-          className="container"
-          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}
-        >
-          {/* Brand Logo */}
+      <div
+        className="cd-scroll-beam"
+        aria-hidden="true"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
+      <header className={`cd-header ${isScrolled ? 'is-scrolled' : ''}`}>
+        <div className="cd-wrap cd-nav-inner">
           <a
             href={ROUTES.HOME}
+            aria-label="NexCoreGen Home"
             onClick={(e) => {
               e.preventDefault();
               onNavigateRoute(ROUTES.HOME);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              textDecoration: 'none',
-              flexShrink: 0,
-            }}
+            style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
           >
-            <Logo variant="dark" size="sm" showTagline={false} />
+            <Logo variant="dark" size="md" showTagline={false} />
           </a>
 
-          {/* Desktop Sliding Pill Navigation */}
           <Navigation
             activeSection={activeSection}
             productsDropdownOpen={productsDropdownOpen}
@@ -91,42 +88,26 @@ export const Header: React.FC<HeaderProps> = ({
             onScrollToSection={onScrollToSection}
           />
 
-          {/* Right Action: Moving Border Magnetic CTA & Mobile Trigger */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div className="desktop-nav-links" style={{ display: 'none' }}>
-              <MagneticButton
-                href="#contact-form"
-                variant="moving-border"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onScrollToSection('contact-form');
-                }}
-                style={{ fontSize: '0.86rem' }}
-              >
-                Get a Demo <ArrowRight size={15} color="#22D3EE" />
-              </MagneticButton>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <a
+              href="#contact-form"
+              className="cd-nav-cta"
+              onClick={(e) => {
+                e.preventDefault();
+                onScrollToSection('contact-form');
+              }}
+            >
+              Start a Project &rarr;
+            </a>
 
             <button
               type="button"
-              className="mobile-menu-trigger"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="cd-mob-btn"
+              onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
-              style={{
-                display: 'none',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                background: mobileMenuOpen ? 'rgba(34, 211, 238, 0.18)' : 'rgba(13, 25, 52, 0.9)',
-                border: '1px solid rgba(148, 163, 184, 0.28)',
-                color: '#F8FAFC',
-                cursor: 'pointer',
-              }}
             >
-              {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>

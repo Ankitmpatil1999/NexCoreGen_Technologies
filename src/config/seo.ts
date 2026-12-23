@@ -101,10 +101,8 @@ export function getRouteStructuredData(pathname: string): Record<string, unknown
     foundingDate: '2026-12-22',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE_CONFIG.registeredOffice.street,
       addressLocality: SITE_CONFIG.registeredOffice.city,
       addressRegion: SITE_CONFIG.registeredOffice.state,
-      postalCode: SITE_CONFIG.registeredOffice.postalCode,
       addressCountry: SITE_CONFIG.registeredOffice.countryCode,
     },
     contactPoint: {

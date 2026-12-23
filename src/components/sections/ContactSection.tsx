@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Mail, Phone, MapPin, Send, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { MessageCircle, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { ROUTES, SITE_CONFIG } from '../../config/site';
 import { SERVICES_DATA } from '../../data/services';
 import {
@@ -15,34 +15,6 @@ interface ContactSectionProps {
   onOpenEmailModal: () => void;
   preselectedService?: string;
 }
-
-const formLabel: React.CSSProperties = {
-  display: 'block',
-  fontSize: '0.76rem',
-  fontWeight: 700,
-  color: '#334155',
-  marginBottom: '0.35rem',
-  letterSpacing: '0.02em',
-};
-
-const formInput: React.CSSProperties = {
-  width: '100%',
-  padding: '0.72rem 0.95rem',
-  background: '#FFFFFF',
-  border: '1px solid var(--border-strong)',
-  borderRadius: 'var(--radius-sm)',
-  color: 'var(--text-dark)',
-  fontSize: '0.9rem',
-  outline: 'none',
-  fontFamily: 'inherit',
-};
-
-const fieldErrorStyle: React.CSSProperties = {
-  color: '#DC2626',
-  fontSize: '0.74rem',
-  marginTop: '0.28rem',
-  fontWeight: 600,
-};
 
 const SERVICE_OPTIONS = [
   ...SERVICES_DATA.map((s) => s.title),
@@ -144,194 +116,95 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section
-      id="contact"
-      className="section-dark-elevated ncg-pad-y"
-      style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}
-    >
+    <section id="contact" className="cd-chapter cd-chap-contact">
       <div
         ref={ref}
-        className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}
+        className={`cd-wrap cd-contact-split reveal-ready ${isVisible ? 'is-visible' : ''}`}
       >
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-            gap: 'clamp(1.75rem, 4vw, 2.75rem)',
-            alignItems: 'stretch',
-          }}
-        >
-          {/* Left Column: Deep Navy Executive Contact Panel */}
-          <div
-            className="cosmic-glass"
-            style={{
-              borderRadius: '24px',
-              padding: 'clamp(1.75rem, 3.8vw, 2.5rem)',
-              color: '#FFFFFF',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              position: 'relative',
-              overflow: 'hidden',
-              background:
-                'radial-gradient(ellipse 80% 60% at 95% 5%, rgba(34, 211, 238, 0.14) 0%, transparent 62%), linear-gradient(160deg, rgba(13, 25, 52, 0.85) 0%, rgba(6, 13, 30, 0.94) 100%)',
-              borderColor: 'rgba(56, 189, 248, 0.24)',
-            }}
-          >
-            <div style={{ position: 'relative', zIndex: 1 }}>
-              <div className="ncg-eyebrow-dark">
-                <span className="ncg-eyebrow-dot" /> Business &amp; Technical Inquiries
-              </div>
+        {/* Left Column: Direct Engineering Contact */}
+        <div>
+          <h2 className="cd-h2">
+            Let&apos;s build something <em>lasting.</em>
+          </h2>
+          <p className="cd-lead" style={{ marginBottom: '28px' }}>
+            Connect directly with our engineering team for a product walkthrough or custom software
+            scope.
+          </p>
 
-              <h2
-                style={{
-                  fontSize: 'clamp(1.75rem, 3.2vw, 2.45rem)',
-                  color: '#FFFFFF',
-                  marginBottom: '0.9rem',
-                  lineHeight: 1.15,
-                }}
-              >
-                Start a Conversation About Your{' '}
-                <span className="ncg-gradient-text-dark">Next System</span>
-              </h2>
+          <div className="cd-contact-direct">
+            <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} className="cd-c-item">
+              <small>Phone</small>
+              <strong>{SITE_CONFIG.contact.phoneDisplay}</strong>
+            </a>
 
-              <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '2rem' }}>
-                Share your product or custom engineering requirements. You will connect directly with our engineering
-                team—whether for a custom software build, CampusOne ERP, FitCore OS, or AdmissionZen.
-              </p>
+            <button
+              id="quick-contact-email"
+              type="button"
+              className="cd-c-item"
+              onClick={onOpenEmailModal}
+            >
+              <small>Email (Choose Mail App)</small>
+              <strong>{SITE_CONFIG.contact.email}</strong>
+            </button>
 
-              {/* Direct Contact Details */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
-                <a
-                  href={`tel:+${SITE_CONFIG.contact.phoneDigits}`}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.9rem',
-                    color: '#FFFFFF',
-                    textDecoration: 'none',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(56, 189, 248, 0.16)',
-                  }}
-                >
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                    <Phone size={17} color="#22D3EE" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Phone</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{SITE_CONFIG.contact.phoneDisplay}</div>
-                  </div>
-                </a>
-
-                <button
-                  id="quick-contact-email"
-                  type="button"
-                  onClick={onOpenEmailModal}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.9rem',
-                    color: '#FFFFFF',
-                    textAlign: 'left',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(56, 189, 248, 0.16)',
-                    cursor: 'pointer',
-                    width: '100%',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                    <Mail size={17} color="#22D3EE" />
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Email</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.92rem', wordBreak: 'break-all', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-                      {SITE_CONFIG.contact.email}
-                    </div>
-                  </div>
-                </button>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.9rem',
-                    padding: '0.85rem 1rem',
-                    borderRadius: '14px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(56, 189, 248, 0.16)',
-                  }}
-                >
-                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                    <MapPin size={17} color="#22D3EE" />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Location</div>
-                    <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>{SITE_CONFIG.location}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct Consultation & WhatsApp Actions */}
-            <div style={{ position: 'relative', zIndex: 1, display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <a
-                href={SITE_CONFIG.contact.whatsappBaseUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="ui-btn"
-                style={{ background: '#059669', color: '#FFFFFF', flex: 1, minWidth: '150px', borderRadius: '12px' }}
-              >
-                <MessageCircle size={16} /> WhatsApp Direct
-              </a>
-              <button
-                id="btn-send-email"
-                type="button"
-                onClick={onOpenEmailModal}
-                className="ui-btn btn-ghost-light"
-                style={{ flex: 1, minWidth: '150px', borderRadius: '12px' }}
-              >
-                Schedule Consultation <ArrowRight size={15} />
-              </button>
+            <div className="cd-c-item" style={{ cursor: 'default' }}>
+              <small>Location</small>
+              <strong>{SITE_CONFIG.location}</strong>
             </div>
           </div>
 
-          {/* Right Column: High-Contrast Crisp White Corporate Inquiry Form */}
-          <div id="contact-form" className="ncg-light-form-card">
-            {formSubmitted ? (
-              <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '2rem 0.75rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
-                  <CheckCircle2 size={44} color="#16A34A" />
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <a
+              href={SITE_CONFIG.contact.whatsappBaseUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="cd-btn-main cd-btn-emerald"
+              style={{ padding: '11px 20px', fontSize: '0.86rem' }}
+            >
+              WhatsApp Direct
+            </a>
+            <button
+              id="btn-send-email"
+              type="button"
+              onClick={onOpenEmailModal}
+              className="cd-btn-subtle"
+              style={{ padding: '11px 20px', fontSize: '0.86rem' }}
+            >
+              Email Options &rarr;
+            </button>
+          </div>
+        </div>
+
+        {/* Right Column: Concept D Dark Inquiry Form */}
+        <div id="contact-form" className="cd-c-box">
+          {formSubmitted ? (
+            <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '1.5rem 0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
+                <CheckCircle2 size={44} color="#34D399" />
+              </div>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: '#FFFFFF', marginBottom: '0.35rem' }}>
+                Thank You, {formData.fullName}!
+              </h3>
+              {referenceId && (
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--cyan)', marginBottom: '0.75rem' }}>
+                  Reference ID: {referenceId}
                 </div>
-                <h3 style={{ fontSize: '1.45rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>
-                  Thank You, {formData.fullName}!
-                </h3>
-                {referenceId && (
-                  <div style={{ fontSize: '0.8rem', color: 'var(--color-primary)', fontWeight: 700, marginBottom: '0.75rem' }}>
-                    Reference ID: {referenceId}
-                  </div>
-                )}
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                  Your project inquiry has been confirmed and received by our engineering team. If you prefer an
-                  optional quick chat, you can also reach us on WhatsApp below.
-                </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '360px', margin: '0 auto 1.25rem auto' }}>
-                  <a
-                    href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=${encodeURIComponent(
-                      `Project Inquiry (${referenceId || 'Website'})\nName: ${formData.fullName}\nService: ${formData.service}\nBudget: ${formData.budget}\nPhone: ${formData.phone}`
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ui-btn"
-                    style={{ background: '#16A34A', color: '#FFFFFF' }}
-                  >
-                    <MessageCircle size={17} /> Optional: Message on WhatsApp
-                  </a>
-                </div>
+              )}
+              <p style={{ color: 'var(--ink-muted)', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                Your project inquiry has been confirmed and received by our engineering team. You can
+                also reach us on WhatsApp if you prefer a quick chat.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '340px', margin: '0 auto 1.25rem auto' }}>
+                <a
+                  href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=${encodeURIComponent(
+                    `Project Inquiry (${referenceId || 'Website'})\nName: ${formData.fullName}\nService: ${formData.service}\nBudget: ${formData.budget}\nPhone: ${formData.phone}`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cd-btn-main cd-btn-emerald"
+                >
+                  <MessageCircle size={16} /> Optional: Message on WhatsApp
+                </a>
                 <button
                   type="button"
                   onClick={() => {
@@ -349,212 +222,189 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       website: '',
                     });
                   }}
-                  className="ui-btn ui-btn-secondary"
+                  className="cd-btn-subtle"
                 >
                   Submit Another Inquiry
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleFormSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <div style={{ marginBottom: '0.25rem' }}>
-                  <h3 style={{ fontSize: '1.3rem', color: 'var(--color-navy)', marginBottom: '0.25rem' }}>
-                    Project &amp; Demo Inquiry Form
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
-                    Fill in your details below and we will respond promptly.
-                  </p>
-                </div>
+            </div>
+          ) : (
+            <form onSubmit={handleFormSubmit} noValidate className="cd-c-fields">
+              {/* Honeypot spam trap */}
+              <input
+                type="text"
+                name="website"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+              />
 
-                {/* Honeypot spam trap */}
-                <input
-                  type="text"
-                  name="website"
-                  value={formData.website}
-                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
-                />
-
-                {submitError && (
-                  <div
-                    role="alert"
-                    style={{
-                      background: 'var(--color-danger-light)',
-                      border: '1px solid #FECACA',
-                      color: '#991B1B',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '0.8rem 1rem',
-                      fontSize: '0.84rem',
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.55rem',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span>{submitError}</span>
-                  </div>
-                )}
-
-                <div className="contact-form-grid">
-                  <div>
-                    <label htmlFor="contact-fullName" style={formLabel}>Full Name *</label>
-                    <input
-                      id="contact-fullName"
-                      type="text"
-                      required
-                      placeholder="Rahul Sharma"
-                      value={formData.fullName}
-                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      style={formInput}
-                    />
-                    {fieldErrors.fullName && <div style={fieldErrorStyle}>{fieldErrors.fullName}</div>}
-                  </div>
-                  <div>
-                    <label htmlFor="contact-org" style={formLabel}>Company / Institution</label>
-                    <input
-                      id="contact-org"
-                      type="text"
-                      placeholder="Organization name"
-                      value={formData.organization}
-                      onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      style={formInput}
-                    />
-                  </div>
-                </div>
-
-                <div className="contact-form-grid">
-                  <div>
-                    <label htmlFor="contact-phone" style={formLabel}>Phone Number *</label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      required
-                      placeholder={SITE_CONFIG.contact.phoneDisplay}
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      style={formInput}
-                    />
-                    {fieldErrors.phone && <div style={fieldErrorStyle}>{fieldErrors.phone}</div>}
-                  </div>
-                  <div>
-                    <label htmlFor="contact-email" style={formLabel}>Email Address *</label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      placeholder="rahul@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      style={formInput}
-                    />
-                    {fieldErrors.email && <div style={fieldErrorStyle}>{fieldErrors.email}</div>}
-                  </div>
-                </div>
-
-                <div className="contact-form-grid">
-                  <div>
-                    <label htmlFor="contact-service" style={formLabel}>Required Service *</label>
-                    <select
-                      id="contact-service"
-                      required
-                      value={formData.service}
-                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      style={formInput}
-                    >
-                      <option value="">Select a service...</option>
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    {fieldErrors.service && <div style={fieldErrorStyle}>{fieldErrors.service}</div>}
-                  </div>
-                  <div>
-                    <label htmlFor="contact-budget" style={formLabel}>Estimated Budget *</label>
-                    <select
-                      id="contact-budget"
-                      required
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      style={formInput}
-                    >
-                      <option value="">Select estimated budget...</option>
-                      {BUDGET_OPTIONS.map((b) => (
-                        <option key={b} value={b}>
-                          {b}
-                        </option>
-                      ))}
-                    </select>
-                    {fieldErrors.budget && <div style={fieldErrorStyle}>{fieldErrors.budget}</div>}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-description" style={formLabel}>Project Description *</label>
-                  <textarea
-                    id="contact-description"
-                    rows={3}
-                    required
-                    placeholder="Briefly describe your goals, timeline, or product demo requirements..."
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    style={{ ...formInput, resize: 'vertical' }}
-                  />
-                  {fieldErrors.description && <div style={fieldErrorStyle}>{fieldErrors.description}</div>}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-consent"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      gap: '0.55rem',
-                      fontSize: '0.78rem',
-                      color: 'var(--text-secondary)',
-                      cursor: 'pointer',
-                      lineHeight: 1.45,
-                    }}
-                  >
-                    <input
-                      id="contact-consent"
-                      type="checkbox"
-                      checked={formData.privacyConsent}
-                      onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
-                      style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
-                    />
-                    <span>
-                      I agree to the{' '}
-                      <Link to={ROUTES.PRIVACY} style={{ color: 'var(--color-primary)', textDecoration: 'underline', fontWeight: 600 }}>
-                        Privacy Policy
-                      </Link>{' '}
-                      and consent to {SITE_CONFIG.brandName} processing my inquiry details to respond to my request. *
-                    </span>
-                  </label>
-                  {fieldErrors.privacyConsent && <div style={fieldErrorStyle}>{fieldErrors.privacyConsent}</div>}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={formIsSubmitting}
-                  className="ui-btn ui-btn-primary"
-                  style={{ width: '100%', padding: '0.92rem', fontSize: '0.95rem', borderRadius: '12px' }}
+              {submitError && (
+                <div
+                  role="alert"
+                  className="full"
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.12)',
+                    border: '1px solid rgba(248, 113, 113, 0.35)',
+                    color: '#FCA5A5',
+                    borderRadius: '10px',
+                    padding: '11px 14px',
+                    fontSize: '0.84rem',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.55rem',
+                    lineHeight: 1.5,
+                  }}
                 >
-                  {formIsSubmitting ? (
-                    <span>Submitting Inquiry...</span>
-                  ) : (
-                    <>
-                      <Send size={15} /> Submit Project Inquiry
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </div>
+                  <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="contact-fullName" className="cd-f-label">Full Name *</label>
+                <input
+                  id="contact-fullName"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  className="cd-f-input"
+                />
+                {fieldErrors.fullName && <div className="cd-f-err">{fieldErrors.fullName}</div>}
+              </div>
+
+              <div>
+                <label htmlFor="contact-org" className="cd-f-label">Company / Institution</label>
+                <input
+                  id="contact-org"
+                  type="text"
+                  placeholder="Organization name"
+                  value={formData.organization}
+                  onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                  className="cd-f-input"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-phone" className="cd-f-label">Phone Number *</label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  required
+                  placeholder={SITE_CONFIG.contact.phoneDisplay}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="cd-f-input"
+                />
+                {fieldErrors.phone && <div className="cd-f-err">{fieldErrors.phone}</div>}
+              </div>
+
+              <div>
+                <label htmlFor="contact-email" className="cd-f-label">Email Address *</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  placeholder="name@company.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="cd-f-input"
+                />
+                {fieldErrors.email && <div className="cd-f-err">{fieldErrors.email}</div>}
+              </div>
+
+              <div>
+                <label htmlFor="contact-service" className="cd-f-label">Required Service *</label>
+                <select
+                  id="contact-service"
+                  required
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="cd-f-input"
+                >
+                  <option value="">Select a service...</option>
+                  {SERVICE_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+                {fieldErrors.service && <div className="cd-f-err">{fieldErrors.service}</div>}
+              </div>
+
+              <div>
+                <label htmlFor="contact-budget" className="cd-f-label">Estimated Budget *</label>
+                <select
+                  id="contact-budget"
+                  required
+                  value={formData.budget}
+                  onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                  className="cd-f-input"
+                >
+                  <option value="">Select estimated budget...</option>
+                  {BUDGET_OPTIONS.map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+                {fieldErrors.budget && <div className="cd-f-err">{fieldErrors.budget}</div>}
+              </div>
+
+              <div className="full">
+                <label htmlFor="contact-description" className="cd-f-label">Project Description *</label>
+                <textarea
+                  id="contact-description"
+                  rows={3}
+                  required
+                  placeholder="Briefly describe your goals, timeline, or product demo requirements..."
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  className="cd-f-input"
+                  style={{ resize: 'vertical' }}
+                />
+                {fieldErrors.description && <div className="cd-f-err">{fieldErrors.description}</div>}
+              </div>
+
+              <div className="full">
+                <label htmlFor="contact-consent" className="cd-consent-row">
+                  <input
+                    id="contact-consent"
+                    type="checkbox"
+                    checked={formData.privacyConsent}
+                    onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
+                  />
+                  <span>
+                    I agree to the{' '}
+                    <Link
+                      to={ROUTES.PRIVACY}
+                      style={{ color: 'var(--cyan)', textDecoration: 'underline', fontWeight: 600 }}
+                    >
+                      Privacy Policy
+                    </Link>{' '}
+                    and consent to {SITE_CONFIG.brandName} processing my inquiry details to respond
+                    to my request. *
+                  </span>
+                </label>
+                {fieldErrors.privacyConsent && (
+                  <div className="cd-f-err">{fieldErrors.privacyConsent}</div>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={formIsSubmitting}
+                className="cd-btn-main full"
+              >
+                {formIsSubmitting ? 'Submitting Inquiry...' : 'Submit Project Inquiry →'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
