@@ -2,547 +2,449 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   GraduationCap,
+  Dumbbell,
+  Play,
   Users,
   CalendarCheck,
-  Calculator,
-  BookOpen,
+  Wallet,
   BarChart3,
-  Dumbbell,
-  QrCode,
-  Activity,
-  Play,
-  Lock,
-  Radio,
   CheckCircle2,
+  ClipboardList,
+  ShieldCheck,
+  Wifi,
 } from 'lucide-react';
 import { ROUTES } from '../../config/site';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { MagneticButton } from '../ui/motion/MagneticButton';
 
 interface ProductsShowcaseProps {
   onNavigateRoute: (route: string, hash?: string) => void;
   onOpenFitCoreVideo: () => void;
 }
 
-type CampusPreviewLens = 'attendance' | 'fees' | 'academics';
-
-const CAMPUS_LENS_DATA: Record<
-  CampusPreviewLens,
-  {
-    label: string;
-    metricLabel: string;
-    bars: Array<{ label: string; pct: number; color: string }>;
-    footerNote: string;
-  }
-> = {
+const CAMPUS_PREVIEW_TABS = {
+  admissions: {
+    label: 'Admissions',
+    metricA: { label: 'Inquiries Tracked', value: '1,240' },
+    metricB: { label: 'Verified Seats', value: '684' },
+    rows: [
+      { title: 'B.Tech CSE — Batch 2026', tag: 'Document Check', status: 'In Review' },
+      { title: 'Merit Seat Allocation', tag: 'Registrar Queue', status: 'Synced' },
+    ],
+  },
   attendance: {
     label: 'Attendance',
-    metricLabel: 'Illustrative Department Attendance (%)',
-    bars: [
-      { label: 'CSE', pct: 94, color: '#38BDF8' },
-      { label: 'ECE', pct: 89, color: '#60A5FA' },
-      { label: 'ME', pct: 86, color: '#3B82F6' },
-      { label: 'IT', pct: 92, color: '#00D2FF' },
-      { label: 'MBA', pct: 90, color: '#60A5FA' },
+    metricA: { label: 'Daily Average', value: '92.8%' },
+    metricB: { label: 'Departments', value: '8 Active' },
+    rows: [
+      { title: 'Morning Biometric & Roll Sync', tag: 'Faculty Portal', status: 'Live' },
+      { title: 'Parent Absence Alerts', tag: 'Notification Queue', status: 'Ready' },
     ],
-    footerNote: 'Sample data • Biometric & RFID sync',
   },
   fees: {
-    label: 'Fee Ledger',
-    metricLabel: 'Illustrative Term Collection Progress (%)',
-    bars: [
-      { label: 'Sem 1', pct: 96, color: '#4ADE80' },
-      { label: 'Sem 3', pct: 88, color: '#38BDF8' },
-      { label: 'Sem 5', pct: 91, color: '#60A5FA' },
-      { label: 'Sem 7', pct: 95, color: '#4ADE80' },
-      { label: 'Hostel', pct: 84, color: '#38BDF8' },
+    label: 'Fees (64-bit)',
+    metricA: { label: 'Precision Engine', value: '0.00 Drift' },
+    metricB: { label: 'Collection Rate', value: '93.4%' },
+    rows: [
+      { title: 'Tuition + Scholarship Ledger', tag: 'Integer Paise', status: 'Balanced' },
+      { title: 'Receipt & Audit Export', tag: 'Accountant View', status: 'Verified' },
     ],
-    footerNote: 'Sample data • 64-bit integer Paise ledger',
   },
-  academics: {
-    label: 'Academics',
-    metricLabel: 'Illustrative NBA CO-PO Attainment (%)',
-    bars: [
-      { label: 'CO1', pct: 85, color: '#38BDF8' },
-      { label: 'CO2', pct: 91, color: '#00D2FF' },
-      { label: 'CO3', pct: 79, color: '#60A5FA' },
-      { label: 'CO4', pct: 88, color: '#38BDF8' },
-      { label: 'CO5', pct: 93, color: '#4ADE80' },
+  exams: {
+    label: 'Examinations',
+    metricA: { label: 'Hall Tickets', value: '2,420' },
+    metricB: { label: 'CO-PO Mapping', value: 'NBA Ready' },
+    rows: [
+      { title: 'Semester Grade Card Generation', tag: 'Exam Cell', status: 'Published' },
+      { title: 'Internal Marks Verification', tag: 'HOD Approval', status: 'Locked' },
     ],
-    footerNote: 'Sample data • Automated accreditation reports',
   },
-};
+} as const;
+
+type CampusTabKey = keyof typeof CAMPUS_PREVIEW_TABS;
 
 export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
   onNavigateRoute,
   onOpenFitCoreVideo,
 }) => {
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
-  const [campusLens, setCampusLens] = useState<CampusPreviewLens>('attendance');
-  const [nfcSimulated, setNfcSimulated] = useState<boolean>(false);
-
-  const activeCampusLens = CAMPUS_LENS_DATA[campusLens];
+  const [campusTab, setCampusTab] = useState<CampusTabKey>('admissions');
+  const currentCampus = CAMPUS_PREVIEW_TABS[campusTab];
 
   return (
     <section
       id="products"
-      style={{
-        padding: 'var(--space-section-y) 0',
-        background: 'var(--bg-white)',
-        borderBottom: '1px solid var(--border-color)',
-      }}
+      className="section-light-white bg-tech-grid-light ncg-pad-y"
+      style={{ borderBottom: '1px solid #E2E8F0' }}
     >
-      <div
-        ref={ref}
-        className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}
-      >
-        {/* Unified Section Heading */}
-        <div style={{ maxWidth: '720px', marginBottom: '3rem' }}>
-          <div
-            style={{
-              color: 'var(--color-primary)',
-              fontWeight: 700,
-              fontSize: 'var(--text-label)',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              marginBottom: '0.5rem',
-            }}
-          >
-            Our Products
+      <div ref={ref} className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}>
+        <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 3.25rem auto' }}>
+          <div className="ncg-eyebrow-light">
+            <span className="ncg-eyebrow-dot" /> Proprietary Software Products
           </div>
-          <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.6rem' }}>
-            Proprietary Software Platforms Built for Real Operations
+          <h2 style={{ fontSize: 'var(--text-section)', color: '#071A3A', marginBottom: '0.7rem' }}>
+            Flagship Platforms Built by{' '}
+            <span className="ncg-gradient-text-light">NexCoreGen</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)', lineHeight: 1.6 }}>
-            Flagship operating systems designed and engineered in-house by NexCoreGen Technologies for higher
-            education institutions and fitness businesses.
+          <p style={{ color: '#475569', fontSize: 'var(--text-body-lg)', lineHeight: 1.65 }}>
+            Purpose-built commercial software products—each engineered with its own domain workflow, security model,
+            and interactive operations console.
           </p>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-          {/* ==============================================================
-              PRODUCT 1: CAMPUSONE ERP
-             ============================================================== */}
-          <div id="campusone" className="card-product" style={{ background: 'var(--bg-page)' }}>
-            <div className="product-split-grid">
-              {/* Left Info */}
-              <div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+          {/* 1. CampusOne ERP Showcase (Royal Blue & Electric Cyan Identity) */}
+          <article id="campusone" className="ncg-product-feature-card">
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.15rem' }}>
                 <div
                   style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    color: '#1D4ED8',
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
-                    marginBottom: '0.65rem',
-                  }}
-                >
-                  <GraduationCap size={16} /> Higher Education ERP
-                </div>
-
-                <h3 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                  CampusOne ERP
-                </h3>
-
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '1.35rem' }}>
-                  A dual-database multi-tenant College ERP for engineering colleges and universities—unifying student
-                  records, attendance, a 64-bit Paise financial ledger, academic workflows, and NBA/NAAC reporting.
-                </p>
-
-                <div
-                  style={{
+                    width: '52px',
+                    height: '52px',
+                    borderRadius: '15px',
+                    background: 'linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%)',
+                    color: '#FFFFFF',
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))',
-                    gap: '0.65rem',
-                    marginBottom: '1.75rem',
+                    placeItems: 'center',
+                    boxShadow: '0 10px 24px -8px rgba(37, 99, 235, 0.55)',
+                    flexShrink: 0,
                   }}
                 >
-                  {[
-                    { icon: Users, label: 'Student Management' },
-                    { icon: CalendarCheck, label: 'Attendance Overview' },
-                    { icon: Calculator, label: 'Fee & Paise Ledger' },
-                    { icon: BookOpen, label: 'Academic Management' },
-                    { icon: BarChart3, label: 'NBA / NAAC Reports' },
-                  ].map((mod) => {
-                    const Icon = mod.icon;
-                    return (
-                      <div
-                        key={mod.label}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          fontSize: '0.84rem',
-                          fontWeight: 600,
-                          color: '#E2E8F0',
-                        }}
-                      >
-                        <Icon size={15} color="#38BDF8" style={{ flexShrink: 0 }} />
-                        <span>{mod.label}</span>
-                      </div>
-                    );
-                  })}
+                  <GraduationCap size={26} />
                 </div>
-
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateRoute(ROUTES.CAMPUSONE)}
-                    className="ui-btn ui-btn-primary"
-                    style={{ background: '#1D4ED8' }}
+                <div>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.07em',
+                      color: '#1D4ED8',
+                      marginBottom: '0.15rem',
+                    }}
                   >
-                    Explore CampusOne <ArrowRight size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateRoute(ROUTES.CAMPUSONE, '#demo-request')}
-                    className="ui-btn ui-btn-secondary"
-                  >
-                    Request a Demo
-                  </button>
+                    School &amp; College Management ERP
+                  </span>
+                  <h3 style={{ fontSize: '1.75rem', color: '#071A3A', margin: 0 }}>CampusOne ERP</h3>
                 </div>
               </div>
 
-              {/* Right: Layered Illustrative Desktop Dashboard Preview */}
-              <div className="card-dashboard product-dashboard-layered">
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '0.7rem 1rem',
-                    background: '#0F172A',
-                    borderBottom: '1px solid rgba(255,255,255,0.08)',
-                    flexWrap: 'wrap',
-                    gap: '0.5rem',
-                  }}
+              <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.68, marginBottom: '1.35rem' }}>
+                A unified institutional operating system bringing admissions, academics, attendance, 64-bit Paise fee
+                accounting, and examination workflows into one isolated multi-tenant ERP.
+              </p>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '0.65rem',
+                  marginBottom: '1.65rem',
+                }}
+              >
+                {[
+                  'Academic & Timetable Management',
+                  'Admissions & Student Lifecycle',
+                  '64-Bit Integer Fee Ledger',
+                  'Examinations & Role Portals',
+                ].map((feat) => (
+                  <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.84rem', color: '#1E293B', fontWeight: 600 }}>
+                    <CheckCircle2 size={15} color="#2563EB" style={{ flexShrink: 0 }} />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                <MagneticButton
+                  variant="primary"
+                  onClick={() => onNavigateRoute(ROUTES.CAMPUSONE)}
+                  style={{ padding: '0.78rem 1.4rem' }}
                 >
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.73rem', fontFamily: 'var(--font-mono)', color: '#CBD5E1' }}>
-                    <Lock size={12} color="#38BDF8" /> campusone.edu.in / erp-console
-                  </div>
-                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Illustrative Product Preview
-                  </span>
-                </div>
+                  Explore CampusOne <ArrowRight size={15} />
+                </MagneticButton>
+                <MagneticButton
+                  variant="secondary"
+                  onClick={() => onNavigateRoute(ROUTES.CAMPUSONE, '#demo-request')}
+                  style={{ padding: '0.78rem 1.3rem' }}
+                >
+                  Request Demo
+                </MagneticButton>
+              </div>
+            </div>
 
-                <div style={{ padding: '1.15rem' }}>
-                  {/* Interactive Lens Switcher */}
-                  <div
-                    role="tablist"
-                    aria-label="CampusOne preview views"
-                    style={{
-                      display: 'flex',
-                      gap: '0.4rem',
-                      marginBottom: '0.9rem',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    {(['attendance', 'fees', 'academics'] as CampusPreviewLens[]).map((lensKey) => {
-                      const active = campusLens === lensKey;
-                      return (
-                        <button
-                          key={lensKey}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setCampusLens(lensKey)}
-                          style={{
-                            padding: '0.3rem 0.72rem',
-                            borderRadius: '999px',
-                            border: `1px solid ${active ? '#38BDF8' : 'rgba(255,255,255,0.12)'}`,
-                            background: active ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255,255,255,0.03)',
-                            color: active ? '#FFFFFF' : '#94A3B8',
-                            fontSize: '0.72rem',
-                            fontWeight: 700,
-                            cursor: 'pointer',
-                            transition: 'all 180ms ease',
-                          }}
-                        >
-                          {CAMPUS_LENS_DATA[lensKey].label}
-                        </button>
-                      );
-                    })}
-                  </div>
+            {/* Interactive CampusOne Desktop Dashboard Preview */}
+            <div className="card-dashboard product-dashboard-layered" style={{ borderRadius: '20px', overflow: 'hidden' }}>
+              <div
+                style={{
+                  padding: '0.8rem 1rem',
+                  background: 'rgba(15, 23, 42, 0.9)',
+                  borderBottom: '1px solid rgba(148, 163, 184, 0.14)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#67E8F9', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <ClipboardList size={14} /> campusone.erp / module-console
+                </span>
+                <span style={{ fontSize: '0.67rem', fontWeight: 700, color: '#FDE68A', textTransform: 'uppercase' }}>
+                  Illustrative Demo
+                </span>
+              </div>
 
-                  {/* Top Illustrative KPI Strip */}
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 135px), 1fr))',
-                      gap: '0.7rem',
-                      marginBottom: '0.95rem',
-                    }}
-                  >
-                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.75rem' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#94A3B8', fontWeight: 700 }}>SAMPLE ROSTER</div>
-                      <div style={{ fontSize: '1.18rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.18rem' }}>4,820</div>
-                      <div style={{ fontSize: '0.67rem', color: '#93C5FD' }}>Multi-Dept Students</div>
-                    </div>
-                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.75rem' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#94A3B8', fontWeight: 700 }}>FEE LEDGER</div>
-                      <div style={{ fontSize: '1.18rem', fontWeight: 800, color: '#38BDF8', marginTop: '0.18rem' }}>64-bit Paise</div>
-                      <div style={{ fontSize: '0.67rem', color: '#CBD5E1' }}>Zero Rounding Drift</div>
-                    </div>
-                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.75rem' }}>
-                      <div style={{ fontSize: '0.66rem', color: '#94A3B8', fontWeight: 700 }}>ISOLATION</div>
-                      <div style={{ fontSize: '1.18rem', fontWeight: 800, color: '#4ADE80', marginTop: '0.18rem' }}>Dual-DB</div>
-                      <div style={{ fontSize: '0.67rem', color: '#86EFAC' }}>Tenant Segregated</div>
-                    </div>
-                  </div>
-
-                  {/* Animated Sample Bar Chart */}
-                  <div
-                    key={campusLens}
-                    className="motion-tab-panel"
-                    style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: '10px',
-                      padding: '0.85rem',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#CBD5E1', fontWeight: 700, marginBottom: '0.7rem', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <span>{activeCampusLens.metricLabel}</span>
-                      <span style={{ color: '#94A3B8', fontWeight: 500 }}>{activeCampusLens.footerNote}</span>
-                    </div>
-
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
-                        gap: '0.55rem',
-                        alignItems: 'end',
-                        height: '86px',
-                      }}
+              <div style={{ padding: '1.15rem' }}>
+                <div
+                  role="tablist"
+                  aria-label="CampusOne preview modules"
+                  style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1rem' }}
+                >
+                  {(Object.keys(CAMPUS_PREVIEW_TABS) as CampusTabKey[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={campusTab === key}
+                      onClick={() => setCampusTab(key)}
+                      className={`ncg-product-tab-btn ${campusTab === key ? 'is-active' : ''}`}
                     >
-                      {activeCampusLens.bars.map((bar, idx) => (
-                        <div key={bar.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', justifyContent: 'flex-end', gap: '0.3rem' }}>
-                          <span style={{ fontSize: '0.66rem', color: '#CBD5E1', fontFamily: 'var(--font-mono)' }}>
-                            {bar.pct}%
-                          </span>
-                          <div
-                            className="motion-bar-grow"
-                            style={{
-                              width: '100%',
-                              height: `${Math.max(bar.pct - 25, 25)}%`,
-                              background: bar.color,
-                              borderRadius: '4px 4px 2px 2px',
-                              opacity: 0.9,
-                              animationDelay: `${idx * 55}ms`,
-                            }}
-                          />
-                          <span style={{ fontSize: '0.66rem', color: '#94A3B8', fontWeight: 600 }}>
-                            {bar.label}
-                          </span>
-                        </div>
-                      ))}
+                      {CAMPUS_PREVIEW_TABS[key].label}
+                    </button>
+                  ))}
+                </div>
+
+                <div key={campusTab} className="motion-tab-panel">
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.7rem', marginBottom: '0.85rem' }}>
+                    <div style={{ background: 'rgba(37, 99, 235, 0.16)', border: '1px solid rgba(96, 165, 250, 0.28)', borderRadius: '12px', padding: '0.85rem' }}>
+                      <div style={{ fontSize: '0.72rem', color: '#93C5FD', marginBottom: '0.2rem' }}>{currentCampus.metricA.label}</div>
+                      <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF' }}>{currentCampus.metricA.value}</div>
+                    </div>
+                    <div style={{ background: 'rgba(6, 182, 212, 0.14)', border: '1px solid rgba(34, 211, 238, 0.28)', borderRadius: '12px', padding: '0.85rem' }}>
+                      <div style={{ fontSize: '0.72rem', color: '#67E8F9', marginBottom: '0.2rem' }}>{currentCampus.metricB.label}</div>
+                      <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 700, color: '#FFFFFF' }}>{currentCampus.metricB.value}</div>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    {currentCampus.rows.map((row) => (
+                      <div
+                        key={row.title}
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          gap: '0.45rem',
+                          padding: '0.6rem 0.8rem',
+                          borderRadius: '10px',
+                          background: 'rgba(255, 255, 255, 0.04)',
+                          border: '1px solid rgba(148, 163, 184, 0.12)',
+                          fontSize: '0.78rem',
+                        }}
+                      >
+                        <span style={{ color: '#F8FAFC', fontWeight: 600 }}>{row.title}</span>
+                        <span style={{ color: '#94A3B8' }}>{row.tag}</span>
+                        <span style={{ color: '#38BDF8', fontWeight: 700 }}>{row.status}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* 2. FitCore OS Showcase (Emerald Identity — Desktop + Mobile Preview) */}
+          <article id="fitcore" className="ncg-product-feature-card is-reversed">
+            {/* Desktop & Mobile Dual Preview Stage */}
+            <div
+              className="card-dashboard product-dashboard-layered"
+              style={{
+                borderRadius: '20px',
+                padding: '1.25rem',
+                background:
+                  'radial-gradient(ellipse 75% 65% at 0% 0%, rgba(16, 185, 129, 0.2) 0%, transparent 65%), linear-gradient(160deg, #0A182D 0%, #050C1B 100%)',
+                borderColor: 'rgba(52, 211, 153, 0.28)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '1rem',
+                  fontSize: '0.72rem',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', color: '#6EE7B7', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Wifi size={14} /> fitcore.os / desktop + mobile pass
+                </span>
+                <span style={{ fontSize: '0.67rem', fontWeight: 700, color: '#FDE68A', textTransform: 'uppercase' }}>
+                  Sample Data
+                </span>
+              </div>
+
+              <div className="ncg-fitcore-stage-grid">
+                {/* Gym Owner Mini Dashboard */}
+                <div
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(52, 211, 153, 0.2)',
+                    borderRadius: '14px',
+                    padding: '1rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#FFFFFF' }}>
+                    Gym Owner Operations
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.5rem' }}>
+                    <div style={{ background: 'rgba(16, 185, 129, 0.14)', borderRadius: '10px', padding: '0.6rem' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#6EE7B7' }}>Active Members</div>
+                      <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF' }}>348</div>
+                    </div>
+                    <div style={{ background: 'rgba(6, 182, 212, 0.14)', borderRadius: '10px', padding: '0.6rem' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#67E8F9' }}>Today&apos;s Taps</div>
+                      <div style={{ fontFamily: 'var(--font-heading)', fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF' }}>124</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.72rem', color: '#CBD5E1' }}>
+                    <ShieldCheck size={14} color="#34D399" /> Turnstile &amp; WhatsApp billing synced
+                  </div>
+                </div>
+
+                {/* Member Mobile App Frame */}
+                <div className="phone-pair" style={{ padding: 0 }}>
+                  <div className="phone phone-a" style={{ width: '54%', maxWidth: '132px' }}>
+                    <div className="phone-ui">
+                      <div className="phone-brand">FitCore</div>
+                      <div className="phone-label">Today&apos;s Check-ins</div>
+                      <div className="phone-value">124</div>
+                      <div className="phone-pill">Check In</div>
+                    </div>
+                  </div>
+                  <div className="phone phone-b" style={{ width: '52%', maxWidth: '126px' }}>
+                    <div className="phone-ui">
+                      <div className="phone-brand">Pass</div>
+                      <div className="phone-label">Member Hub</div>
+                      <div className="phone-grid">
+                        <span><Users /></span>
+                        <span><CalendarCheck /></span>
+                        <span><Wallet /></span>
+                        <span><BarChart3 /></span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* ==============================================================
-              PRODUCT 2: FITCORE OS
-             ============================================================== */}
-          <div id="fitcore" className="card-product" style={{ background: 'var(--bg-page)' }}>
-            <div className="product-split-grid">
-              {/* Left: Layered Desktop + Mobile Preview with Animated NFC Signal */}
-              <div className="card-dashboard product-dashboard-layered">
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.15rem' }}>
                 <div
                   style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '0.7rem 1rem',
-                    background: '#0F172A',
-                    borderBottom: '1px solid rgba(255,255,255,0.08)',
-                    flexWrap: 'wrap',
-                    gap: '0.5rem',
-                  }}
-                >
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.73rem', fontFamily: 'var(--font-mono)', color: '#86EFAC' }}>
-                    <Activity size={13} /> fitcore-os / club-console
-                  </div>
-                  <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Illustrative Demo • Simulated Hardware
-                  </span>
-                </div>
-
-                <div
-                  style={{
-                    padding: '1.15rem',
+                    width: '52px',
+                    height: '52px',
+                    borderRadius: '15px',
+                    background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
+                    color: '#FFFFFF',
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
-                    gap: '1rem',
-                    alignItems: 'stretch',
+                    placeItems: 'center',
+                    boxShadow: '0 10px 24px -8px rgba(16, 185, 129, 0.55)',
+                    flexShrink: 0,
                   }}
                 >
-                  {/* Desktop Club Analytics */}
-                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '0.9rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, marginBottom: '0.6rem' }}>
-                        SAMPLE WEEKLY CHECK-INS
-                      </div>
-                      <div style={{ display: 'flex', alignItems: 'flex-end', height: '72px', gap: '6px', marginBottom: '0.85rem' }}>
-                        {[42, 68, 56, 84, 72, 95, nfcSimulated ? 98 : 86].map((h, i) => (
-                          <div
-                            key={i}
-                            className="motion-bar-grow"
-                            style={{
-                              flex: 1,
-                              height: `${h}%`,
-                              background: i === 6 && nfcSimulated ? '#4ADE80' : '#16A34A',
-                              borderRadius: '3px',
-                              opacity: 0.92,
-                              animationDelay: `${i * 45}ms`,
-                              transition: 'height 260ms ease, background-color 260ms ease',
-                            }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', color: '#CBD5E1', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '0.6rem' }}>
-                      <span>Turnstile Link</span>
-                      <strong style={{ color: '#4ADE80' }}>ESP32 MQTT</strong>
-                    </div>
-                  </div>
-
-                  {/* Mobile Pass Card with Animated NFC Signal Ring */}
-                  <div style={{ background: '#071326', border: '1px solid rgba(34, 197, 94, 0.28)', borderRadius: '14px', padding: '0.95rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', textAlign: 'center' }}>
-                    <div>
-                      <div style={{ fontSize: '0.65rem', color: '#94A3B8', letterSpacing: '0.06em' }}>MEMBER MOBILE PASS</div>
-                      <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', marginTop: '0.15rem' }}>
-                        QR / NFC Turnstile Access
-                      </div>
-                    </div>
-
-                    <div style={{ margin: '0.75rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
-                      <div className="nfc-pulse-shell" aria-hidden="true">
-                        <span className="nfc-pulse-ring" />
-                        <span className="nfc-pulse-ring is-delayed" />
-                        {nfcSimulated ? <CheckCircle2 size={20} color="#4ADE80" /> : <Radio size={20} color="#4ADE80" />}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setNfcSimulated((prev) => !prev)}
-                        style={{
-                          padding: '0.35rem 0.78rem',
-                          borderRadius: '999px',
-                          border: '1px solid rgba(74, 222, 128, 0.45)',
-                          background: nfcSimulated ? '#16A34A' : 'rgba(22, 163, 74, 0.16)',
-                          color: '#FFFFFF',
-                          fontSize: '0.72rem',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          transition: 'background-color 180ms ease',
-                        }}
-                      >
-                        {nfcSimulated ? 'Simulated Check-In Logged' : 'Simulate NFC Tap'}
-                      </button>
-                    </div>
-
-                    <div style={{ width: '100%', fontSize: '0.7rem', color: '#94A3B8', display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '0.5rem' }}>
-                      <span>Illustrative only</span>
-                      <span style={{ color: '#4ADE80', fontWeight: 700 }}>No live hardware</span>
-                    </div>
-                  </div>
+                  <Dumbbell size={26} />
+                </div>
+                <div>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.07em',
+                      color: '#047857',
+                      marginBottom: '0.15rem',
+                    }}
+                  >
+                    Gym &amp; Fitness Management SaaS
+                  </span>
+                  <h3 style={{ fontSize: '1.75rem', color: '#071A3A', margin: 0 }}>FitCore OS</h3>
                 </div>
               </div>
 
-              {/* Right Info */}
-              <div>
-                <div
+              <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.68, marginBottom: '1.35rem' }}>
+                A complete cloud and hardware-ready platform for gyms and fitness clubs—connecting member profiles,
+                trainers, NFC/QR attendance gates, subscription renewals, and business analytics.
+              </p>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  gap: '0.65rem',
+                  marginBottom: '1.65rem',
+                }}
+              >
+                {[
+                  'Member & Trainer Management',
+                  'QR & NFC Attendance Access',
+                  'Plans & Billing Automation',
+                  'Owner & Member Mobile Apps',
+                ].map((feat) => (
+                  <div key={feat} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.84rem', color: '#1E293B', fontWeight: 600 }}>
+                    <CheckCircle2 size={15} color="#059669" style={{ flexShrink: 0 }} />
+                    <span>{feat}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
+                <MagneticButton
+                  variant="emerald"
+                  onClick={() => onNavigateRoute(ROUTES.FITCORE)}
+                  style={{ padding: '0.78rem 1.4rem' }}
+                >
+                  Explore FitCore <ArrowRight size={15} />
+                </MagneticButton>
+                <MagneticButton
+                  variant="secondary"
+                  onClick={() => onNavigateRoute(ROUTES.FITCORE, '#book-demo')}
+                  style={{ padding: '0.78rem 1.3rem' }}
+                >
+                  Request Demo
+                </MagneticButton>
+                <button
+                  type="button"
+                  onClick={onOpenFitCoreVideo}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '0.45rem',
-                    color: '#15803D',
-                    fontSize: '0.76rem',
+                    gap: '0.38rem',
+                    background: 'none',
+                    border: 'none',
+                    color: '#047857',
                     fontWeight: 700,
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
-                    marginBottom: '0.65rem',
+                    fontSize: '0.86rem',
+                    cursor: 'pointer',
+                    padding: '0.4rem 0.25rem',
                   }}
                 >
-                  <Dumbbell size={16} /> Gym &amp; Turnstile IoT OS
-                </div>
-
-                <h3 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-                  FitCore OS
-                </h3>
-
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '1.35rem' }}>
-                  A gym management and hardware IoT operating system combining desktop club management, member mobile
-                  QR/NFC passes, ESP32 turnstile access control, automated WhatsApp fee billing, and business analytics.
-                </p>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 175px), 1fr))',
-                    gap: '0.65rem',
-                    marginBottom: '1.75rem',
-                  }}
-                >
-                  {[
-                    { icon: Users, label: 'Member Management' },
-                    { icon: QrCode, label: 'Attendance & Turnstile Access' },
-                    { icon: BarChart3, label: 'Business Analytics' },
-                    { icon: Activity, label: 'Multi-Branch Telemetry' },
-                  ].map((mod) => {
-                    const Icon = mod.icon;
-                    return (
-                      <div
-                        key={mod.label}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          fontSize: '0.84rem',
-                          fontWeight: 600,
-                          color: '#E2E8F0',
-                        }}
-                      >
-                        <Icon size={15} color="#4ADE80" style={{ flexShrink: 0 }} />
-                        <span>{mod.label}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateRoute(ROUTES.FITCORE)}
-                    className="ui-btn ui-btn-primary"
-                    style={{ background: '#15803D', boxShadow: '0 4px 12px rgba(21, 128, 61, 0.24)' }}
-                  >
-                    Explore FitCore <ArrowRight size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateRoute(ROUTES.FITCORE, '#book-demo')}
-                    className="ui-btn ui-btn-secondary"
-                  >
-                    Request a Demo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onOpenFitCoreVideo}
-                    className="ui-btn ui-btn-text"
-                    style={{ color: '#E2E8F0', fontWeight: 700, paddingLeft: '0.4rem' }}
-                  >
-                    <Play size={14} /> Watch Demo Reel
-                  </button>
-                </div>
+                  <Play size={14} /> Watch Demo Reel
+                </button>
               </div>
             </div>
-          </div>
+          </article>
         </div>
+
+        <p style={{ textAlign: 'center', fontSize: '0.8rem', color: '#64748B', marginTop: '1.75rem' }}>
+          Product interface previews above are illustrative demonstrations using sample figures.
+        </p>
       </div>
     </section>
   );

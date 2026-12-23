@@ -195,9 +195,9 @@ export const AdmissionZenPage: React.FC<AdmissionZenPageProps> = ({ onBackToHome
                   gap: '0.45rem',
                   padding: '0.35rem 0.9rem',
                   borderRadius: 'var(--radius-pill)',
-                  background: '#FEF3C7',
-                  border: '1px solid #FCD34D',
-                  color: '#92400E',
+                  background: 'rgba(245, 158, 11, 0.16)',
+                  border: '1px solid rgba(245, 158, 11, 0.42)',
+                  color: '#FCD34D',
                   fontSize: '0.76rem',
                   fontWeight: 700,
                   letterSpacing: '0.04em',
@@ -327,15 +327,17 @@ export const AdmissionZenPage: React.FC<AdmissionZenPageProps> = ({ onBackToHome
                   key={stage.step}
                   className={`card-bento product-workflow-step ${isStageHighlighted ? 'is-active' : ''}`}
                   style={{
-                    background: isStageHighlighted ? '#FFFBEB' : '#FFFFFF',
-                    borderColor: isStageHighlighted ? '#D97706' : 'var(--border-color)',
+                    background: isStageHighlighted
+                      ? 'linear-gradient(160deg, rgba(245, 158, 11, 0.2) 0%, rgba(11, 22, 46, 0.86) 100%)'
+                      : undefined,
+                    borderColor: isStageHighlighted ? '#F59E0B' : undefined,
                   }}
                 >
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', fontWeight: 700, color: '#D97706', marginBottom: '0.4rem' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', fontWeight: 700, color: '#FBBF24', marginBottom: '0.4rem' }}>
                     STAGE {stage.step}
                   </div>
-                  <h3 style={{ fontSize: '0.96rem', color: 'var(--color-navy)', marginBottom: '0.35rem' }}>{stage.title}</h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>{stage.detail}</p>
+                  <h3 style={{ fontSize: '0.96rem', color: '#FFFFFF', marginBottom: '0.35rem' }}>{stage.title}</h3>
+                  <p style={{ fontSize: '0.82rem', color: '#CBD5E1', lineHeight: 1.5, margin: 0 }}>{stage.detail}</p>
                 </div>
               );
             })}

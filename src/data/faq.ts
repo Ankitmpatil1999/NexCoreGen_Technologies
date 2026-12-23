@@ -3,7 +3,7 @@ import { type AccordionItem } from '../components/ui/Feedback';
 export const FAQ_ITEMS: AccordionItem[] = [
   {
     id: 'services-scope',
-    question: 'What software development services does NexCoreGen Technologies provide?',
+    question: 'What software development services does NexCoreGen provide?',
     answer:
       'We build custom web applications, cross-platform mobile apps, multi-tenant SaaS platforms, UI/UX design systems, REST APIs and backend architectures, as well as IoT hardware integrations alongside our proprietary products (CampusOne ERP and FitCore OS).',
   },

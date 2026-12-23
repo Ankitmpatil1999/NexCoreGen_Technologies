@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, GraduationCap, Activity, Smartphone } from 'lucide-react';
 import { PRODUCT_NAV_ITEMS } from '../../data/navigation';
 
@@ -21,6 +21,10 @@ const renderProductIcon = (id: 'campusone' | 'fitcore' | 'admissionzen') => {
   }
 };
 
+/**
+ * Skiper UI `skiper57` Vercel-inspired Navigation Bar with sliding hover highlight pill
+ * and accessible Products mega-dropdown.
+ */
 export const Navigation: React.FC<NavigationProps> = ({
   activeSection,
   productsDropdownOpen,
@@ -28,6 +32,26 @@ export const Navigation: React.FC<NavigationProps> = ({
   onNavigateRoute,
   onScrollToSection,
 }) => {
+  const navRef = useRef<HTMLElement | null>(null);
+  const openedByHoverRef = useRef(false);
+  const [slider, setSlider] = useState<{ left: number; width: number; visible: boolean }>({
+    left: 0,
+    width: 0,
+    visible: false,
+  });
+
+  const moveSliderTo = (el: HTMLElement | null) => {
+    const nav = navRef.current;
+    if (!nav || !el) return;
+    const navRect = nav.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    setSlider({
+      left: elRect.left - navRect.left,
+      width: elRect.width,
+      visible: true,
+    });
+  };
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -47,24 +71,54 @@ export const Navigation: React.FC<NavigationProps> = ({
   }, [setProductsDropdownOpen]);
 
   return (
-    <nav className="desktop-nav-links" aria-label="Main navigation" style={{ display: 'none', alignItems: 'center', gap: '0.25rem' }}>
+    <nav
+      ref={navRef}
+      className="desktop-nav-links ncg-nav-pill-shell"
+      aria-label="Main navigation"
+      onMouseLeave={() => setSlider((prev) => ({ ...prev, visible: false }))}
+    >
+      <div
+        className="ncg-nav-hover-slider"
+        aria-hidden="true"
+        style={{
+          width: `${slider.width}px`,
+          transform: `translate3d(${slider.left}px, 0, 0)`,
+          opacity: slider.visible ? 1 : 0,
+        }}
+      />
+
       <a
         href="#home"
-        onClick={(e) => { e.preventDefault(); onScrollToSection('home'); }}
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('home');
+        }}
         className={`nav-link-item ${activeSection === 'home' ? 'is-active' : ''}`}
       >
         Home
       </a>
       <a
         href="#about"
-        onClick={(e) => { e.preventDefault(); onScrollToSection('about'); }}
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('about');
+        }}
         className={`nav-link-item ${activeSection === 'about' ? 'is-active' : ''}`}
       >
         About Us
       </a>
       <a
         href="#services"
-        onClick={(e) => { e.preventDefault(); onScrollToSection('services'); }}
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('services');
+        }}
         className={`nav-link-item ${activeSection === 'services' ? 'is-active' : ''}`}
       >
         Services
@@ -73,19 +127,37 @@ export const Navigation: React.FC<NavigationProps> = ({
       {/* Products Dropdown */}
       <div
         className="products-dropdown-container"
-        onMouseEnter={() => setProductsDropdownOpen(true)}
-        onMouseLeave={() => setProductsDropdownOpen(false)}
+        onMouseEnter={() => {
+          if (!productsDropdownOpen) {
+            openedByHoverRef.current = true;
+            setProductsDropdownOpen(true);
+          }
+        }}
+        onMouseLeave={() => {
+          openedByHoverRef.current = false;
+          setProductsDropdownOpen(false);
+        }}
         style={{ position: 'relative' }}
       >
         <button
           type="button"
-          onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
+          onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+          onFocus={(e) => moveSliderTo(e.currentTarget)}
+          onClick={() => {
+            if (productsDropdownOpen && openedByHoverRef.current) {
+              openedByHoverRef.current = false;
+              return;
+            }
+            openedByHoverRef.current = false;
+            setProductsDropdownOpen((open) => !open);
+          }}
           className={`nav-link-item ${activeSection === 'products' ? 'is-active' : ''}`}
           style={{
-            background: productsDropdownOpen ? 'rgba(59, 130, 246, 0.16)' : 'transparent',
             border: 'none',
             cursor: 'pointer',
             fontFamily: 'inherit',
+            display: 'inline-flex',
+            alignItems: 'center',
             gap: '0.3rem',
           }}
           aria-expanded={productsDropdownOpen}
@@ -108,14 +180,15 @@ export const Navigation: React.FC<NavigationProps> = ({
             className="motion-modal-panel"
             style={{
               position: 'absolute',
-              top: 'calc(100% + 8px)',
+              top: 'calc(100% + 10px)',
               left: '50%',
               transform: 'translateX(-50%)',
-              width: 'min(390px, calc(100vw - 2rem))',
+              width: 'min(400px, calc(100vw - 2rem))',
               maxWidth: 'calc(100vw - 2rem)',
-              background: '#0C162B',
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: '0 24px 50px -10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.28)',
+              background: 'rgba(8, 17, 36, 0.96)',
+              backdropFilter: 'blur(18px)',
+              borderRadius: '18px',
+              boxShadow: '0 26px 56px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.24)',
               padding: '0.75rem',
               zIndex: 'var(--z-dropdown)',
               display: 'flex',
@@ -137,8 +210,8 @@ export const Navigation: React.FC<NavigationProps> = ({
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '0.8rem',
-                  padding: '0.7rem',
-                  borderRadius: 'var(--radius-md)',
+                  padding: '0.72rem',
+                  borderRadius: '12px',
                   background: 'transparent',
                   border: 'none',
                   cursor: 'pointer',
@@ -174,14 +247,14 @@ export const Navigation: React.FC<NavigationProps> = ({
                         color: item.badgeColor,
                         fontSize: '0.64rem',
                         fontWeight: 700,
-                        padding: '0.12rem 0.45rem',
+                        padding: '0.12rem 0.48rem',
                         borderRadius: '9999px',
                       }}
                     >
                       {item.badge}
                     </span>
                   </div>
-                  <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                  <p style={{ margin: 0, fontSize: '0.76rem', color: '#94A3B8', lineHeight: 1.45 }}>
                     {item.description}
                   </p>
                 </div>
@@ -190,8 +263,8 @@ export const Navigation: React.FC<NavigationProps> = ({
 
             <div
               style={{
-                borderTop: '1px solid var(--border-light)',
-                paddingTop: '0.6rem',
+                borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+                paddingTop: '0.65rem',
                 marginTop: '0.2rem',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -218,9 +291,9 @@ export const Navigation: React.FC<NavigationProps> = ({
                   setProductsDropdownOpen(false);
                   onScrollToSection('portfolio');
                 }}
-                style={{ fontSize: '0.76rem', color: 'var(--color-primary)', fontWeight: 700, textDecoration: 'none' }}
+                style={{ fontSize: '0.76rem', color: '#22D3EE', fontWeight: 700, textDecoration: 'none' }}
               >
-                View Portfolio →
+                View Case Studies →
               </a>
             </div>
           </div>
@@ -229,14 +302,24 @@ export const Navigation: React.FC<NavigationProps> = ({
 
       <a
         href="#portfolio"
-        onClick={(e) => { e.preventDefault(); onScrollToSection('portfolio'); }}
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('portfolio');
+        }}
         className={`nav-link-item ${activeSection === 'portfolio' ? 'is-active' : ''}`}
       >
         Portfolio
       </a>
       <a
         href="#contact"
-        onClick={(e) => { e.preventDefault(); onScrollToSection('contact'); }}
+        onMouseEnter={(e) => moveSliderTo(e.currentTarget)}
+        onFocus={(e) => moveSliderTo(e.currentTarget)}
+        onClick={(e) => {
+          e.preventDefault();
+          onScrollToSection('contact');
+        }}
         className={`nav-link-item ${activeSection === 'contact' ? 'is-active' : ''}`}
       >
         Contact

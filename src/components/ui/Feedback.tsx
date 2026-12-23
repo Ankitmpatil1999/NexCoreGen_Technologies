@@ -65,8 +65,12 @@ export interface AccordionItem {
   answer: React.ReactNode;
 }
 
-export const Accordion: React.FC<{ items: AccordionItem[] }> = ({ items }) => {
+export const Accordion: React.FC<{ items: AccordionItem[]; tone?: 'dark' | 'light' }> = ({
+  items,
+  tone = 'dark',
+}) => {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+  const isLight = tone === 'light';
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -75,57 +79,61 @@ export const Accordion: React.FC<{ items: AccordionItem[] }> = ({ items }) => {
         return (
           <div
             key={item.id}
-            style={{
-              background: 'var(--bg-white)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-md)',
-              overflow: 'hidden',
-            }}
+            className={`ncg-acc-item ${isLight ? 'is-light' : 'is-dark'} ${isOpen ? 'is-open' : ''}`}
           >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              aria-controls={`acc-panel-${item.id}`}
-              onClick={() => setOpenId(isOpen ? null : item.id)}
-              style={{
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-                padding: '1rem 1.25rem',
-                background: 'transparent',
-                border: 'none',
-                textAlign: 'left',
-                fontWeight: 700,
-                fontSize: '0.96rem',
-                color: '#F8FAFC',
-                cursor: 'pointer',
-              }}
-            >
-              <span>{item.question}</span>
-              <ChevronDown
-                size={18}
+            <h3 style={{ margin: 0, fontSize: 'inherit', fontWeight: 'inherit' }}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`acc-panel-${item.id}`}
+                onClick={() => setOpenId(isOpen ? null : item.id)}
                 style={{
-                  flexShrink: 0,
-                  transition: 'transform var(--duration-fast) var(--ease-standard)',
-                  transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                }}
-              />
-            </button>
-            {isOpen && (
-              <div
-                id={`acc-panel-${item.id}`}
-                style={{
-                  padding: '0 1.25rem 1.1rem 1.25rem',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.9rem',
-                  lineHeight: 1.6,
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '1rem',
+                  padding: '1.1rem 1.3rem',
+                  background: 'transparent',
+                  border: 'none',
+                  textAlign: 'left',
+                  fontWeight: 700,
+                  fontSize: '0.96rem',
+                  fontFamily: 'inherit',
+                  color: isLight ? '#071A3A' : '#F8FAFC',
+                  cursor: 'pointer',
                 }}
               >
-                {item.answer}
+                <span>{item.question}</span>
+                <ChevronDown
+                  size={18}
+                  color={isOpen ? (isLight ? '#2563EB' : '#22D3EE') : '#64748B'}
+                  style={{
+                    flexShrink: 0,
+                    transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+                    transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  }}
+                />
+              </button>
+            </h3>
+            <div
+              id={`acc-panel-${item.id}`}
+              className="ncg-acc-body-wrap"
+              aria-hidden={!isOpen}
+            >
+              <div className="ncg-acc-body-inner">
+                <div
+                  style={{
+                    padding: '0 1.3rem 1.2rem 1.3rem',
+                    color: isLight ? '#475569' : '#CBD5E1',
+                    fontSize: '0.92rem',
+                    lineHeight: 1.65,
+                  }}
+                >
+                  {item.answer}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}

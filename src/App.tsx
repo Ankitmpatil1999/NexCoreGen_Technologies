@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { RouteLoadingFallback } from './components/common/RouteLoadingFallback';
+import { GlobalCosmicBackdrop } from './components/ui/GlobalCosmicBackdrop';
 import { HomePage } from './pages/HomePage';
 import { ROUTES } from './config/site';
 import { resolveLegacyHashRoute } from './lib/routeUtils';
@@ -74,43 +75,46 @@ const AppRoutes: React.FC = () => {
 
   return (
     <>
-      <ScrollAndHashManager />
-      <Suspense fallback={<RouteLoadingFallback />}>
-        <Routes>
-          <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route
-            path={ROUTES.CAMPUSONE}
-            element={<CampusOnePage onBackToHome={goHome} onNavigateToContact={goContact} />}
-          />
-          <Route
-            path={ROUTES.FITCORE}
-            element={<FitCorePage onBackToHome={goHome} onNavigateToContact={goContact} />}
-          />
-          <Route
-            path={ROUTES.ADMISSIONZEN}
-            element={<AdmissionZenPage onBackToHome={goHome} onNavigateToContact={goContact} />}
-          />
-          <Route
-            path={ROUTES.PRIVACY}
-            element={
-              <PrivacyPolicy
-                onBackToHome={goHome}
-                onNavigateToTerms={() => navigate(ROUTES.TERMS)}
-              />
-            }
-          />
-          <Route
-            path={ROUTES.TERMS}
-            element={
-              <TermsConditions
-                onBackToHome={goHome}
-                onNavigateToPrivacy={() => navigate(ROUTES.PRIVACY)}
-              />
-            }
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
+      <GlobalCosmicBackdrop />
+      <div className="app-shell-foreground">
+        <ScrollAndHashManager />
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            <Route path={ROUTES.HOME} element={<HomePage />} />
+            <Route
+              path={ROUTES.CAMPUSONE}
+              element={<CampusOnePage onBackToHome={goHome} onNavigateToContact={goContact} />}
+            />
+            <Route
+              path={ROUTES.FITCORE}
+              element={<FitCorePage onBackToHome={goHome} onNavigateToContact={goContact} />}
+            />
+            <Route
+              path={ROUTES.ADMISSIONZEN}
+              element={<AdmissionZenPage onBackToHome={goHome} onNavigateToContact={goContact} />}
+            />
+            <Route
+              path={ROUTES.PRIVACY}
+              element={
+                <PrivacyPolicy
+                  onBackToHome={goHome}
+                  onNavigateToTerms={() => navigate(ROUTES.TERMS)}
+                />
+              }
+            />
+            <Route
+              path={ROUTES.TERMS}
+              element={
+                <TermsConditions
+                  onBackToHome={goHome}
+                  onNavigateToPrivacy={() => navigate(ROUTES.PRIVACY)}
+                />
+              }
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </div>
     </>
   );
 };

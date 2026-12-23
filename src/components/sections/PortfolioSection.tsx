@@ -3,6 +3,8 @@ import { CheckCircle2, ExternalLink, Clock, Layers, ShieldCheck, ArrowRight } fr
 import { PORTFOLIO_DATA, type CaseStudy } from '../../data/portfolio';
 import { ROUTES } from '../../config/site';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { AuroraBeamsBackdrop } from '../ui/motion/AuroraBeamsBackdrop';
+import { SpotlightCard } from '../ui/motion/SpotlightCard';
 
 const ADMISSION_PIPELINE_PREVIEW = [
   { id: 'capture', label: '01 Lead', detail: 'Web, walk-in, and portal inquiries captured into counselor queues.' },
@@ -24,8 +26,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
   const [activePipelineIdx, setActivePipelineIdx] = useState<number>(2);
 
-  // Highlight AdmissionZen (active client project) & BhishiPe (FinTech platform)
-  // without duplicating the full CampusOne & FitCore showcases shown above
   const featuredPortfolio = PORTFOLIO_DATA.filter(
     (item) => item.id === 'admissionzen' || item.id === 'bhishipe'
   );
@@ -36,60 +36,58 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   return (
     <section
       id="portfolio"
-      style={{
-        padding: 'var(--space-section-y) 0',
-        background: 'var(--bg-page)',
-        borderBottom: '1px solid var(--border-color)',
-      }}
+      className="section-dark ncg-pad-y"
+      style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}
     >
+      <AuroraBeamsBackdrop variant="section" />
+
       <div
         ref={ref}
         className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}
+        style={{ position: 'relative', zIndex: 2 }}
       >
         <div style={{ maxWidth: '720px', marginBottom: '2.75rem' }}>
-          <div
-            style={{
-              color: 'var(--color-primary)',
-              fontWeight: 700,
-              fontSize: 'var(--text-label)',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              marginBottom: '0.5rem',
-            }}
-          >
-            Client Projects &amp; Portfolio
+          <div className="ncg-eyebrow-dark">
+            <span className="ncg-eyebrow-dot" /> Client Projects &amp; Case Studies
           </div>
-          <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.6rem' }}>
-            Active Client Engagements &amp; Engineering Case Studies
+          <h2 style={{ fontSize: 'var(--text-section)', color: '#FFFFFF', marginBottom: '0.6rem' }}>
+            Active Client Engagements &amp;{' '}
+            <span className="ncg-gradient-text-dark">Engineering Case Studies</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)', lineHeight: 1.6 }}>
-            Real-world platforms engineered for specific business workflows, clearly distinguishing client-commissioned
-            engagements from our own proprietary products.
+          <p style={{ color: '#94A3B8', fontSize: 'var(--text-body-lg)', lineHeight: 1.65 }}>
+            Verified engineering work presented with actual business problems and architectures—clearly distinguishing
+            client-commissioned engagements from our proprietary products.
           </p>
         </div>
 
-        {/* Featured Case Study Cards (AdmissionZen + BhishiPe) */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
             gap: '1.5rem',
-            marginBottom: '2rem',
+            marginBottom: '1.75rem',
           }}
         >
           {featuredPortfolio.map((proj) => {
             const isClient = Boolean(proj.isClientProject);
+            const accentColor = isClient ? '#F59E0B' : '#22D3EE';
             return (
-              <article
+              <SpotlightCard
                 key={proj.id}
                 id={proj.id}
-                className="card-case-study"
+                as="article"
+                tone="dark"
+                accentColor={isClient ? 'rgba(245, 158, 11, 0.15)' : 'rgba(34, 211, 238, 0.16)'}
                 style={{
-                  borderTop: `3px solid ${isClient ? '#D97706' : '#1769E0'}`,
+                  borderRadius: '22px',
+                  padding: 'clamp(1.5rem, 2.8vw, 2rem)',
+                  borderTop: `3px solid ${accentColor}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
                 }}
               >
                 <div>
-                  {/* Status & Ownership Row */}
                   <div
                     style={{
                       display: 'flex',
@@ -97,73 +95,92 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       alignItems: 'center',
                       flexWrap: 'wrap',
                       gap: '0.5rem',
-                      marginBottom: '1rem',
+                      marginBottom: '1.15rem',
                     }}
                   >
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: '0.35rem',
-                        fontSize: '0.73rem',
+                        gap: '0.38rem',
+                        fontSize: '0.72rem',
                         fontWeight: 700,
-                        padding: '0.25rem 0.65rem',
-                        borderRadius: 'var(--radius-pill)',
-                        background: isClient ? '#FEF3C7' : '#EFF6FF',
-                        color: isClient ? '#92400E' : '#1D4ED8',
-                        border: `1px solid ${isClient ? '#FCD34D' : '#BFDBFE'}`,
+                        padding: '0.3rem 0.75rem',
+                        borderRadius: '999px',
+                        background: isClient ? 'rgba(245, 158, 11, 0.14)' : 'rgba(34, 211, 238, 0.14)',
+                        color: isClient ? '#FCD34D' : '#67E8F9',
+                        border: `1px solid ${isClient ? 'rgba(245, 158, 11, 0.36)' : 'rgba(34, 211, 238, 0.34)'}`,
                       }}
                     >
                       {isClient ? <Clock size={13} /> : <Layers size={13} />}
                       {isClient ? 'Client-Commissioned • Active Sprint' : 'Proprietary FinTech Platform'}
                     </span>
 
-                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                    <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#94A3B8' }}>
                       {proj.category}
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.45rem', color: 'var(--color-navy)', marginBottom: '0.45rem' }}>
+                  <h3 style={{ fontSize: '1.55rem', color: '#FFFFFF', marginBottom: '0.4rem' }}>
                     {proj.name}
                   </h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.55, marginBottom: '1.25rem' }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '1.35rem' }}>
                     {proj.tagline}
                   </p>
 
-                  {/* Compact Problem & Solution Block */}
                   <div
                     style={{
-                      background: 'var(--bg-page)',
-                      border: '1px solid var(--border-color)',
-                      borderRadius: 'var(--radius-md)',
-                      padding: '0.95rem 1rem',
-                      marginBottom: '1.25rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.6rem',
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
+                      gap: '0.75rem',
+                      marginBottom: '1.3rem',
                     }}
                   >
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      <strong style={{ color: '#F8FAFC' }}>Challenge:</strong> {proj.problem}
+                    <div
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        border: '1px solid rgba(148, 163, 184, 0.14)',
+                        borderRadius: '14px',
+                        padding: '0.9rem 1rem',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#94A3B8', marginBottom: '0.35rem' }}>
+                        Business Problem
+                      </div>
+                      <div style={{ fontSize: '0.82rem', color: '#CBD5E1', lineHeight: 1.55 }}>
+                        {proj.problem}
+                      </div>
                     </div>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      <strong style={{ color: '#38BDF8' }}>Solution:</strong> {proj.solution}
+
+                    <div
+                      style={{
+                        background: isClient ? 'rgba(245, 158, 11, 0.06)' : 'rgba(34, 211, 238, 0.06)',
+                        border: `1px solid ${isClient ? 'rgba(245, 158, 11, 0.22)' : 'rgba(34, 211, 238, 0.22)'}`,
+                        borderRadius: '14px',
+                        padding: '0.9rem 1rem',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: accentColor, marginBottom: '0.35rem' }}>
+                        Engineered Solution
+                      </div>
+                      <div style={{ fontSize: '0.82rem', color: '#E2E8F0', lineHeight: 1.55 }}>
+                        {proj.solution}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Interactive Illustrative Admission Pipeline for AdmissionZen */}
                   {proj.id === 'admissionzen' && (
                     <div
                       style={{
-                        background: 'rgba(245, 158, 11, 0.08)',
+                        background: 'rgba(245, 158, 11, 0.07)',
                         border: '1px solid rgba(245, 158, 11, 0.28)',
-                        borderRadius: 'var(--radius-md)',
-                        padding: '0.85rem',
-                        marginBottom: '1.15rem',
+                        borderRadius: '14px',
+                        padding: '0.95rem 1rem',
+                        marginBottom: '1.25rem',
                       }}
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.55rem', flexWrap: 'wrap', gap: '0.35rem' }}>
-                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#FCD34D', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', flexWrap: 'wrap', gap: '0.35rem' }}>
+                        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#FCD34D', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                           Interactive Admission Workflow Preview
                         </span>
                         <span style={{ fontSize: '0.67rem', color: '#FBBF24' }}>Illustrative Stages</span>
@@ -185,34 +202,33 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       <div
                         key={activePipelineIdx}
                         className="motion-tab-panel"
-                        style={{ fontSize: '0.76rem', color: '#FDE68A', lineHeight: 1.45 }}
+                        style={{ fontSize: '0.78rem', color: '#FDE68A', lineHeight: 1.5 }}
                       >
                         {ADMISSION_PIPELINE_PREVIEW[activePipelineIdx].detail}
                       </div>
                     </div>
                   )}
 
-                  {/* Key Capabilities */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '1.25rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '1.25rem' }}>
                     {proj.features.slice(0, 3).map((feat, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.45rem', fontSize: '0.82rem', color: 'var(--text-dark)' }}>
-                        <CheckCircle2 size={14} color="#16A34A" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.84rem', color: '#E2E8F0' }}>
+                        <CheckCircle2 size={15} color="#34D399" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <span>{feat}</span>
                       </div>
                     ))}
                   </div>
 
-                  {/* Tech Stack Chips */}
-                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                  <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
                     {proj.techStack.slice(0, 5).map((tech) => (
                       <span
                         key={tech}
                         style={{
-                          padding: '0.22rem 0.6rem',
-                          background: 'var(--bg-subtle)',
-                          color: 'var(--text-secondary)',
-                          borderRadius: 'var(--radius-xs)',
-                          fontSize: '0.73rem',
+                          padding: '0.26rem 0.68rem',
+                          background: 'rgba(15, 30, 62, 0.78)',
+                          border: '1px solid rgba(56, 189, 248, 0.18)',
+                          color: '#CBD5E1',
+                          borderRadius: '8px',
+                          fontSize: '0.74rem',
                           fontWeight: 600,
                         }}
                       >
@@ -222,14 +238,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div
                   style={{
                     display: 'flex',
                     gap: '0.75rem',
                     flexWrap: 'wrap',
-                    paddingTop: '1rem',
-                    borderTop: '1px solid var(--border-light)',
+                    paddingTop: '1.1rem',
+                    borderTop: '1px solid rgba(148, 163, 184, 0.14)',
                   }}
                 >
                   {proj.id === 'admissionzen' && (
@@ -237,7 +252,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       type="button"
                       onClick={() => onNavigateRoute(ROUTES.ADMISSIONZEN)}
                       className="ui-btn ui-btn-primary"
-                      style={{ background: '#B45309', boxShadow: '0 4px 12px rgba(180, 83, 9, 0.24)' }}
+                      style={{
+                        background: 'linear-gradient(135deg, #D97706 0%, #B45309 100%)',
+                        boxShadow: '0 8px 20px -6px rgba(217, 119, 6, 0.5)',
+                        borderRadius: '10px',
+                      }}
                     >
                       Inspect Client Project <ArrowRight size={15} />
                     </button>
@@ -246,22 +265,22 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     type="button"
                     onClick={() => onSelectCaseStudy(proj)}
                     className="ui-btn ui-btn-secondary"
+                    style={{ borderRadius: '10px' }}
                   >
                     View Case Study <ExternalLink size={14} />
                   </button>
                 </div>
-              </article>
+              </SpotlightCard>
             );
           })}
         </div>
 
-        {/* Compact Flagship Product Case Study Links (no duplicate product showcase) */}
+        {/* Flagship Product Case Study Links */}
         <div
+          className="cosmic-glass"
           style={{
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border-color)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '1.15rem 1.4rem',
+            borderRadius: '18px',
+            padding: '1.15rem 1.5rem',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -269,11 +288,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             gap: '1rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-            <ShieldCheck size={18} color="var(--color-primary)" />
-            <span>
-              Looking for technical case studies on our proprietary products?
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', fontSize: '0.9rem', color: '#CBD5E1' }}>
+            <ShieldCheck size={19} color="#22D3EE" />
+            <span>Looking for technical case studies on our proprietary products?</span>
           </div>
           <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
             {flagshipCaseStudies.map((study) => (
@@ -282,7 +299,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 type="button"
                 onClick={() => onSelectCaseStudy(study)}
                 className="ui-btn ui-btn-secondary"
-                style={{ padding: '0.48rem 0.95rem', fontSize: '0.82rem' }}
+                style={{ padding: '0.52rem 1rem', fontSize: '0.82rem', borderRadius: '10px' }}
               >
                 {study.name} Case Study <ExternalLink size={13} />
               </button>

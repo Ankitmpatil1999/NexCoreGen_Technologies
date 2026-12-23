@@ -40,7 +40,7 @@ export const TECH_STACK_CATEGORIES: TechCategory[] = [
   },
   {
     id: 'mobile',
-    title: 'Mobile Development',
+    title: 'Mobile',
     subtitle: 'Cross-platform iOS & Android apps',
     iconName: 'smartphone',
     items: ['React Native', 'Mobile QR / NFC Passes', 'Responsive PWA'],
@@ -71,33 +71,59 @@ export const TECH_STACK_CATEGORIES: TechCategory[] = [
 export interface ProcessStep {
   stepNumber: string;
   title: string;
+  phase: string;
   description: string;
+  deliverable: string;
 }
 
 export const DEVELOPMENT_PROCESS_STEPS: ProcessStep[] = [
   {
     stepNumber: '01',
-    title: 'Understand',
-    description: 'Align on business objectives, operational bottlenecks, and user requirements.',
+    title: 'Discovery',
+    phase: 'Align & Scope',
+    description: 'Deep-dive into institutional or business workflows, bottlenecks, compliance rules, and user goals.',
+    deliverable: 'Requirements & Scope Brief',
   },
   {
     stepNumber: '02',
-    title: 'Plan',
-    description: 'Define system architecture, database boundaries, UI wireframes, and delivery milestones.',
+    title: 'Planning',
+    phase: 'Architecture',
+    description: 'Define system architecture, tenant isolation boundaries, API contracts, and sprint milestones.',
+    deliverable: 'Technical Blueprint & Roadmap',
   },
   {
     stepNumber: '03',
-    title: 'Develop',
-    description: 'Engineer modular, maintainable frontend, backend, mobile, and hardware integrations.',
+    title: 'Design',
+    phase: 'Interface & UX',
+    description: 'Craft clean component systems, role-based user journeys, and responsive interactive prototypes.',
+    deliverable: 'Interactive UI Prototype',
   },
   {
     stepNumber: '04',
-    title: 'Test',
-    description: 'Validate security, data integrity, responsiveness, and performance across devices.',
+    title: 'Development',
+    phase: 'Engineering',
+    description: 'Build type-safe frontend, scalable backend APIs, mobile clients, and hardware integrations in modular sprints.',
+    deliverable: 'Production Codebase',
   },
   {
     stepNumber: '05',
-    title: 'Launch',
-    description: 'Deploy to production with monitoring, onboarding, and ongoing engineering support.',
+    title: 'Testing',
+    phase: 'Quality & Security',
+    description: 'Automated unit, API, security, accessibility, and multi-device responsive verification before release.',
+    deliverable: 'Verified QA Sign-off',
+  },
+  {
+    stepNumber: '06',
+    title: 'Deployment',
+    phase: 'Go-Live',
+    description: 'Zero-downtime cloud rollout, environment security headers, domain SSL, and team onboarding.',
+    deliverable: 'Live Production Release',
+  },
+  {
+    stepNumber: '07',
+    title: 'Support',
+    phase: 'Long-Term Care',
+    description: 'Continuous monitoring, security patching, performance tuning, and iterative feature evolution.',
+    deliverable: 'Ongoing Engineering Partnership',
   },
 ];

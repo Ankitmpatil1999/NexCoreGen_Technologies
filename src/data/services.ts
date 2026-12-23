@@ -4,9 +4,11 @@ export interface ServiceItem {
   description: string;
   badge: string;
   badgeClass: 'badge-tech-blue' | 'badge-tech-green' | 'badge-tech-amber';
-  iconName: 'code' | 'smartphone' | 'cloud' | 'palette' | 'server' | 'headphones';
+  iconName: 'code' | 'smartphone' | 'layers' | 'cloud' | 'palette' | 'server' | 'compass' | 'headphones';
   iconBg: string;
   iconColor: string;
+  highlights: string[];
+  featured?: boolean;
 }
 
 export const SERVICES_DATA: ServiceItem[] = [
@@ -14,66 +16,100 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'web-development',
     title: 'Web Development',
     description:
-      'Modern, responsive and high-converting business websites, custom web applications, and customer portals.',
+      'High-performance business websites, enterprise portals, and full-stack web applications engineered for speed, SEO, and reliability.',
     badge: 'Full-Stack Web',
     badgeClass: 'badge-tech-blue',
     iconName: 'code',
-    iconBg: '#F3E8FF',
-    iconColor: '#9333EA',
+    iconBg: 'rgba(37, 99, 235, 0.14)',
+    iconColor: '#3B82F6',
+    highlights: ['Enterprise Web Portals', 'React & TypeScript SPAs', 'Core Web Vitals Focus'],
+    featured: true,
   },
   {
     id: 'mobile-app-development',
     title: 'Mobile App Development',
     description:
-      'High-performance Android and iOS native & cross-platform applications with intuitive user experience.',
+      'Cross-platform Android and iOS applications with offline-ready UX, real-time sync, and QR/NFC hardware integrations.',
     badge: 'iOS & Android',
     badgeClass: 'badge-tech-blue',
     iconName: 'smartphone',
-    iconBg: '#E0F2FE',
-    iconColor: '#0284C7',
+    iconBg: 'rgba(6, 182, 212, 0.14)',
+    iconColor: '#06B6D4',
+    highlights: ['React Native Apps', 'QR & NFC Access Flows', 'Push & Telemetry Sync'],
+    featured: true,
+  },
+  {
+    id: 'custom-software-development',
+    title: 'Custom Software Development',
+    description:
+      'Tailored operational software built around your exact workflows—from institutional ERPs and CRMs to automated billing pipelines.',
+    badge: 'Bespoke Systems',
+    badgeClass: 'badge-tech-blue',
+    iconName: 'layers',
+    iconBg: 'rgba(37, 99, 235, 0.14)',
+    iconColor: '#60A5FA',
+    highlights: ['Workflow Automation', 'Role-Based Consoles', 'Legacy Data Migration'],
+    featured: true,
   },
   {
     id: 'saas-development',
-    title: 'SaaS Development',
+    title: 'SaaS Product Development',
     description:
-      'Scalable cloud-based SaaS software with multi-tenant architecture, automated subscription billing, and dashboards.',
-    badge: 'Multi-Tenant',
+      'Multi-tenant cloud software engineered from architecture to launch—complete with tenant isolation, subscriptions, and analytics.',
+    badge: 'Multi-Tenant SaaS',
     badgeClass: 'badge-tech-green',
     iconName: 'cloud',
-    iconBg: '#DCFCE7',
-    iconColor: '#16A34A',
+    iconBg: 'rgba(16, 185, 129, 0.14)',
+    iconColor: '#10B981',
+    highlights: ['Database-Level Isolation', 'Subscription & Billing', 'Admin Command Center'],
+    featured: true,
   },
   {
     id: 'ui-ux-design',
-    title: 'UI/UX Product Design',
+    title: 'UI/UX Design',
     description:
-      'Clean, world-class user interfaces and wireframes that delight users and maximize conversion rates.',
-    badge: 'Design System',
+      'Structured design systems, interactive prototypes, and accessible interfaces crafted for complex business software and consumer apps.',
+    badge: 'Design Systems',
     badgeClass: 'badge-tech-amber',
     iconName: 'palette',
-    iconBg: '#FEF3C7',
-    iconColor: '#D97706',
+    iconBg: 'rgba(14, 165, 233, 0.14)',
+    iconColor: '#38BDF8',
+    highlights: ['Reusable Component Kits', 'Interactive Prototyping', 'WCAG AA Accessibility'],
   },
   {
     id: 'api-backend',
-    title: 'API & Backend Solutions',
+    title: 'API & Backend Development',
     description:
-      'Secure, high-concurrency microservices, REST APIs, and database architectures using Node.js & Python.',
+      'Secure, high-concurrency REST APIs, async BullMQ job workers, and strict relational/document database architectures.',
     badge: 'High Concurrency',
     badgeClass: 'badge-tech-blue',
     iconName: 'server',
-    iconBg: '#FCE7F3',
-    iconColor: '#DB2777',
+    iconBg: 'rgba(99, 102, 241, 0.14)',
+    iconColor: '#818CF8',
+    highlights: ['Node.js & Python APIs', 'BullMQ Async Workers', 'PostgreSQL & MongoDB'],
+  },
+  {
+    id: 'it-consulting',
+    title: 'IT Consulting',
+    description:
+      'Technical architecture reviews, cloud infrastructure planning, security hardening, and product roadmap advisory for growing teams.',
+    badge: 'Architecture',
+    badgeClass: 'badge-tech-amber',
+    iconName: 'compass',
+    iconBg: 'rgba(245, 158, 11, 0.14)',
+    iconColor: '#F59E0B',
+    highlights: ['System Audits', 'Cloud Cost & Scaling', 'Security Hardening'],
   },
   {
     id: 'maintenance-support',
     title: 'Maintenance & Support',
     description:
-      '24/7 server monitoring, performance tuning, security patches, and ongoing continuous feature updates.',
-    badge: '24/7 SLA',
+      'Ongoing production monitoring, security patching, database optimization, and iterative feature releases after launch.',
+    badge: 'Long-Term Care',
     badgeClass: 'badge-tech-green',
     iconName: 'headphones',
-    iconBg: '#EDE9FE',
-    iconColor: '#7C3AED',
+    iconBg: 'rgba(16, 185, 129, 0.14)',
+    iconColor: '#34D399',
+    highlights: ['Proactive Monitoring', 'Security Patching', 'Iterative Upgrades'],
   },
 ];

@@ -1,0 +1,1004 @@
+/* ==========================================================================
+   NexCoreGen — Complete Premium Corporate Redesign System
+   Curated Dual-Tone Architecture: Deep Navy / Royal Blue / Electric Cyan /
+   Emerald / Crisp Pearl-White & Silver
+   ========================================================================== */
+
+/* ---------- 1. Native Scroll Progress Bar (Modern Web Guidance) ---------- */
+.ncg-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, #2563EB 0%, #06B6D4 52%, #10B981 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes ncgGrowProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .ncg-scroll-progress {
+      animation: ncgGrowProgress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncg-scroll-progress {
+    display: none;
+  }
+}
+
+/* ---------- 2. Scoped Section Atmospheres (Balanced Light + Dark Flow) ---------- */
+.section-dark {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #040A18 0%, #071226 100%);
+  color: #E2E8F0;
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: #F8FAFC;
+}
+
+.section-dark-elevated {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 85% 10%, rgba(37, 99, 235, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 12% 90%, rgba(6, 182, 212, 0.12) 0%, transparent 65%),
+    #050C1D;
+  color: #E2E8F0;
+}
+
+.section-dark-elevated h2,
+.section-dark-elevated h3,
+.section-dark-elevated h4 {
+  color: #F8FAFC;
+}
+
+.section-light {
+  position: relative;
+  overflow: hidden;
+  background: #F8FAFC;
+  color: #334155;
+}
+
+.section-light-white {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #334155;
+}
+
+.section-light h2,
+.section-light h3,
+.section-light h4,
+.section-light-white h2,
+.section-light-white h3,
+.section-light-white h4 {
+  color: #071A3A;
+}
+
+/* Subtle Silver Architectural Dot / Blueprint Grids on Light Sections */
+.bg-tech-dots-light {
+  background-color: #F8FAFC;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(37, 99, 235, 0.06) 0%, transparent 65%),
+    radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.bg-tech-grid-light {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(6, 182, 212, 0.06) 0%, transparent 68%),
+    linear-gradient(to right, rgba(7, 26, 58, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(7, 26, 58, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.bg-soft-mesh-light {
+  background:
+    radial-gradient(ellipse 50% 45% at 10% 15%, rgba(37, 99, 235, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 90% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 65%),
+    #F4F7FB;
+}
+
+.ncg-pad-y {
+  padding: clamp(4rem, 7vw, 6.25rem) 0;
+}
+
+/* Unified Section Eyebrows */
+.ncg-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: #67E8F9;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.ncg-eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #1D4ED8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.ncg-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ncg-gradient-text-dark {
+  background: linear-gradient(95deg, #38BDF8 0%, #22D3EE 48%, #34D399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ncg-gradient-text-light {
+  background: linear-gradient(95deg, #1D4ED8 0%, #0284C7 60%, #0D9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- 3. Aurora Mesh + Background Beams + Pointer Spotlight (Aceternity) ---------- */
+.ncg-aurora-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  --spot-x: 72%;
+  --spot-y: 30%;
+}
+
+.ncg-aurora-layer {
+  position: absolute;
+  inset: -25%;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.ncg-aurora-1 {
+  background:
+    radial-gradient(ellipse 42% 38% at 24% 26%, rgba(37, 99, 235, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 34% at 78% 22%, rgba(6, 182, 212, 0.36) 0%, transparent 72%);
+}
+
+.ncg-aurora-2 {
+  background:
+    radial-gradient(ellipse 36% 32% at 70% 74%, rgba(16, 185, 129, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 36% at 18% 82%, rgba(29, 78, 216, 0.28) 0%, transparent 72%);
+}
+
+.ncg-aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 82%);
+}
+
+.ncg-aurora-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    560px circle at var(--spot-x) var(--spot-y),
+    rgba(34, 211, 238, 0.14),
+    rgba(37, 99, 235, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 250ms ease;
+}
+
+.ncg-beams-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.ncg-beam-stroke {
+  stroke-dasharray: 220 1400;
+  stroke-dashoffset: 1620;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ncg-aurora-1 {
+    animation: ncgAuroraDriftA 22s ease-in-out infinite alternate;
+  }
+
+  .ncg-aurora-2 {
+    animation: ncgAuroraDriftB 26s ease-in-out infinite alternate;
+  }
+
+  .ncg-beam-1 { animation: ncgBeamFlow 9s linear infinite; }
+  .ncg-beam-2 { animation: ncgBeamFlow 11.5s linear infinite 2.1s; }
+  .ncg-beam-3 { animation: ncgBeamFlow 13s linear infinite 4.2s; }
+  .ncg-beam-4 { animation: ncgBeamFlow 10.5s linear infinite 1.3s; }
+}
+
+.ncg-aurora-backdrop.is-paused .ncg-aurora-layer,
+.ncg-aurora-backdrop.is-paused .ncg-beam-stroke {
+  animation-play-state: paused !important;
+}
+
+@keyframes ncgAuroraDriftA {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+@keyframes ncgAuroraDriftB {
+  from { transform: translate3d(2%, 1%, 0) scale(1.02); }
+  to { transform: translate3d(-3%, -2%, 0) scale(0.97); }
+}
+
+@keyframes ncgBeamFlow {
+  from { stroke-dashoffset: 1620; }
+  to { stroke-dashoffset: -220; }
+}
+
+/* ---------- 4. Text Reveal (Aceternity Text Generate / AnimMasterLib Mask) ---------- */
+.ncg-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ncg-word-inner {
+  display: inline-block;
+}
+
+.ncg-accent-word {
+  background: linear-gradient(95deg, #38BDF8 0%, #22D3EE 52%, #34D399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ncg-word-inner {
+    animation: ncgWordRise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes ncgWordRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 72%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- 5. Magnetic & Moving-Border Buttons (AnimMasterLib + Aceternity) ---------- */
+.ncg-mag-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  padding: 0.82rem 1.5rem;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 220ms ease,
+              background-color 200ms ease,
+              border-color 200ms ease,
+              color 200ms ease;
+}
+
+.ncg-mag-primary {
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.62);
+}
+
+.ncg-mag-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1D4ED8 0%, #0284C7 100%);
+  box-shadow: 0 14px 32px -8px rgba(34, 211, 238, 0.68);
+}
+
+.ncg-mag-emerald {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.55);
+}
+
+.ncg-mag-emerald:hover:not(:disabled) {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+}
+
+.ncg-mag-secondary {
+  background: #FFFFFF;
+  color: #071A3A;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 4px 14px -6px rgba(7, 26, 58, 0.14);
+}
+
+.ncg-mag-secondary:hover:not(:disabled) {
+  border-color: #2563EB;
+  color: #1D4ED8;
+  background: #F8FAFC;
+}
+
+.ncg-mag-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: #F8FAFC;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  backdrop-filter: blur(8px);
+}
+
+.ncg-mag-ghost:hover:not(:disabled) {
+  border-color: #22D3EE;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+/* Moving Border Button */
+.ncg-mag-moving-border {
+  padding: 1.5px;
+  border-radius: 13px;
+  background: rgba(34, 211, 238, 0.25);
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px rgba(34, 211, 238, 0.45);
+}
+
+.ncg-moving-border-ring {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 220deg,
+    #22D3EE 275deg,
+    #2563EB 320deg,
+    #10B981 350deg,
+    transparent 360deg
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ncg-moving-border-ring {
+    animation: ncgSpinBorder 4.5s linear infinite;
+  }
+}
+
+@keyframes ncgSpinBorder {
+  to { transform: rotate(360deg); }
+}
+
+.ncg-moving-border-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.78rem 1.45rem;
+  border-radius: 11.5px;
+  background: linear-gradient(135deg, #091731 0%, #0D2147 100%);
+  color: #FFFFFF;
+  transition: background 200ms ease;
+}
+
+.ncg-mag-moving-border:hover .ncg-moving-border-inner {
+  background: linear-gradient(135deg, #0E2249 0%, #153166 100%);
+}
+
+/* ---------- 6. Spotlight Card (Aceternity Card Spotlight) ---------- */
+.ncg-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  --mx: 50%;
+  --my: 50%;
+  --spot-accent: rgba(34, 211, 238, 0.16);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease,
+              box-shadow 260ms ease;
+}
+
+.ncg-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx) var(--my), var(--spot-accent), transparent 68%);
+  transition: opacity 240ms ease;
+  z-index: 0;
+}
+
+.ncg-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ncg-spotlight-card.is-dark {
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.8) 0%, rgba(7, 15, 34, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px -20px rgba(2, 6, 23, 0.8);
+  color: #E2E8F0;
+}
+
+.ncg-spotlight-card.is-light {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 30px -16px rgba(7, 26, 58, 0.12);
+  color: #334155;
+  --spot-accent: rgba(37, 99, 235, 0.09);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ncg-spotlight-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  .ncg-spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .ncg-spotlight-card.is-dark:hover {
+    border-color: rgba(34, 211, 238, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 52px -18px rgba(14, 165, 233, 0.25);
+  }
+
+  .ncg-spotlight-card.is-light:hover {
+    border-color: rgba(37, 99, 235, 0.34);
+    box-shadow: 0 20px 44px -18px rgba(7, 26, 58, 0.18);
+  }
+}
+
+/* ---------- 7. Skiper UI `skiper57` Vercel-Style Sliding Pill Navbar ---------- */
+.ncg-nav-pill-shell {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: rgba(15, 28, 56, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.ncg-nav-hover-slider {
+  position: absolute;
+  top: 0.28rem;
+  bottom: 0.28rem;
+  left: 0;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.16);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 180ms ease;
+  z-index: 0;
+}
+
+.ncg-nav-pill-shell .nav-link-item {
+  position: relative;
+  z-index: 1;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #CBD5E1;
+  background: transparent !important;
+}
+
+.ncg-nav-pill-shell .nav-link-item.is-active {
+  color: #FFFFFF !important;
+}
+
+.ncg-nav-pill-shell .nav-link-item.is-active::after {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ncg-nav-pill-shell {
+    display: flex;
+  }
+}
+
+/* ---------- 8. Hero Interactive Dual-Product 3D Stage ---------- */
+.ncg-hero-section {
+  position: relative;
+  overflow: hidden;
+  background: #040A18;
+  padding: clamp(2.8rem, 5.2vw, 4.75rem) 0 clamp(3.5rem, 6vw, 5.25rem);
+  color: #F8FAFC;
+}
+
+.ncg-hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.ncg-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.05fr);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.ncg-hero-title {
+  font-size: clamp(2.35rem, 4.7vw, 4.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1.25rem;
+}
+
+.ncg-hero-lead {
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.68;
+  color: #CBD5E1;
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+
+.ncg-hero-stage-card {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.88) 0%, rgba(5, 11, 26, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow:
+    0 34px 76px -22px rgba(0, 0, 0, 0.85),
+    0 0 64px -18px rgba(14, 165, 233, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: 1.1rem;
+  transform: perspective(1200px) rotateY(calc(-5deg + var(--mx, 0) * 4deg)) rotateX(calc(3deg + var(--my, 0) * -3deg));
+  transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ncg-hero-switcher {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.ncg-hero-switch-btn {
+  padding: 0.36rem 0.78rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.ncg-hero-switch-btn.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  color: #FFFFFF;
+}
+
+.ncg-hero-switch-btn.is-active-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6EE7B7;
+}
+
+.ncg-motion-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(15, 28, 56, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #94A3B8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.ncg-motion-pause-btn:hover {
+  border-color: #22D3EE;
+  color: #F8FAFC;
+}
+
+/* ---------- 9. Skiper UI `skiper35` Hover Expand Service Deck ---------- */
+.ncg-hover-expand-deck {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ncg-expand-panel {
+  flex: 1 1 0%;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 1.65rem;
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.82) 0%, rgba(6, 13, 30, 0.94) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  cursor: pointer;
+  transition: flex-grow 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 240ms ease,
+              box-shadow 260ms ease,
+              background 260ms ease;
+}
+
+.ncg-expand-panel.is-expanded {
+  flex-grow: 1.85;
+  border-color: rgba(34, 211, 238, 0.45);
+  background:
+    radial-gradient(ellipse 85% 70% at 100% 0%, rgba(34, 211, 238, 0.16) 0%, transparent 65%),
+    linear-gradient(160deg, rgba(15, 31, 64, 0.9) 0%, rgba(7, 15, 34, 0.96) 100%);
+  box-shadow: 0 24px 56px -20px rgba(14, 165, 233, 0.28);
+}
+
+.ncg-secondary-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1120px) {
+  .ncg-hover-expand-deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ncg-secondary-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ncg-hover-expand-deck,
+  .ncg-secondary-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 10. Flagship Product Split Showcases (Light Architectural Canvas) ---------- */
+.ncg-product-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.6rem, 3.5vw, 2.75rem);
+  border-radius: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 22px 54px -26px rgba(7, 26, 58, 0.16);
+}
+
+.ncg-product-feature-card.is-reversed {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.ncg-product-tab-btn {
+  padding: 0.42rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94A3B8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.ncg-product-tab-btn.is-active {
+  background: rgba(37, 99, 235, 0.26);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #FFFFFF;
+}
+
+/* ---------- 11. True Asymmetric 6-Cell Bento Grid (Aceternity Bento Grid) ---------- */
+.ncg-bento-why {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ncg-bento-7 { grid-column: span 7; }
+.ncg-bento-5 { grid-column: span 5; }
+.ncg-bento-4 { grid-column: span 4; }
+.ncg-bento-8 { grid-column: span 8; }
+.ncg-bento-6 { grid-column: span 6; }
+
+@media (max-width: 1023px) {
+  .ncg-bento-why {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncg-bento-7, .ncg-bento-5, .ncg-bento-4, .ncg-bento-8, .ncg-bento-6 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .ncg-bento-why {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 12. 7-Stage Interactive Timeline (Aceternity Timeline + Scroll Beam) ---------- */
+.ncg-timeline-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.ncg-timeline-line {
+  position: absolute;
+  top: 23px;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.2);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ncg-timeline-line-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563EB 0%, #22D3EE 55%, #10B981 100%);
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ncg-timeline-step-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.35rem 0.85rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: #94A3B8;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.ncg-timeline-step-btn:hover {
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ncg-timeline-step-btn.is-active {
+  color: #FFFFFF;
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.36);
+}
+
+.ncg-timeline-node {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.86rem;
+  background: #0B1730;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  color: #CBD5E1;
+  transition: all 220ms ease;
+}
+
+.ncg-timeline-step-btn.is-completed .ncg-timeline-node,
+.ncg-timeline-step-btn.is-active .ncg-timeline-node {
+  background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+  border-color: #67E8F9;
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px -6px rgba(34, 211, 238, 0.6);
+}
+
+@media (max-width: 959px) {
+  .ncg-timeline-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ncg-timeline-line {
+    display: none;
+  }
+  .ncg-timeline-step-btn {
+    flex-direction: row;
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(148, 163, 184, 0.14);
+  }
+}
+
+@media (max-width: 480px) {
+  .ncg-timeline-rail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 13. Accessible Animated Accordion (Light & Dark Variants) ---------- */
+.ncg-acc-item {
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 200ms ease, box-shadow 220ms ease;
+}
+
+.ncg-acc-item.is-light {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 20px -14px rgba(7, 26, 58, 0.14);
+}
+
+.ncg-acc-item.is-light.is-open {
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow: 0 14px 32px -18px rgba(37, 99, 235, 0.22);
+}
+
+.ncg-acc-item.is-dark {
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.78) 0%, rgba(7, 15, 34, 0.88) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.ncg-acc-item.is-dark.is-open {
+  border-color: rgba(34, 211, 238, 0.44);
+}
+
+.ncg-acc-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ncg-acc-item.is-open .ncg-acc-body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.ncg-acc-body-inner {
+  overflow: hidden;
+}
+
+/* ---------- 14. Clean White Contact Form Controls on Homepage ---------- */
+.ncg-light-form-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 24px;
+  padding: clamp(1.65rem, 3.6vw, 2.5rem);
+  color: #0F172A;
+  box-shadow: 0 28px 64px -22px rgba(2, 6, 23, 0.65);
+}
+
+.ncg-light-form-card h3 {
+  color: #071A3A !important;
+}
+
+.ncg-light-form-card label {
+  color: #334155 !important;
+}
+
+.ncg-light-form-card input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.ncg-light-form-card select,
+.ncg-light-form-card textarea {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+
+.ncg-light-form-card input::placeholder,
+.ncg-light-form-card textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+.ncg-light-form-card input:focus,
+.ncg-light-form-card select:focus,
+.ncg-light-form-card textarea:focus {
+  background-color: #FFFFFF !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+.ncg-fitcore-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .ncg-fitcore-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 15. Responsive Overrides ---------- */
+@media (max-width: 1023px) {
+  .ncg-hero-grid,
+  .ncg-product-feature-card,
+  .ncg-product-feature-card.is-reversed {
+    grid-template-columns: 1fr;
+  }
+
+  .ncg-hero-stage-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncg-aurora-layer,
+  .ncg-beam-stroke,
+  .ncg-moving-border-ring,
+  .ncg-word-inner {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ncg-hero-stage-card,
+  .ncg-spotlight-card:hover,
+  .ncg-mag-btn {
+    transform: none !important;
+  }
+}

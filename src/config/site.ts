@@ -29,20 +29,37 @@ export interface SocialLink {
 }
 
 /**
+ * Registered office as stated in the company's legal documents.
+ * PENDING CONFIRMATION against the Certificate of Incorporation (COI) before publishing.
+ */
+const REGISTERED_OFFICE = {
+  street: 'P.No. 88, Naik Nagar, Chandranagar',
+  city: 'Nagpur',
+  state: 'Maharashtra',
+  postalCode: '440027',
+  country: 'India',
+  countryCode: 'IN',
+} as const;
+
+/**
  * Centralized company configuration (single source of truth).
- * Confirmed public details are populated; unconfirmed legal/tax/domain-email
- * fields remain explicitly `null` until founder confirmation so no placeholder
- * or invented data is ever published.
+ * Confirmed public details are populated; any unconfirmed field stays `null`
+ * so no placeholder or invented data is ever published.
  */
 export const SITE_CONFIG = {
-  brandName: 'Nexcoregen Technologies',
-  legalEntityName: null as string | null, // Pending founder confirmation
+  brandName: 'NexCoreGen',
+  legalEntityName: 'NEXCOREGEN TECHNOLOGY PRIVATE LIMITED',
   tagline: 'Ideas Today. A Better Tomorrow.',
   establishedDate: '22 December 2026',
   location: 'Nagpur, Maharashtra, India',
-  registeredAddress: null as string | null, // Pending founder confirmation
-  cin: null as string | null, // Pending founder confirmation
-  gstin: null as string | null, // Pending founder confirmation
+  registeredOffice: REGISTERED_OFFICE,
+  registeredAddress: `${REGISTERED_OFFICE.street}, ${REGISTERED_OFFICE.city}, ${REGISTERED_OFFICE.state} ${REGISTERED_OFFICE.postalCode}, ${REGISTERED_OFFICE.country}`,
+  // PENDING CONFIRMATION: verify the exact CIN against the COI before publishing.
+  cin: 'U58202ME2026PTC478140',
+  gstin: null as string | null, // Not provided — never publish a placeholder
+  // Shown ONLY in required legal/company contact sections (never on marketing pages).
+  // PENDING CONFIRMATION of authorization.
+  authorizedContactPerson: 'Ankit Patil',
   portalUrl: 'https://ankitpatil1999.online/',
   products: {
     campusone: 'CampusOne ERP',
@@ -50,7 +67,7 @@ export const SITE_CONFIG = {
     admissionzen: 'AdmissionZen (Client Project)',
   },
   contact: {
-    email: 'nexcoregen@ankitpatil1999.online',
+    email: 'nexcoregentechnology@gmail.com',
     businessEmails: {
       info: null as string | null, // Suggested: info@[approved-domain]
       sales: null as string | null, // Suggested: sales@[approved-domain]

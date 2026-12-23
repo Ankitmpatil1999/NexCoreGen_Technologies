@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { HeroSection } from '../components/sections/HeroSection';
+import { IndustriesStrip } from '../components/sections/IndustriesStrip';
 import { AboutSection } from '../components/sections/AboutSection';
 import { ServicesSection } from '../components/sections/ServicesSection';
 import { ProductsShowcase } from '../components/sections/ProductsShowcase';
@@ -57,7 +58,7 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-page)', color: 'var(--text-dark)' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: 'transparent', color: 'var(--text-dark)' }}>
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
@@ -73,6 +74,7 @@ export const HomePage: React.FC = () => {
           onStartProject={() => handleScrollToSection('contact-form')}
           onExploreProducts={() => handleScrollToSection('products')}
         />
+        <IndustriesStrip />
         <AboutSection />
         <ServicesSection
           onSelectService={(serviceTitle) => {

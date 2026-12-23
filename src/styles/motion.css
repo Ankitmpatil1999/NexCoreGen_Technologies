@@ -1,5 +1,6 @@
 /* ==========================================================================
-   NexCoreGen Technologies — Motion Design Foundation (GPU-friendly)
+   NexCoreGen Technologies — Modern Motion Foundation
+   Compositor-only (transform + opacity) + prefers-reduced-motion opt-in
    ========================================================================== */
 
 @keyframes ncgFadeIn {
@@ -61,23 +62,6 @@
   }
 }
 
-@keyframes ncgSignalTravel {
-  0% {
-    transform: translate3d(-100%, 0, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(200%, 0, 0);
-    opacity: 0;
-  }
-}
-
 @keyframes ncgBarGrow {
   from {
     transform: scaleY(0.15);
@@ -89,35 +73,60 @@
   }
 }
 
-/* Reusable Motion Utilities */
-.motion-fade-in {
-  animation: ncgFadeIn var(--duration-base) var(--ease-standard) both;
+/* Reusable Motion Utilities — opt into motion only when reduced motion is NOT requested */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-fade-in {
+    animation: ncgFadeIn var(--duration-base) var(--ease-standard) both;
+  }
+
+  .motion-slide-up {
+    animation: ncgSlideUp var(--duration-slow) var(--ease-out-expo) both;
+  }
+
+  .motion-modal-panel {
+    animation: ncgModalEnter var(--duration-base) var(--ease-out-expo) both;
+  }
+
+  .motion-tab-panel {
+    animation: ncgTabReveal 240ms var(--ease-out-expo) both;
+  }
+
+  .motion-spinner {
+    animation: ncgSpin 0.8s linear infinite;
+  }
+
+  .motion-bar-grow {
+    transform-origin: bottom center;
+    animation: ncgBarGrow 520ms var(--ease-out-expo) both;
+  }
+
+  .ui-btn:active:not(:disabled) {
+    transform: translate3d(0, 1px, 0) scale(0.985);
+  }
+
+  /* Scroll-Reveal Pattern (starts hidden only when motion is enabled) */
+  .reveal-ready {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 480ms var(--ease-out-expo),
+                transform 480ms var(--ease-out-expo);
+  }
+
+  .reveal-ready.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.motion-slide-up {
-  animation: ncgSlideUp var(--duration-slow) var(--ease-out-expo) both;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.motion-modal-panel {
-  animation: ncgModalEnter var(--duration-base) var(--ease-out-expo) both;
-}
-
-.motion-tab-panel {
-  animation: ncgTabReveal 240ms var(--ease-out-expo) both;
-}
-
-.motion-spinner {
-  animation: ncgSpin 0.8s linear infinite;
-}
-
-.motion-bar-grow {
-  transform-origin: bottom center;
-  animation: ncgBarGrow 520ms var(--ease-out-expo) both;
-}
-
-/* Subtle press feedback for interactive buttons */
-.ui-btn:active:not(:disabled) {
-  transform: translate3d(0, 1px, 0) scale(0.985);
+  .reveal-ready {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Staggered Entrance Timing Helpers */
@@ -127,37 +136,3 @@
 .motion-stagger-4 { animation-delay: calc(var(--stagger-step) * 4); }
 .motion-stagger-5 { animation-delay: calc(var(--stagger-step) * 5); }
 .motion-stagger-6 { animation-delay: calc(var(--stagger-step) * 6); }
-
-/* Scroll-Reveal Pattern (ready for IntersectionObserver in Phase 4) */
-.reveal-ready {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition: opacity var(--duration-slow) var(--ease-out-expo),
-              transform var(--duration-slow) var(--ease-out-expo);
-  will-change: opacity, transform;
-}
-
-.reveal-ready.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Accessible Reduced-Motion Override */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .reveal-ready {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}

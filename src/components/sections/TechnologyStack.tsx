@@ -3,6 +3,7 @@ import { Layout, Server, Smartphone, Database, Cloud, Cpu, ArrowRight } from 'lu
 import { TECH_STACK_CATEGORIES, type TechCategory } from '../../data/techStack';
 import { TechnologyBadge } from '../ui';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { SpotlightCard } from '../ui/motion/SpotlightCard';
 
 const ARCHITECTURE_FLOW_CONNECTIONS: Record<
   string,
@@ -34,7 +35,7 @@ const ARCHITECTURE_FLOW_CONNECTIONS: Record<
   },
 };
 
-const renderCategoryIcon = (name: TechCategory['iconName'], color = 'var(--color-primary)') => {
+const renderCategoryIcon = (name: TechCategory['iconName'], color = '#2563EB') => {
   switch (name) {
     case 'layout':
       return <Layout size={18} color={color} />;
@@ -63,38 +64,28 @@ export const TechnologyStack: React.FC = () => {
   return (
     <section
       id="tech-stack"
-      style={{
-        padding: 'var(--space-section-y) 0',
-        background: 'var(--bg-page)',
-        borderBottom: '1px solid var(--border-color)',
-      }}
+      className="section-light-white bg-tech-grid-light ncg-pad-y"
+      style={{ borderBottom: '1px solid #E2E8F0' }}
     >
       <div
         ref={ref}
         className={`container reveal-ready ${isVisible ? 'is-visible' : ''}`}
       >
-        <div style={{ maxWidth: '680px', marginBottom: '2rem' }}>
-          <div
-            style={{
-              color: 'var(--color-primary)',
-              fontWeight: 700,
-              fontSize: 'var(--text-label)',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              marginBottom: '0.5rem',
-            }}
-          >
-            Technology Stack &amp; Architecture
+        <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
+          <div className="ncg-eyebrow-light">
+            <span className="ncg-eyebrow-dot" /> Technology Stack
           </div>
-          <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.5rem' }}>
-            Core Technologies Across Every Layer
+          <h2 style={{ fontSize: 'var(--text-section)', color: '#071A3A', marginBottom: '0.6rem' }}>
+            Core Technologies Across{' '}
+            <span className="ncg-gradient-text-light">Every Layer</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)', lineHeight: 1.6 }}>
-            Select any layer below to see how our frontend, backend, mobile, database, cloud, and IoT systems connect.
+          <p style={{ color: '#475569', fontSize: 'var(--text-body-lg)', lineHeight: 1.65 }}>
+            Select any architectural layer below to inspect how our frontend, backend, mobile, database, cloud, and
+            hardware systems work together.
           </p>
         </div>
 
-        {/* Compact Interactive Architecture Connection Visualizer */}
+        {/* Interactive Dark Command Deck Contrasting Clean White Surface */}
         <div className="arch-flow-panel" aria-label="Interactive software architecture layer map">
           <div
             style={{
@@ -128,7 +119,7 @@ export const TechnologyStack: React.FC = () => {
                   className={`arch-flow-node ${isSelected ? 'is-selected' : isConnected ? 'is-connected' : ''}`}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.28rem' }}>
-                    {renderCategoryIcon(cat.iconName, isSelected ? '#00D2FF' : isConnected ? '#93C5FD' : '#64748B')}
+                    {renderCategoryIcon(cat.iconName, isSelected ? '#22D3EE' : isConnected ? '#93C5FD' : '#64748B')}
                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: isSelected ? '#FFFFFF' : '#E2E8F0' }}>
                       {cat.title}
                     </span>
@@ -151,29 +142,30 @@ export const TechnologyStack: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.55rem',
-              fontSize: '0.82rem',
+              fontSize: '0.84rem',
               color: '#CBD5E1',
               lineHeight: 1.5,
             }}
           >
-            <ArrowRight size={15} color="#00D2FF" style={{ flexShrink: 0 }} />
+            <ArrowRight size={15} color="#22D3EE" style={{ flexShrink: 0 }} />
             <span>
               <strong style={{ color: '#FFFFFF' }}>{activeCategory.title}:</strong> {activeConnection.summary}
             </span>
           </div>
         </div>
 
-        {/* Categorized Stack Grid */}
+        {/* Categorized Light Spotlight Stack Grid */}
         <div className="tech-categories-grid">
           {TECH_STACK_CATEGORIES.map((category) => {
-            const isHighlighted =
-              category.id === selectedLayerId || activeConnection.connectedTo.includes(category.id);
+            const isSelected = category.id === selectedLayerId;
+            const isHighlighted = isSelected || activeConnection.connectedTo.includes(category.id);
             return (
-              <div
+              <SpotlightCard
                 key={category.id}
+                tone="light"
                 role="button"
                 tabIndex={0}
-                aria-pressed={category.id === selectedLayerId}
+                aria-pressed={isSelected}
                 onClick={() => setSelectedLayerId(category.id)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -181,29 +173,35 @@ export const TechnologyStack: React.FC = () => {
                     setSelectedLayerId(category.id);
                   }
                 }}
-                className={`card-service tech-category-card ${isHighlighted ? 'is-highlighted' : ''}`}
-                style={{ padding: '1.4rem', justifyContent: 'flex-start', gap: '0.9rem', cursor: 'pointer' }}
+                style={{
+                  padding: '1.45rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                  cursor: 'pointer',
+                  borderColor: isSelected ? '#2563EB' : isHighlighted ? 'rgba(37, 99, 235, 0.36)' : '#E2E8F0',
+                }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                   <div
                     style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--color-primary-light)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '11px',
+                      background: isSelected ? 'rgba(37, 99, 235, 0.14)' : '#EFF6FF',
+                      border: '1px solid rgba(37, 99, 235, 0.2)',
+                      display: 'grid',
+                      placeItems: 'center',
                       flexShrink: 0,
                     }}
                   >
-                    {renderCategoryIcon(category.iconName)}
+                    {renderCategoryIcon(category.iconName, '#2563EB')}
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.02rem', color: 'var(--color-navy)', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.04rem', color: '#071A3A', margin: 0 }}>
                       {category.title}
                     </h3>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.76rem', color: '#64748B' }}>
                       {category.subtitle}
                     </div>
                   </div>
@@ -214,11 +212,11 @@ export const TechnologyStack: React.FC = () => {
                     <TechnologyBadge
                       key={tech}
                       label={tech}
-                      style={{ padding: '0.32rem 0.72rem', fontSize: '0.78rem', background: 'var(--bg-page)' }}
+                      style={{ padding: '0.32rem 0.72rem', fontSize: '0.78rem' }}
                     />
                   ))}
                 </div>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

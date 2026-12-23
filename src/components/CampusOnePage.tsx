@@ -165,9 +165,9 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
                   gap: '0.45rem',
                   padding: '0.35rem 0.9rem',
                   borderRadius: 'var(--radius-pill)',
-                  background: '#FFFFFF',
-                  border: '1px solid #BFDBFE',
-                  color: '#1D4ED8',
+                  background: 'rgba(37, 99, 235, 0.18)',
+                  border: '1px solid rgba(96, 165, 250, 0.42)',
+                  color: '#93C5FD',
                   fontSize: '0.76rem',
                   fontWeight: 700,
                   letterSpacing: '0.04em',
@@ -181,13 +181,13 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
               <h1
                 style={{
                   fontSize: 'var(--text-hero)',
-                  color: 'var(--color-navy)',
+                  color: '#FFFFFF',
                   marginBottom: '1rem',
                   lineHeight: 1.1,
                 }}
               >
                 One Platform.{' '}
-                <span style={{ color: '#1D4ED8' }}>Complete Institution Management.</span>
+                <span style={{ color: '#38BDF8' }}>Complete Institution Management.</span>
               </h1>
 
               <p

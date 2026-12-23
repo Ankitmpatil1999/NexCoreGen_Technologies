@@ -28,7 +28,14 @@ const footerHeadingStyle: React.CSSProperties = {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigateRoute, onScrollToSection }) => {
   return (
-    <footer style={{ background: 'var(--color-navy)', color: '#CBD5E1', padding: '4rem 0 2rem 0' }}>
+    <footer
+      style={{
+        background: '#030816',
+        borderTop: '1px solid rgba(56, 189, 248, 0.16)',
+        color: '#CBD5E1',
+        padding: '4rem 0 2rem 0',
+      }}
+    >
       <div className="container">
         <div className="corporate-footer-grid" style={{ paddingBottom: '2.75rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
           {/* Column 1: Brand Identity */}
@@ -122,11 +129,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute, onScrollToSecti
               >
                 <Mail size={15} color="#00D2FF" style={{ flexShrink: 0 }} /> {SITE_CONFIG.contact.email}
               </a>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#94A3B8' }}>
-                <MapPin size={15} color="#00D2FF" style={{ flexShrink: 0 }} /> {SITE_CONFIG.location}
+              <div style={{ display: 'inline-flex', alignItems: 'flex-start', gap: '0.5rem', color: '#94A3B8', lineHeight: 1.55 }}>
+                <MapPin size={15} color="#22D3EE" style={{ flexShrink: 0, marginTop: '3px' }} /> {SITE_CONFIG.location}
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Registered Company Details */}
+        <div className="footer-legal-strip" aria-label="Registered company details">
+          <span className="footer-legal-name">{SITE_CONFIG.legalEntityName}</span>
+          {SITE_CONFIG.cin && (
+            <span>
+              CIN: <span className="footer-legal-mono">{SITE_CONFIG.cin}</span>
+            </span>
+          )}
+          <span>Registered Office: {SITE_CONFIG.registeredAddress}</span>
         </div>
 
         {/* Bottom Legal Bar */}
@@ -144,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateRoute, onScrollToSecti
           }}
         >
           <div>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All rights reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}. All rights reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <button

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Shield, Lock, Eye, CheckCircle2, Mail, Phone, MapPin } from 'lucide-react';
 import { Logo } from './Logo';
+import { SITE_CONFIG } from '../config/site';
 
 interface PrivacyPolicyProps {
   onBackToHome: () => void;
@@ -33,24 +34,14 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-page)', color: 'var(--text-dark)' }}>
+    <div className="legal-page-root" style={{ minHeight: '100vh', backgroundColor: 'transparent', color: '#E2E8F0' }}>
       {/* Top Navigation Bar */}
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 50,
-          background: 'rgba(255, 255, 255, 0.92)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '1rem 0'
-        }}
-      >
+      <header className="legal-glass-header">
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={onBackToHome}
-              className="btn btn-secondary"
+              className="ui-btn ui-btn-secondary"
               style={{ padding: '0.5rem 1.1rem', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
             >
               <ArrowLeft size={16} /> Back to Home
@@ -60,59 +51,41 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 display: 'inline-flex',
                 alignItems: 'center',
                 cursor: 'pointer',
-                background: '#071A3A',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)'
               }}
               onClick={onBackToHome}
             >
-              <Logo variant="dark" size="sm" />
+              <Logo variant="dark" size="sm" showTagline={false} />
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <button
               onClick={onNavigateToTerms}
-              style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', color: '#22D3EE', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer' }}
             >
-              Terms & Conditions →
+              Terms &amp; Conditions →
             </button>
           </div>
         </div>
       </header>
 
       {/* Hero Header */}
-      <div style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%)', padding: '4rem 0 3rem 0', borderBottom: '1px solid var(--border-color)' }}>
+      <div style={{ background: 'transparent', padding: '4rem 0 3rem 0', borderBottom: '1px solid rgba(56, 189, 248, 0.14)' }}>
         <div className="container">
           <div style={{ maxWidth: '850px', margin: '0 auto', textAlign: 'center' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.35rem 0.9rem',
-                borderRadius: '9999px',
-                background: 'var(--color-primary-light)',
-                color: 'var(--color-primary)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                marginBottom: '1rem',
-                letterSpacing: '0.04em'
-              }}
-            >
-              <Shield size={14} /> LEGAL & COMPLIANCE
+            <div className="cosmic-eyebrow">
+              <Shield size={14} /> LEGAL &amp; COMPLIANCE
             </div>
-            <h1 style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)', color: 'var(--color-navy)', marginBottom: '1rem' }}>
+            <h1 style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)', color: '#FFFFFF', marginBottom: '1rem' }}>
               Privacy Policy
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.08rem', lineHeight: 1.6, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
-              How <strong>Nexcoregen Technologies</strong> collects, protects, uses, and respects your personal and corporate information across our software, websites, and SaaS products.
+            <p style={{ color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
+              How <strong style={{ color: '#FFFFFF' }}>{SITE_CONFIG.brandName}</strong> collects, protects, uses, and respects your personal and corporate information across our software, websites, and SaaS products.
             </p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '1.5rem', fontSize: '0.85rem', color: 'var(--text-muted)', background: '#FFFFFF', padding: '0.5rem 1.25rem', borderRadius: '9999px', border: '1px solid var(--border-color)' }}>
-              <span>Effective Date: <strong>September 19, 2026</strong></span>
+            <div className="cosmic-glass" style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', color: '#CBD5E1', padding: '0.55rem 1.35rem', borderRadius: '9999px' }}>
+              <span>Effective Date: <strong style={{ color: '#FFFFFF' }}>September 19, 2026</strong></span>
               <span>•</span>
-              <span>Compliance: <strong>DPDPA 2023 & IT Act 2000</strong></span>
+              <span>Compliance: <strong style={{ color: '#22D3EE' }}>DPDPA 2023 &amp; IT Act 2000</strong></span>
             </div>
           </div>
         </div>
@@ -123,19 +96,15 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
         <div className="legal-layout-grid">
           {/* Quick Table of Contents Sidebar */}
           <aside
-            className="legal-toc-aside"
+            className="legal-toc-aside legal-glass-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '16px',
               padding: '1.5rem',
-              border: '1px solid var(--border-color)',
-              boxShadow: 'var(--shadow-sm)'
             }}
           >
-            <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#22D3EE', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '1rem' }}>
               TABLE OF CONTENTS
             </div>
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {sections.map((s) => (
                 <button
                   key={s.id}
@@ -144,20 +113,20 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                     background: 'none',
                     border: 'none',
                     textAlign: 'left',
-                    fontSize: '0.86rem',
-                    color: 'var(--text-dark)',
-                    padding: '0.4rem 0.6rem',
-                    borderRadius: '6px',
+                    fontSize: '0.85rem',
+                    color: '#CBD5E1',
+                    padding: '0.42rem 0.65rem',
+                    borderRadius: '8px',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                     fontWeight: 500
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.color = 'var(--color-primary)';
-                    e.currentTarget.style.background = 'var(--color-primary-light)';
+                    e.currentTarget.style.color = '#22D3EE';
+                    e.currentTarget.style.background = 'rgba(34, 211, 238, 0.12)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'var(--text-dark)';
+                    e.currentTarget.style.color = '#CBD5E1';
                     e.currentTarget.style.background = 'none';
                   }}
                 >
@@ -166,12 +135,12 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
               ))}
             </nav>
 
-            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-light)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>Need direct assistance?</div>
+            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(56, 189, 248, 0.16)' }}>
+              <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginBottom: '0.75rem' }}>Need direct assistance?</div>
               <a
-                href="mailto:nexcoregen@ankitpatil1999.online"
-                className="btn btn-primary"
-                style={{ width: '100%', fontSize: '0.82rem', padding: '0.6rem 0.8rem' }}
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="ui-btn btn-cyan"
+                style={{ width: '100%', fontSize: '0.82rem', padding: '0.65rem 0.85rem', borderRadius: '10px' }}
               >
                 <Mail size={14} /> Contact Privacy Team
               </a>
@@ -186,7 +155,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 1. Introduction & Overview
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Welcome to <strong>Nexcoregen Technologies</strong> (&quot;Nexcoregen&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), based in Nagpur, Maharashtra, India. We engineer custom web and mobile applications, backend systems, and SaaS platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong> (Gym Management &amp; Turnstile IoT), <strong>AdmissionZen</strong> (Student Admission CRM &amp; WhatsApp Outreach), and <strong>BhishiPe</strong>.
+                Welcome to <strong>{SITE_CONFIG.brandName}</strong>, operated by <strong>{SITE_CONFIG.legalEntityName}</strong> (&quot;NexCoreGen&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), a private limited company incorporated under the Companies Act, 2013, with its registered office at {SITE_CONFIG.registeredAddress}. We engineer custom web and mobile applications, backend systems, and SaaS platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong> (Gym Management &amp; Turnstile IoT), <strong>AdmissionZen</strong> (Student Admission CRM &amp; WhatsApp Outreach), and <strong>BhishiPe</strong>.
               </p>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
                 This Privacy Policy explains how we collect, store, process, and safeguard information provided through our website contact and product demo forms, optional WhatsApp inquiries, third-party email delivery providers (such as Resend), and our software platforms. Our practices are designed to align with applicable Indian data protection laws, including the <strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong> and the <strong>Information Technology Act, 2000</strong>.
@@ -203,29 +172,29 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
               </p>
               
               <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', marginBottom: '1.5rem' }}>
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.4rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.4rem' }}>
                     A. Information You Voluntarily Provide
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
-                    When you submit an enquiry form, schedule a consultation, or register for our products: your Full Name, Corporate Email Address (<code style={{ background: '#f1f5f9', padding: '2px 5px', borderRadius: '4px' }}>name@company.com</code>), Phone / WhatsApp Number, Company / Organization Name, Project Specifications, and estimated budget.
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                    When you submit an enquiry form, schedule a consultation, or register for our products: your Full Name, Corporate Email Address (<code style={{ background: 'rgba(34, 211, 238, 0.12)', color: '#67E8F9', padding: '2px 6px', borderRadius: '4px' }}>name@company.com</code>), Phone / WhatsApp Number, Company / Organization Name, Project Specifications, and estimated budget.
                   </p>
                 </div>
 
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.4rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.4rem' }}>
                     B. Subscription & Commercial Billing Data
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     For clients utilizing FitCore or our custom services: Billing contact details, GST numbers, and payment transaction metadata. Note: We never store complete credit card or debit card numbers on our servers; payments are processed securely via RBI-authorized payment aggregators (e.g. Razorpay, UPI).
                   </p>
                 </div>
 
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.4rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.4rem' }}>
                     C. Technical & Diagnostic Logs
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     Browser type, operating system, IP address, referral URLs, access timestamps, and telemetry performance logs generated during platform interaction.
                   </p>
                 </div>
@@ -255,8 +224,8 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                   </li>
                 ))}
               </ul>
-              <div style={{ background: 'var(--color-primary-light)', padding: '1rem 1.25rem', borderRadius: '10px', borderLeft: '4px solid var(--color-primary)', fontSize: '0.92rem', color: 'var(--color-navy)' }}>
-                <strong>Zero Data Selling:</strong> We do not sell, rent, monetize, or trade your personal or business data to data brokers or advertising networks under any circumstances.
+              <div style={{ background: 'rgba(34, 211, 238, 0.1)', padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #22D3EE', fontSize: '0.92rem', color: '#E2E8F0' }}>
+                <strong style={{ color: '#22D3EE' }}>Zero Data Selling:</strong> We do not sell, rent, monetize, or trade your personal or business data to data brokers or advertising networks under any circumstances.
               </div>
             </section>
 
@@ -268,7 +237,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 Our flagship product, <strong>FitCore OS</strong>, connects gym owners' administrative dashboards with physical hardware (turnstiles, flap barriers, RFID/NFC readers, and QR scanners).
               </p>
-              <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '1rem' }}>
+              <div className="legal-glass-card" style={{ padding: '1.5rem', marginBottom: '1rem' }}>
                 <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <li style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     <strong>Gate Check-In Logs:</strong> When members scan their dynamic QR code or tap an NFC card at a FitCore turnstile, our IoT gateways log the timestamp, member ID, gate ID, and entry status (Granted/Denied). This information belongs strictly to the gym franchise licensee.
@@ -308,16 +277,16 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 We implement industry-grade technical and physical safeguards to prevent unauthorized access or data breaches:
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <Lock size={22} color="var(--color-primary)" style={{ marginBottom: '0.5rem' }} />
-                  <div style={{ fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.25rem' }}>Encryption in Transit & Rest</div>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>All network communications enforce TLS 1.3 encryption. Database storage enforces AES-256 encryption.</div>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <Lock size={22} color="#22D3EE" style={{ marginBottom: '0.5rem' }} />
+                  <div style={{ fontWeight: 700, color: '#FFFFFF', marginBottom: '0.25rem' }}>Encryption in Transit & Rest</div>
+                  <div style={{ fontSize: '0.86rem', color: '#CBD5E1' }}>All network communications enforce TLS 1.3 encryption. Database storage enforces AES-256 encryption.</div>
                 </div>
 
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <Eye size={22} color="var(--color-green)" style={{ marginBottom: '0.5rem' }} />
-                  <div style={{ fontWeight: 700, color: 'var(--color-navy)', marginBottom: '0.25rem' }}>Role-Based Access Control</div>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>Only authenticated personnel with authorized roles can access client production logs or database instances.</div>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <Eye size={22} color="#34D399" style={{ marginBottom: '0.5rem' }} />
+                  <div style={{ fontWeight: 700, color: '#FFFFFF', marginBottom: '0.25rem' }}>Role-Based Access Control</div>
+                  <div style={{ fontSize: '0.86rem', color: '#CBD5E1' }}>Only authenticated personnel with authorized roles can access client production logs or database instances.</div>
                 </div>
               </div>
             </section>
@@ -331,14 +300,14 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 Under the Indian Digital Personal Data Protection Act (DPDPA 2023), you hold the following rights:
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ padding: '0.75rem 1rem', background: '#FFFFFF', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                  <strong>Right to Access:</strong> You may request a summary of the personal data we hold about you.
+                <div className="legal-glass-card" style={{ padding: '0.85rem 1.1rem', borderRadius: '10px', fontSize: '0.92rem', color: '#CBD5E1' }}>
+                  <strong style={{ color: '#FFFFFF' }}>Right to Access:</strong> You may request a summary of the personal data we hold about you.
                 </div>
-                <div style={{ padding: '0.75rem 1rem', background: '#FFFFFF', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                  <strong>Right to Correction & Erasure:</strong> You can ask us to update inaccurate data or erase your information when it is no longer required for legitimate business contracts.
+                <div className="legal-glass-card" style={{ padding: '0.85rem 1.1rem', borderRadius: '10px', fontSize: '0.92rem', color: '#CBD5E1' }}>
+                  <strong style={{ color: '#FFFFFF' }}>Right to Correction & Erasure:</strong> You can ask us to update inaccurate data or erase your information when it is no longer required for legitimate business contracts.
                 </div>
-                <div style={{ padding: '0.75rem 1rem', background: '#FFFFFF', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.92rem', color: 'var(--text-muted)' }}>
-                  <strong>Right of Grievance Redressal:</strong> You can contact our designated Grievance Officer regarding any privacy concern.
+                <div className="legal-glass-card" style={{ padding: '0.85rem 1.1rem', borderRadius: '10px', fontSize: '0.92rem', color: '#CBD5E1' }}>
+                  <strong style={{ color: '#FFFFFF' }}>Right of Grievance Redressal:</strong> You can contact our designated Grievance Officer regarding any privacy concern.
                 </div>
               </div>
             </section>
@@ -372,29 +341,41 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                 In accordance with the Information Technology Act 2000 and DPDPA Rules, if you have any questions, feedback, or grievance regarding our privacy practices, please contact our designated office:
               </p>
 
-              <div style={{ background: '#071A3A', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
-                <div style={{ fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.25rem' }}>
-                  Nexcoregen Technologies
+              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(139, 92, 246, 0.28)', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
+                  {SITE_CONFIG.legalEntityName}
                 </div>
-                <div style={{ color: '#38BDF8', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-                  ATTN: Data Protection & Grievance Cell
+                <div style={{ color: '#A78BFA', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
+                  ATTN: Data Protection &amp; Grievance Cell
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.92rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Mail size={18} color="#38BDF8" />
-                    <span>Email: <a href="mailto:nexcoregen@ankitpatil1999.online" style={{ color: '#fff', textDecoration: 'underline' }}>nexcoregen@ankitpatil1999.online</a></span>
+                    <Shield size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Grievance Officer: {SITE_CONFIG.authorizedContactPerson}</span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Phone size={18} color="#38BDF8" />
-                    <span>Phone: <a href="tel:9209282289" style={{ color: '#fff' }}>+91 9209282289</a></span>
+                    <Mail size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Email: <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: '#fff', textDecoration: 'underline' }}>{SITE_CONFIG.contact.email}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <MapPin size={18} color="#38BDF8" />
-                    <span>Location: Nagpur, Maharashtra, India</span>
+                    <Phone size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Phone: <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: '#fff' }}>{SITE_CONFIG.contact.phoneDisplay}</a></span>
                   </div>
+
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+                    <MapPin size={18} color="#A78BFA" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>Registered Office: {SITE_CONFIG.registeredAddress}</span>
+                  </div>
+
+                  {SITE_CONFIG.cin && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#D4D4E4' }}>
+                      <Lock size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                      <span>CIN: {SITE_CONFIG.cin}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
@@ -410,10 +391,10 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
       </div>
 
       {/* Footer */}
-      <footer style={{ padding: '2.5rem 0', background: '#FFFFFF', borderTop: '1px solid var(--border-color)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+      <footer style={{ padding: '2.5rem 0', background: 'rgba(4, 9, 23, 0.84)', backdropFilter: 'blur(14px)', borderTop: '1px solid rgba(56, 189, 248, 0.16)', fontSize: '0.85rem', color: '#94A3B8' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            © {new Date().getFullYear()} Nexcoregen Technologies. All rights reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}. All rights reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <span style={{ color: 'var(--color-primary)', fontWeight: 700 }}>Privacy Policy</span>

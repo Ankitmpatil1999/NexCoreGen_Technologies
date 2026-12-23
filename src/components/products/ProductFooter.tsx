@@ -17,10 +17,12 @@ export const ProductFooter: React.FC<ProductFooterProps> = ({
   return (
     <footer
       style={{
-        background: 'var(--color-navy)',
+        background: 'rgba(4, 9, 23, 0.84)',
+        backdropFilter: 'blur(16px)',
+        WebkitBackdropFilter: 'blur(16px)',
         color: '#94A3B8',
         padding: '3rem 0 2rem 0',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
+        borderTop: '1px solid rgba(56, 189, 248, 0.16)',
       }}
     >
       <div
@@ -63,7 +65,7 @@ export const ProductFooter: React.FC<ProductFooterProps> = ({
             </a>
           </div>
           <div style={{ fontSize: '0.76rem', color: '#64748B' }}>
-            {subtitle} • © {new Date().getFullYear()} {SITE_CONFIG.brandName}.
+            {subtitle} • © {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}.
           </div>
         </div>
 

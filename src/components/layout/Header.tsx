@@ -3,6 +3,8 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { Logo } from '../Logo';
 import { Navigation } from './Navigation';
 import { MobileNavigation } from './MobileNavigation';
+import { ScrollProgressBar } from '../ui/motion/ScrollProgressBar';
+import { MagneticButton } from '../ui/motion/MagneticButton';
 import { ROUTES } from '../../config/site';
 
 interface HeaderProps {
@@ -11,7 +13,7 @@ interface HeaderProps {
   onOpenEmailModal: () => void;
 }
 
-const OBSERVED_SECTIONS = ['home', 'about', 'services', 'products', 'portfolio', 'contact'];
+const OBSERVED_SECTIONS = ['home', 'about', 'services', 'products', 'portfolio', 'why-us', 'process', 'contact'];
 
 export const Header: React.FC<HeaderProps> = ({
   onNavigateRoute,
@@ -56,6 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
+      <ScrollProgressBar />
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
         <div
           className="container"
@@ -73,18 +76,13 @@ export const Header: React.FC<HeaderProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               textDecoration: 'none',
-              background: 'rgba(14, 14, 22, 0.9)',
-              padding: '0.4rem 0.95rem 0.4rem 0.45rem',
-              borderRadius: '12px',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
-              border: '1px solid rgba(139, 92, 246, 0.22)',
               flexShrink: 0,
             }}
           >
-            <Logo variant="dark" size="sm" />
+            <Logo variant="dark" size="sm" showTagline={false} />
           </a>
 
-          {/* Desktop Nav Links */}
+          {/* Desktop Sliding Pill Navigation */}
           <Navigation
             activeSection={activeSection}
             productsDropdownOpen={productsDropdownOpen}
@@ -93,19 +91,21 @@ export const Header: React.FC<HeaderProps> = ({
             onScrollToSection={onScrollToSection}
           />
 
-          {/* Right Action: Start a Project CTA & Mobile Trigger */}
+          {/* Right Action: Moving Border Magnetic CTA & Mobile Trigger */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <a
-              href="#contact-form"
-              onClick={(e) => {
-                e.preventDefault();
-                onScrollToSection('contact-form');
-              }}
-              className="ui-btn ui-btn-primary desktop-nav-links"
-              style={{ display: 'none', padding: '0.6rem 1.25rem', fontSize: '0.86rem' }}
-            >
-              Start a Project <ArrowRight size={15} />
-            </a>
+            <div className="desktop-nav-links" style={{ display: 'none' }}>
+              <MagneticButton
+                href="#contact-form"
+                variant="moving-border"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onScrollToSection('contact-form');
+                }}
+                style={{ fontSize: '0.86rem' }}
+              >
+                Get a Demo <ArrowRight size={15} color="#22D3EE" />
+              </MagneticButton>
+            </div>
 
             <button
               type="button"
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: mobileMenuOpen ? 'rgba(59, 130, 246, 0.2)' : '#0D162B',
+                background: mobileMenuOpen ? 'rgba(34, 211, 238, 0.18)' : 'rgba(13, 25, 52, 0.9)',
                 border: '1px solid rgba(148, 163, 184, 0.28)',
                 color: '#F8FAFC',
                 cursor: 'pointer',

@@ -4,6 +4,7 @@ export interface LogoProps {
   variant?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg' | 'xl' | number;
   iconOnly?: boolean;
+  showTagline?: boolean;
   style?: React.CSSProperties;
   className?: string;
   onClick?: () => void;
@@ -13,6 +14,7 @@ export const Logo: React.FC<LogoProps> = ({
   variant = 'dark',
   size = 'md',
   iconOnly = false,
+  showTagline = true,
   style,
   className = '',
   onClick
@@ -104,7 +106,7 @@ export const Logo: React.FC<LogoProps> = ({
     >
       <img
         src="/assets/nexcoregen-icon-2x.webp"
-        alt="NexCoreGen Technologies Orbital Nexus Logo"
+        alt="NexCoreGen Orbital Nexus Logo"
         width={iconH}
         height={iconH}
         style={{
@@ -139,7 +141,7 @@ export const Logo: React.FC<LogoProps> = ({
               color: isDark ? '#FFFFFF' : '#0F172A'
             }}
           >
-            Nexcore
+            NexCore
           </span>
           <span
             style={{
@@ -150,7 +152,7 @@ export const Logo: React.FC<LogoProps> = ({
               textShadow: '0 0 12px rgba(0, 210, 255, 0.45)'
             }}
           >
-            gen
+            Gen
           </span>
         </div>
 
@@ -165,21 +167,23 @@ export const Logo: React.FC<LogoProps> = ({
             marginTop: '1px'
           }}
         >
-          TECHNOLOGIES
+          TECHNOLOGY
         </div>
 
-        <div
-          style={{
-            fontSize: tagSize,
-            fontWeight: 500,
-            letterSpacing: '0.04em',
-            color: '#38BDF8',
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
-            marginTop: '1px'
-          }}
-        >
-          Ideas Today. A Better Tomorrow.
-        </div>
+        {showTagline && (
+          <div
+            style={{
+              fontSize: tagSize,
+              fontWeight: 500,
+              letterSpacing: '0.04em',
+              color: '#38BDF8',
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              marginTop: '1px'
+            }}
+          >
+            Ideas Today. A Better Tomorrow.
+          </div>
+        )}
       </div>
     </div>
   );

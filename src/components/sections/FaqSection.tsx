@@ -9,11 +9,8 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      style={{
-        padding: 'var(--space-section-y) 0',
-        background: 'var(--bg-white)',
-        borderBottom: '1px solid var(--border-color)',
-      }}
+      className="section-light bg-soft-mesh-light ncg-pad-y"
+      style={{ borderBottom: '1px solid #E2E8F0' }}
     >
       <div
         ref={ref}
@@ -23,33 +20,25 @@ export const FaqSection: React.FC = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-            gap: 'clamp(2rem, 4vw, 3.5rem)',
+            gap: 'clamp(2rem, 4.5vw, 4rem)',
             alignItems: 'start',
           }}
         >
           <div>
-            <div
-              style={{
-                color: 'var(--color-primary)',
-                fontWeight: 700,
-                fontSize: 'var(--text-label)',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                marginBottom: '0.5rem',
-              }}
-            >
-              Frequently Asked Questions
+            <div className="ncg-eyebrow-light">
+              <span className="ncg-eyebrow-dot" /> Frequently Asked Questions
             </div>
-            <h2 style={{ fontSize: 'var(--text-section)', color: 'var(--color-navy)', marginBottom: '0.75rem' }}>
-              Common Questions Before Starting a Project
+            <h2 style={{ fontSize: 'var(--text-section)', color: '#071A3A', marginBottom: '0.75rem', lineHeight: 1.15 }}>
+              Common Questions Before{' '}
+              <span className="ncg-gradient-text-light">Starting a Project</span>
             </h2>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-lg)', lineHeight: 1.6 }}>
-              Clear answers about our engineering services, product demos, scoping process, and post-launch support.
+            <p style={{ color: '#475569', fontSize: 'var(--text-body-lg)', lineHeight: 1.65 }}>
+              Clear, direct answers on our engineering capabilities, product demos, scoping timelines, and ongoing support.
             </p>
           </div>
 
           <div>
-            <Accordion items={FAQ_ITEMS} />
+            <Accordion items={FAQ_ITEMS} tone="light" />
           </div>
         </div>
       </div>

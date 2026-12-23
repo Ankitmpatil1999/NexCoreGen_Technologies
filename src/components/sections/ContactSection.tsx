@@ -146,10 +146,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <section
       id="contact"
-      style={{
-        padding: 'var(--space-section-y) 0',
-        background: 'var(--bg-page)',
-      }}
+      className="section-dark-elevated ncg-pad-y"
+      style={{ borderBottom: '1px solid rgba(148, 163, 184, 0.14)' }}
     >
       <div
         ref={ref}
@@ -158,50 +156,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-            gap: 'clamp(1.75rem, 4vw, 3rem)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+            gap: 'clamp(1.75rem, 4vw, 2.75rem)',
             alignItems: 'stretch',
           }}
         >
-          {/* Left Column: Dark Navy Executive Inquiry & Direct Contact Card */}
+          {/* Left Column: Deep Navy Executive Contact Panel */}
           <div
+            className="cosmic-glass"
             style={{
-              background: 'var(--color-navy)',
-              borderRadius: 'var(--radius-xl)',
-              padding: 'clamp(1.65rem, 3.8vw, 2.5rem)',
+              borderRadius: '24px',
+              padding: 'clamp(1.75rem, 3.8vw, 2.5rem)',
               color: '#FFFFFF',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
               position: 'relative',
               overflow: 'hidden',
-              boxShadow: 'var(--shadow-lg)',
+              background:
+                'radial-gradient(ellipse 80% 60% at 95% 5%, rgba(34, 211, 238, 0.14) 0%, transparent 62%), linear-gradient(160deg, rgba(13, 25, 52, 0.85) 0%, rgba(6, 13, 30, 0.94) 100%)',
+              borderColor: 'rgba(56, 189, 248, 0.24)',
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: 'url("/assets/office-building.webp")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                opacity: 0.08,
-                pointerEvents: 'none',
-              }}
-            />
-
             <div style={{ position: 'relative', zIndex: 1 }}>
-              <div
-                style={{
-                  color: '#00D2FF',
-                  fontWeight: 700,
-                  fontSize: 'var(--text-label)',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.6rem',
-                }}
-              >
-                Business &amp; Technical Inquiries
+              <div className="ncg-eyebrow-dark">
+                <span className="ncg-eyebrow-dot" /> Business &amp; Technical Inquiries
               </div>
 
               <h2
@@ -212,7 +191,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   lineHeight: 1.15,
                 }}
               >
-                Start a Conversation About Your Next System
+                Start a Conversation About Your{' '}
+                <span className="ncg-gradient-text-dark">Next System</span>
               </h2>
 
               <p style={{ color: '#CBD5E1', fontSize: '0.96rem', lineHeight: 1.65, marginBottom: '2rem' }}>
@@ -221,24 +201,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </p>
 
               {/* Direct Contact Details */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
                 <a
                   href={`tel:+${SITE_CONFIG.contact.phoneDigits}`}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.85rem',
+                    gap: '0.9rem',
                     color: '#FFFFFF',
                     textDecoration: 'none',
-                    padding: '0.75rem 0.9rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    padding: '0.85rem 1rem',
+                    borderRadius: '14px',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(56, 189, 248, 0.16)',
                   }}
                 >
-                  <Phone size={18} color="#00D2FF" style={{ flexShrink: 0 }} />
+                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                    <Phone size={17} color="#22D3EE" />
+                  </div>
                   <div>
-                    <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Phone</div>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Phone</div>
                     <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{SITE_CONFIG.contact.phoneDisplay}</div>
                   </div>
                 </a>
@@ -250,21 +232,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.85rem',
+                    gap: '0.9rem',
                     color: '#FFFFFF',
                     textAlign: 'left',
-                    padding: '0.75rem 0.9rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    padding: '0.85rem 1rem',
+                    borderRadius: '14px',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(56, 189, 248, 0.16)',
                     cursor: 'pointer',
                     width: '100%',
                     fontFamily: 'inherit',
                   }}
                 >
-                  <Mail size={18} color="#00D2FF" style={{ flexShrink: 0 }} />
+                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                    <Mail size={17} color="#22D3EE" />
+                  </div>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Email</div>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Email</div>
                     <div style={{ fontWeight: 700, fontSize: '0.92rem', wordBreak: 'break-all', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
                       {SITE_CONFIG.contact.email}
                     </div>
@@ -275,16 +259,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.85rem',
-                    padding: '0.75rem 0.9rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    gap: '0.9rem',
+                    padding: '0.85rem 1rem',
+                    borderRadius: '14px',
+                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid rgba(56, 189, 248, 0.16)',
                   }}
                 >
-                  <MapPin size={18} color="#00D2FF" style={{ flexShrink: 0 }} />
+                  <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(34, 211, 238, 0.14)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                    <MapPin size={17} color="#22D3EE" />
+                  </div>
                   <div>
-                    <div style={{ fontSize: '0.7rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase' }}>Location</div>
+                    <div style={{ fontSize: '0.68rem', color: '#94A3B8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Location</div>
                     <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>{SITE_CONFIG.location}</div>
                   </div>
                 </div>
@@ -298,7 +284,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 target="_blank"
                 rel="noreferrer"
                 className="ui-btn"
-                style={{ background: '#15803D', color: '#FFFFFF', flex: 1, minWidth: '150px' }}
+                style={{ background: '#059669', color: '#FFFFFF', flex: 1, minWidth: '150px', borderRadius: '12px' }}
               >
                 <MessageCircle size={16} /> WhatsApp Direct
               </a>
@@ -306,25 +292,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 id="btn-send-email"
                 type="button"
                 onClick={onOpenEmailModal}
-                className="ui-btn"
-                style={{ background: '#FFFFFF', color: 'var(--color-navy)', flex: 1, minWidth: '150px' }}
+                className="ui-btn btn-ghost-light"
+                style={{ flex: 1, minWidth: '150px', borderRadius: '12px' }}
               >
                 Schedule Consultation <ArrowRight size={15} />
               </button>
             </div>
           </div>
 
-          {/* Right Column: Clean Corporate Inquiry Form */}
-          <div
-            id="contact-form"
-            style={{
-              background: 'var(--bg-card)',
-              borderRadius: 'var(--radius-xl)',
-              padding: 'clamp(1.65rem, 3.8vw, 2.5rem)',
-              border: '1px solid var(--border-color)',
-              boxShadow: 'var(--shadow-card)',
-            }}
-          >
+          {/* Right Column: High-Contrast Crisp White Corporate Inquiry Form */}
+          <div id="contact-form" className="ncg-light-form-card">
             {formSubmitted ? (
               <div role="status" aria-live="polite" style={{ textAlign: 'center', padding: '2rem 0.75rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
@@ -565,7 +542,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   type="submit"
                   disabled={formIsSubmitting}
                   className="ui-btn ui-btn-primary"
-                  style={{ width: '100%', padding: '0.88rem', fontSize: '0.95rem' }}
+                  style={{ width: '100%', padding: '0.92rem', fontSize: '0.95rem', borderRadius: '12px' }}
                 >
                   {formIsSubmitting ? (
                     <span>Submitting Inquiry...</span>

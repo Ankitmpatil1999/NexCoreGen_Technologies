@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, Scale, CheckCircle2, Mail, Phone, MapPin } from 'lucide-react';
 import { Logo } from './Logo';
+import { SITE_CONFIG } from '../config/site';
 
 interface TermsConditionsProps {
   onBackToHome: () => void;
@@ -35,24 +36,14 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-page)', color: 'var(--text-dark)' }}>
+    <div className="legal-page-root" style={{ minHeight: '100vh', backgroundColor: 'transparent', color: '#E2E8F0' }}>
       {/* Top Navigation Bar */}
-      <header
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 50,
-          background: 'rgba(255, 255, 255, 0.92)',
-          backdropFilter: 'blur(12px)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '1rem 0'
-        }}
-      >
+      <header className="legal-glass-header">
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               onClick={onBackToHome}
-              className="btn btn-secondary"
+              className="ui-btn ui-btn-secondary"
               style={{ padding: '0.5rem 1.1rem', fontSize: '0.85rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
             >
               <ArrowLeft size={16} /> Back to Home
@@ -62,21 +53,17 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 display: 'inline-flex',
                 alignItems: 'center',
                 cursor: 'pointer',
-                background: '#071A3A',
-                padding: '0.35rem 0.85rem',
-                borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)'
               }}
               onClick={onBackToHome}
             >
-              <Logo variant="dark" size="sm" />
+              <Logo variant="dark" size="sm" showTagline={false} />
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             <button
               onClick={onNavigateToPrivacy}
-              style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', color: '#22D3EE', fontWeight: 700, fontSize: '0.88rem', cursor: 'pointer' }}
             >
               Privacy Policy →
             </button>
@@ -85,36 +72,22 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
       </header>
 
       {/* Hero Header */}
-      <div style={{ background: 'linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%)', padding: '4rem 0 3rem 0', borderBottom: '1px solid var(--border-color)' }}>
+      <div style={{ background: 'transparent', padding: '4rem 0 3rem 0', borderBottom: '1px solid rgba(56, 189, 248, 0.14)' }}>
         <div className="container">
           <div style={{ maxWidth: '850px', margin: '0 auto', textAlign: 'center' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.35rem 0.9rem',
-                borderRadius: '9999px',
-                background: 'var(--color-primary-light)',
-                color: 'var(--color-primary)',
-                fontSize: '0.8rem',
-                fontWeight: 700,
-                marginBottom: '1rem',
-                letterSpacing: '0.04em'
-              }}
-            >
-              <Scale size={14} /> COMMERCIAL & USER AGREEMENT
+            <div className="cosmic-eyebrow">
+              <Scale size={14} /> COMMERCIAL &amp; USER AGREEMENT
             </div>
-            <h1 style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)', color: 'var(--color-navy)', marginBottom: '1rem' }}>
-              Terms & Conditions
+            <h1 style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)', color: '#FFFFFF', marginBottom: '1rem' }}>
+              Terms &amp; Conditions
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.08rem', lineHeight: 1.6, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
-              Terms of Service governing the access and usage of <strong>Nexcoregen Technologies</strong> websites, custom software engineering services, and platforms including <strong>CampusOne College ERP</strong>, <strong>FitCore OS</strong>, and <strong>AdmissionZen</strong>.
+            <p style={{ color: '#CBD5E1', fontSize: '1.08rem', lineHeight: 1.6, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
+              Terms of Service governing the access and usage of <strong style={{ color: '#FFFFFF' }}>NexCoreGen</strong> websites, custom software engineering services, and platforms including <strong style={{ color: '#FFFFFF' }}>CampusOne College ERP</strong>, <strong style={{ color: '#FFFFFF' }}>FitCore OS</strong>, and <strong style={{ color: '#FFFFFF' }}>AdmissionZen</strong>.
             </p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', background: '#FFFFFF', padding: '0.5rem 1.25rem', borderRadius: '9999px', border: '1px solid var(--border-color)' }}>
-              <span>Effective Date: <strong>September 19, 2026</strong></span>
+            <div className="cosmic-glass" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'center', fontSize: '0.85rem', color: '#CBD5E1', padding: '0.55rem 1.35rem', borderRadius: '9999px' }}>
+              <span>Effective Date: <strong style={{ color: '#FFFFFF' }}>September 19, 2026</strong></span>
               <span>•</span>
-              <span>Jurisdiction: <strong>Nagpur, Maharashtra, India</strong></span>
+              <span>Jurisdiction: <strong style={{ color: '#22D3EE' }}>Nagpur, Maharashtra, India</strong></span>
             </div>
           </div>
         </div>
@@ -125,19 +98,15 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
         <div className="legal-layout-grid">
           {/* Quick Table of Contents Sticky Sidebar */}
           <aside
-            className="legal-toc-aside"
+            className="legal-toc-aside legal-glass-card"
             style={{
-              background: '#FFFFFF',
-              borderRadius: '16px',
               padding: '1.5rem',
-              border: '1px solid var(--border-color)',
-              boxShadow: 'var(--shadow-sm)'
             }}
           >
-            <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#22D3EE', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '1rem' }}>
               CLAUSE DIRECTORY
             </div>
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {sections.map((s) => (
                 <button
                   key={s.id}
@@ -146,20 +115,20 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                     background: 'none',
                     border: 'none',
                     textAlign: 'left',
-                    fontSize: '0.86rem',
-                    color: 'var(--text-dark)',
-                    padding: '0.4rem 0.6rem',
-                    borderRadius: '6px',
+                    fontSize: '0.85rem',
+                    color: '#CBD5E1',
+                    padding: '0.42rem 0.65rem',
+                    borderRadius: '8px',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                     fontWeight: 500
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.color = 'var(--color-primary)';
-                    e.currentTarget.style.background = 'var(--color-primary-light)';
+                    e.currentTarget.style.color = '#22D3EE';
+                    e.currentTarget.style.background = 'rgba(34, 211, 238, 0.12)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.color = 'var(--text-dark)';
+                    e.currentTarget.style.color = '#CBD5E1';
                     e.currentTarget.style.background = 'none';
                   }}
                 >
@@ -168,12 +137,12 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
               ))}
             </nav>
 
-            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-light)' }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>Enterprise Contract Queries?</div>
+            <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(56, 189, 248, 0.16)' }}>
+              <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginBottom: '0.75rem' }}>Enterprise Contract Queries?</div>
               <a
-                href="mailto:nexcoregen@ankitpatil1999.online"
-                className="btn btn-primary"
-                style={{ width: '100%', fontSize: '0.82rem', padding: '0.6rem 0.8rem' }}
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="ui-btn btn-cyan"
+                style={{ width: '100%', fontSize: '0.82rem', padding: '0.65rem 0.85rem', borderRadius: '10px' }}
               >
                 <Mail size={14} /> Contact Legal Desk
               </a>
@@ -188,7 +157,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 1. Acceptance of Terms
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                By accessing or browsing the website of <strong>Nexcoregen Technologies</strong>, subscribing to our SaaS applications (including <strong>FitCore OS</strong>), or signing a custom software development contract with us, you ("Client", "User", or "Customer") agree to be bound by these Terms & Conditions. If you are entering into this agreement on behalf of a company, gym franchise, or legal entity, you represent that you possess the full legal authority to bind that organization.
+                By accessing or browsing the website of <strong>NexCoreGen</strong>, subscribing to our SaaS applications (including <strong>FitCore OS</strong>), or signing a custom software development contract with us, you ("Client", "User", or "Customer") agree to be bound by these Terms & Conditions. If you are entering into this agreement on behalf of a company, gym franchise, or legal entity, you represent that you possess the full legal authority to bind that organization.
               </p>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
                 If you do not agree with any part of these Terms, you must immediately discontinue use of our website, applications, and services.
@@ -201,33 +170,33 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 2. Scope of Services & SaaS Licenses
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
-                Nexcoregen Technologies delivers digital products and bespoke technology engineering services across three main models:
+                NexCoreGen delivers digital products and bespoke technology engineering services across three main models:
               </p>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '1rem', marginBottom: '1.5rem' }}>
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.3rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.3rem' }}>
                     A. Custom Engineering & Consulting
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     Full-cycle Web Development, Mobile Applications (React Native, iOS, Android), UI/UX product design, high-concurrency microservices, and third-party API integrations executed under mutually signed Statements of Work (SOW).
                   </p>
                 </div>
 
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.3rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.3rem' }}>
                     B. Proprietary SaaS Platforms (FitCore OS)
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     Multi-tenant cloud subscription software for fitness centers, athletic clubs, and gym franchises incorporating member dashboards, QR check-in passes, automated fee billing, and hardware turnstile gateway telemetry.
                   </p>
                 </div>
 
-                <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
-                  <strong style={{ color: 'var(--color-navy)', display: 'block', marginBottom: '0.3rem' }}>
+                <div className="legal-glass-card" style={{ padding: '1.25rem' }}>
+                  <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '0.3rem' }}>
                     C. Maintenance & Infrastructure Support
                   </strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+                  <p style={{ color: '#CBD5E1', fontSize: '0.92rem', lineHeight: 1.6 }}>
                     24/7 cloud server monitoring, database performance tuning, bug fixing, and continuous security patching.
                   </p>
                 </div>
@@ -246,7 +215,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 {[
                   'Provide accurate, current, and verifiable company contact and billing details.',
                   'Maintain confidentiality of administrative passwords, 2FA tokens, and turnstile IoT secret keys.',
-                  'Notify Nexcoregen immediately at nexcoregen@ankitpatil1999.online in the event of any unauthorized credential breach or suspicious access.',
+                  `Notify NexCoreGen immediately at ${SITE_CONFIG.contact.email} in the event of any unauthorized credential breach or suspicious access.`,
                   'Ensure that your authorized staff members do not share individual login accounts.'
                 ].map((item, i) => (
                   <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
@@ -265,13 +234,13 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 We maintain clear and fair intellectual property boundaries:
               </p>
-              <div style={{ background: '#FFFFFF', padding: '1.5rem', borderRadius: '12px', border: '1px solid var(--border-color)', marginBottom: '1rem' }}>
+              <div className="legal-glass-card" style={{ padding: '1.5rem', marginBottom: '1rem' }}>
                 <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
                   <li>
                     <strong>Custom Client Deliverables:</strong> Upon full and final settlement of all milestone invoices specified in a development contract, full ownership of client-specific custom source code and UI assets transfers to the client.
                   </li>
                   <li>
-                    <strong>Nexcoregen Core Platforms:</strong> All rights, title, trademarks, and copyright in Nexcoregen Technologies' proprietary software, including the FitCore OS platform, turnstile firmware, BhishiPe, algorithms, and backend architectures remain the exclusive property of Nexcoregen Technologies.
+                    <strong>Nexcoregen Core Platforms:</strong> All rights, title, trademarks, and copyright in NexCoreGen' proprietary software, including the FitCore OS platform, turnstile firmware, BhishiPe, algorithms, and backend architectures remain the exclusive property of NexCoreGen.
                   </li>
                   <li>
                     <strong>Client Data Ownership:</strong> All business records, member lists, revenue metrics, and proprietary assets uploaded by the client remain 100% the property of the client.
@@ -304,7 +273,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 For clients deploying our hardware controllers (ESP32 / Raspberry Pi IoT gateways connected to gym turnstiles or access barriers):
               </p>
-              <div style={{ background: '#FFFFFF', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-color)', fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+              <div className="legal-glass-card" style={{ padding: '1.25rem', fontSize: '0.92rem', color: '#CBD5E1', lineHeight: 1.6 }}>
                 <p style={{ marginBottom: '0.75rem' }}>
                   <strong>Local Network Requirements:</strong> The client is responsible for providing a stable local internet connection (Wi-Fi or Ethernet LAN) and uninterrupted electrical supply at turnstile gates to ensure sub-200ms cloud gate authorization.
                 </p>
@@ -320,7 +289,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 7. Service Availability & Support SLA
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Nexcoregen Technologies targets a <strong>99.9% uptime</strong> for our cloud APIs and SaaS platforms, excluding scheduled maintenance windows announced at least 48 hours in advance. Emergency support is accessible via dedicated hotline and WhatsApp priority support for production-critical outages.
+                NexCoreGen targets a <strong>99.9% uptime</strong> for our cloud APIs and SaaS platforms, excluding scheduled maintenance windows announced at least 48 hours in advance. Emergency support is accessible via dedicated hotline and WhatsApp priority support for production-critical outages.
               </p>
             </section>
 
@@ -346,7 +315,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 9. Warranties & Limitation of Liability
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Except as explicitly guaranteed in written enterprise agreements, our services and software are provided on an "AS IS" and "AS AVAILABLE" basis. To the maximum extent permitted under Indian law, Nexcoregen Technologies and its founders shall not be liable for indirect, punitive, or consequential damages (including lost profits, gym revenue loss, or data downtime) resulting from third-party ISP outages or client hardware failure.
+                Except as explicitly guaranteed in written enterprise agreements, our services and software are provided on an "AS IS" and "AS AVAILABLE" basis. To the maximum extent permitted under Indian law, NexCoreGen and its directors shall not be liable for indirect, punitive, or consequential damages (including lost profits, gym revenue loss, or data downtime) resulting from third-party ISP outages or client hardware failure.
               </p>
             </section>
 
@@ -368,8 +337,8 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 These Terms shall be governed by and construed in accordance with the substantive laws of the <strong>Republic of India</strong>. In the event of any commercial controversy or dispute arising out of or relating to these terms, the parties agree to first seek amicable settlement through mediation.
               </p>
-              <div style={{ background: 'var(--color-primary-light)', padding: '1rem 1.25rem', borderRadius: '10px', borderLeft: '4px solid var(--color-primary)', fontSize: '0.92rem', color: 'var(--color-navy)' }}>
-                <strong>Exclusive Jurisdiction:</strong> Any arbitration or legal proceeding that cannot be resolved amicably shall be submitted to the exclusive jurisdiction of the competent courts in <strong>Nagpur, Maharashtra, India</strong>.
+              <div style={{ background: 'rgba(34, 211, 238, 0.1)', padding: '1rem 1.25rem', borderRadius: '12px', borderLeft: '4px solid #22D3EE', fontSize: '0.92rem', color: '#E2E8F0' }}>
+                <strong style={{ color: '#22D3EE' }}>Exclusive Jurisdiction:</strong> Any arbitration or legal proceeding that cannot be resolved amicably shall be submitted to the exclusive jurisdiction of the competent courts in <strong style={{ color: '#FFFFFF' }}>Nagpur, Maharashtra, India</strong>.
               </div>
             </section>
 
@@ -382,29 +351,41 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 Formal legal notices, contract renewal requests, or regulatory communications should be directed to:
               </p>
 
-              <div style={{ background: '#071A3A', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
-                <div style={{ fontWeight: 800, fontSize: '1.25rem', marginBottom: '0.25rem' }}>
-                  Nexcoregen Technologies
+              <div style={{ background: 'var(--bg-card)', border: '1px solid rgba(139, 92, 246, 0.28)', color: '#fff', borderRadius: '16px', padding: '2rem' }}>
+                <div style={{ fontWeight: 800, fontSize: '1.15rem', marginBottom: '0.25rem' }}>
+                  {SITE_CONFIG.legalEntityName}
                 </div>
-                <div style={{ color: '#38BDF8', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-                  ATTN: Legal & Commercial Contracts
+                <div style={{ color: '#A78BFA', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
+                  ATTN: Legal &amp; Commercial Contracts
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.92rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Mail size={18} color="#38BDF8" />
-                    <span>Official Email: <a href="mailto:nexcoregen@ankitpatil1999.online" style={{ color: '#fff', textDecoration: 'underline' }}>nexcoregen@ankitpatil1999.online</a></span>
+                    <Scale size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Authorized Contact: {SITE_CONFIG.authorizedContactPerson}</span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <Phone size={18} color="#38BDF8" />
-                    <span>Direct Hotline: <a href="tel:9209282289" style={{ color: '#fff' }}>+91 9209282289</a></span>
+                    <Mail size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Official Email: <a href={`mailto:${SITE_CONFIG.contact.email}`} style={{ color: '#fff', textDecoration: 'underline' }}>{SITE_CONFIG.contact.email}</a></span>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <MapPin size={18} color="#38BDF8" />
-                    <span>Headquarters: Nagpur, Maharashtra, India</span>
+                    <Phone size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                    <span>Phone: <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} style={{ color: '#fff' }}>{SITE_CONFIG.contact.phoneDisplay}</a></span>
                   </div>
+
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+                    <MapPin size={18} color="#A78BFA" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>Registered Office: {SITE_CONFIG.registeredAddress}</span>
+                  </div>
+
+                  {SITE_CONFIG.cin && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#D4D4E4' }}>
+                      <CheckCircle2 size={18} color="#A78BFA" style={{ flexShrink: 0 }} />
+                      <span>CIN: {SITE_CONFIG.cin}</span>
+                    </div>
+                  )}
                 </div>
 
                 <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(255,255,255,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
@@ -420,10 +401,10 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
       </div>
 
       {/* Footer */}
-      <footer style={{ padding: '2.5rem 0', background: '#FFFFFF', borderTop: '1px solid var(--border-color)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+      <footer style={{ padding: '2.5rem 0', background: 'rgba(4, 9, 23, 0.84)', backdropFilter: 'blur(14px)', borderTop: '1px solid rgba(56, 189, 248, 0.16)', fontSize: '0.85rem', color: '#94A3B8' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
-            © {new Date().getFullYear()} Nexcoregen Technologies. All rights reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.legalEntityName}. All rights reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <button onClick={onNavigateToPrivacy} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.85rem' }}>Privacy Policy</button>

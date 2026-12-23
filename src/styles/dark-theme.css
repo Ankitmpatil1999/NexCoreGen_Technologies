@@ -1,199 +1,284 @@
 /* ==========================================================================
-   NexCoreGen Technologies — Deep Charcoal & Soft Violet/Indigo Aurora Theme
-   Modern AI / Linear Aesthetic (Zero Grid Lines, Smooth Aurora Depth)
+   NexCoreGen — Scoped Dark Surface Theme (Product, Legal, 404 & Dark Bands)
+   Carefully scoped so Light Corporate Sections never inherit forced white ink
    ========================================================================== */
 
 html,
 body {
-  background-color: #09090E;
+  background-color: #040A18;
   color: var(--text-dark);
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Global Persistent Starfield + Shooting Stars Layer (shines behind dark/product/legal shells) */
+.global-cosmic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, #040917 0%, #060F26 52%, #040917 100%);
+}
+
+.global-cosmic-nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 58% 46% at 82% 14%, rgba(14, 165, 233, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 46% 44% at 10% 34%, rgba(59, 130, 246, 0.11) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 40% at 85% 78%, rgba(34, 211, 238, 0.08) 0%, transparent 66%);
+}
+
+.app-shell-foreground {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scoped headings for dark routes & dark sections ONLY */
+.product-page-root h1,
+.product-page-root h2,
+.product-page-root h3,
+.product-page-root h4,
+.legal-page-root h1,
+.legal-page-root h2,
+.legal-page-root h3,
+.legal-page-root h4,
+.notfound-page-root h1,
+.notfound-page-root h2,
+.notfound-page-root h3 {
   color: #F8FAFC !important;
 }
 
 /* Sticky Corporate & Product Headers */
 .site-header {
-  background: rgba(9, 9, 14, 0.78);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(4, 10, 24, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .site-header.is-scrolled {
-  background: rgba(9, 9, 14, 0.94);
-  border-bottom-color: rgba(139, 92, 246, 0.22);
-  box-shadow: 0 10px 32px -8px rgba(0, 0, 0, 0.72);
+  background: rgba(4, 10, 24, 0.92);
+  border-bottom-color: rgba(34, 211, 238, 0.24);
+  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.7);
 }
 
 .product-sticky-header {
-  background: rgba(9, 9, 14, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 10, 24, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
 }
 
-/* Navigation Links & Active Pills */
+/* Navigation Links & Dropdowns */
 .nav-link-item {
-  color: #B4B4C7;
+  color: #CBD5E1;
 }
 
 .nav-link-item:hover {
   color: #FFFFFF !important;
-  background-color: rgba(139, 92, 246, 0.14);
+  background-color: rgba(34, 211, 238, 0.14);
 }
 
 .nav-link-item.is-active {
   color: #FFFFFF !important;
-  background-color: rgba(139, 92, 246, 0.18);
+  background-color: rgba(34, 211, 238, 0.18);
 }
 
 .nav-link-item.is-active::after {
-  background: linear-gradient(90deg, #818CF8, #C084FC);
+  background: #22D3EE;
 }
 
 .dropdown-item-hover:hover {
-  background-color: rgba(139, 92, 246, 0.14) !important;
+  background-color: rgba(34, 211, 238, 0.14) !important;
 }
 
-/* Deep Charcoal + Soft Violet/Indigo Aurora Hero (NO Grid Lines) */
-.hero-surface {
-  background-color: #09090E;
-  background-image:
-    radial-gradient(ellipse 64% 52% at 76% 18%, rgba(124, 58, 237, 0.22) 0%, transparent 66%),
-    radial-gradient(ellipse 56% 48% at 22% 12%, rgba(79, 70, 229, 0.18) 0%, transparent 64%),
-    radial-gradient(ellipse 46% 42% at 50% 92%, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
-  background-size: 100% 100%;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+/* Reusable Frosted Cosmic Glass Surface */
+.cosmic-glass {
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.76) 0%, rgba(7, 15, 34, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 48px -20px rgba(2, 6, 23, 0.75);
+  transition:
+    transform 260ms var(--ease-out-expo),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
 }
 
-.hero-visual-card {
-  background: linear-gradient(155deg, rgba(22, 22, 36, 0.96) 0%, rgba(12, 12, 20, 0.98) 100%);
-  border: 1px solid rgba(139, 92, 246, 0.26);
-  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.78), 0 0 48px -16px rgba(124, 58, 237, 0.22);
+.cosmic-glass:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 54px -18px rgba(14, 165, 233, 0.25);
 }
 
-/* Product Hero Soft Aurora (NO Grid Lines) */
+/* Product Pages — Transparent Cosmic Backdrop */
+.product-page-root {
+  background-color: transparent !important;
+}
+
+.product-page-root > main > section {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12) !important;
+}
+
 .product-hero-section {
   background:
-    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(124, 58, 237, 0.18) 0%, transparent 68%),
-    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(79, 70, 229, 0.14) 0%, transparent 65%),
-    #09090E !important;
-  background-size: 100% 100% !important;
-  border-bottom: 1px solid var(--border-color);
+    radial-gradient(ellipse 68% 55% at 50% 0%, rgba(14, 165, 233, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(37, 99, 235, 0.12) 0%, transparent 65%) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14) !important;
 }
 
-/* Elevated Charcoal Glass Cards */
-.card-service,
-.card-bento,
-.card-product,
-.card-case-study,
-.card-capability,
-.saas-card,
-.tech-card-sabado {
-  background: #12121D;
-  border-color: rgba(255, 255, 255, 0.09);
-  color: #E4E4F0;
-}
-
-.card-service:hover,
-.card-bento:hover,
-.card-case-study:hover {
-  background: #171726;
-  border-color: rgba(139, 92, 246, 0.38);
-  box-shadow: 0 20px 44px -14px rgba(124, 58, 237, 0.22);
+/* Dark cards scoped to dark pages / dark sections */
+.product-page-root .card-service,
+.product-page-root .card-bento,
+.product-page-root .card-product,
+.product-page-root .card-case-study,
+.product-page-root .card-capability,
+.section-dark .card-service,
+.section-dark .card-bento,
+.section-dark .card-case-study,
+.section-dark-elevated .card-service,
+.section-dark-elevated .card-case-study {
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.78) 0%, rgba(7, 15, 34, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(56, 189, 248, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -20px rgba(2, 6, 23, 0.72);
+  color: #E2E8F0;
 }
 
 .card-dashboard {
-  background: linear-gradient(160deg, #141422 0%, #0C0C15 100%);
-  border: 1px solid rgba(139, 92, 246, 0.22);
-  box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.68);
+  background: linear-gradient(160deg, rgba(14, 29, 58, 0.92) 0%, rgba(6, 14, 32, 0.96) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  box-shadow: 0 26px 56px -16px rgba(0, 0, 0, 0.65);
+  color: #E2E8F0;
 }
 
-/* Primary Indigo/Violet & Secondary Glass Buttons */
+.arch-flow-panel {
+  background: linear-gradient(160deg, rgba(8, 18, 38, 0.95) 0%, rgba(5, 11, 26, 0.98) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  box-shadow: 0 24px 54px -18px rgba(7, 26, 58, 0.32);
+}
+
+/* Shared Buttons */
 .ui-btn-primary {
-  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
   color: #FFFFFF;
-  box-shadow: 0 6px 22px -4px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 8px 22px -6px rgba(14, 165, 233, 0.55);
 }
 
 .ui-btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
-  box-shadow: 0 10px 28px -4px rgba(124, 58, 237, 0.62);
+  background: linear-gradient(135deg, #3B82F6 0%, #22D3EE 100%);
+  box-shadow: 0 12px 28px -6px rgba(34, 211, 238, 0.65);
 }
 
 .ui-btn-secondary,
 .btn-secondary {
-  background: rgba(24, 24, 38, 0.85);
-  color: #F4F4FA;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 25, 52, 0.78);
+  color: #F1F5F9;
+  border: 1px solid rgba(56, 189, 248, 0.24);
 }
 
 .ui-btn-secondary:hover:not(:disabled),
 .btn-secondary:hover {
-  background: rgba(34, 34, 54, 0.95);
-  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(19, 38, 76, 0.92);
+  border-color: rgba(34, 211, 238, 0.52);
   color: #FFFFFF;
 }
 
-.ui-btn-text {
-  color: #A5B4FC;
+.section-light .ui-btn-secondary,
+.section-light-white .ui-btn-secondary {
+  background: #FFFFFF;
+  color: #071A3A;
+  border: 1.5px solid #CBD5E1;
 }
 
-.ui-btn-text:hover {
-  color: #C7D2FE;
+.section-light .ui-btn-secondary:hover:not(:disabled),
+.section-light-white .ui-btn-secondary:hover:not(:disabled) {
+  background: #F8FAFC;
+  border-color: #2563EB;
+  color: #1D4ED8;
 }
 
 /* Badges & Tabs */
-.ui-tech-badge {
-  background: rgba(24, 24, 38, 0.9) !important;
-  color: #D4D4E4 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+.product-page-root .ui-tech-badge,
+.section-dark .ui-tech-badge {
+  background: rgba(10, 22, 48, 0.78) !important;
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(56, 189, 248, 0.18) !important;
+}
+
+.section-light .ui-tech-badge,
+.section-light-white .ui-tech-badge {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 .product-pill-tab {
-  background: #12121D;
-  color: #C4C4D6;
-  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(11, 22, 46, 0.78);
+  color: #CBD5E1;
+  border-color: rgba(56, 189, 248, 0.18);
 }
 
 .product-pill-tab:hover {
-  border-color: rgba(139, 92, 246, 0.48);
+  border-color: rgba(34, 211, 238, 0.52);
   color: #FFFFFF;
 }
 
-/* Form Controls */
-input:not([type='checkbox']):not([type='radio']):not([type='range']),
-select,
-textarea {
-  background-color: #0D0D16 !important;
+/* Dark Form Controls — scoped ONLY to dark product pages */
+.product-page-root input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.product-page-root select,
+.product-page-root textarea {
+  background-color: rgba(6, 13, 30, 0.86) !important;
   color: #F8FAFC !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.22) !important;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: #71718A !important;
+.product-page-root input::placeholder,
+.product-page-root textarea::placeholder {
+  color: #64748B !important;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: #818CF8 !important;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22) !important;
-  outline: none;
-}
-
-label {
-  color: #D4D4E4 !important;
+.product-page-root label {
+  color: #CBD5E1 !important;
 }
 
 /* Mobile Drawer & Modals */
 .mobile-drawer {
-  background: #0D0D16;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 13, 30, 0.97);
+  backdrop-filter: blur(18px);
+  border-left: 1px solid rgba(56, 189, 248, 0.18);
   color: #F8FAFC;
 }
 
 .modal-overlay {
-  background: rgba(5, 5, 10, 0.82);
+  background: rgba(2, 6, 18, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+/* Legal & 404 Pages — Cosmic Glass Cards */
+.legal-glass-card {
+  background: linear-gradient(160deg, rgba(13, 25, 52, 0.78) 0%, rgba(7, 15, 34, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 16px;
+  color: #CBD5E1;
+}
+
+.legal-glass-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(4, 10, 24, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  padding: 0.9rem 0;
 }
 
 /* Animated Bespoke Dark Tech Artwork Frame */
@@ -201,61 +286,46 @@ label {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  background: #09090E;
-  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.78), 0 0 44px -12px rgba(124, 58, 237, 0.32);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  background: #050B1A;
+  box-shadow: 0 28px 64px -18px rgba(7, 26, 58, 0.45), 0 0 0 1px rgba(14, 165, 233, 0.2);
 }
 
 .dark-art-img {
   width: 100%;
   height: auto;
   display: block;
-  transform: scale(1.01);
-  animation: darkArtFloat 9s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
-.dark-art-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    transparent 25%,
-    rgba(167, 139, 250, 0.1) 48%,
-    rgba(99, 102, 241, 0.12) 52%,
-    transparent 75%
-  );
-  animation: darkArtSheen 7s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .dark-art-img {
+    transform: scale(1.01);
+    animation: darkArtFloat 9s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .dark-art-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      125deg,
+      transparent 25%,
+      rgba(34, 211, 238, 0.12) 48%,
+      rgba(37, 99, 235, 0.12) 52%,
+      transparent 75%
+    );
+    animation: darkArtSheen 7s ease-in-out infinite;
+  }
 }
 
 @keyframes darkArtFloat {
-  0% {
-    transform: scale(1.01) translate3d(0, 0, 0);
-  }
-  100% {
-    transform: scale(1.045) translate3d(0, -6px, 0);
-  }
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.045) translate3d(0, -6px, 0); }
 }
 
 @keyframes darkArtSheen {
-  0% {
-    transform: translate3d(-65%, 0, 0);
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(65%, 0, 0);
-    opacity: 0.3;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dark-art-img,
-  .dark-art-sheen {
-    animation: none !important;
-    transform: none !important;
-  }
+  0% { transform: translate3d(-65%, 0, 0); opacity: 0.3; }
+  50% { opacity: 0.85; }
+  100% { transform: translate3d(65%, 0, 0); opacity: 0.3; }
 }

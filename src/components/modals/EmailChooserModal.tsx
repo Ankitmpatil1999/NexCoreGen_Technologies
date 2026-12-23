@@ -172,7 +172,7 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
           {/* Option 1: Gmail */}
           <a
             id="link-open-gmail"
-            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Project%20Enquiry%20%7C%20Nexcoregen%20Technologies&body=Hello%20Nexcoregen%20Team,%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AService%20Needed:%20%0ABudget:%20%0A%0AThanks!`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Project%20Enquiry%20%7C%20NexCoreGen&body=Hello%20NexCoreGen%20Team,%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0AService%20Needed:%20%0ABudget:%20%0A%0AThanks!`}
             target="_blank"
             rel="noreferrer"
             style={{
@@ -220,7 +220,7 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
           {/* Option 2: Outlook Web */}
           <a
             id="link-open-outlook"
-            href={`https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=Project%20Enquiry%20%7C%20Nexcoregen%20Technologies`}
+            href={`https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=Project%20Enquiry%20%7C%20NexCoreGen`}
             target="_blank"
             rel="noreferrer"
             style={{
@@ -262,7 +262,7 @@ export const EmailChooserModal: React.FC<EmailChooserModalProps> = ({
           {/* Option 3: Default Desktop Mail App */}
           <a
             id="link-open-mailto"
-            href={`mailto:${email}?subject=Project%20Enquiry%20%7C%20Nexcoregen%20Technologies`}
+            href={`mailto:${email}?subject=Project%20Enquiry%20%7C%20NexCoreGen`}
             style={{
               display: 'flex',
               alignItems: 'center',

@@ -16,9 +16,9 @@ export const NOINDEX_ROBOTS = 'noindex, nofollow';
 
 export const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
   [ROUTES.HOME]: {
-    title: 'NexCoreGen Technologies | Software Product Development & Custom IT Solutions',
+    title: 'NexCoreGen | Software Product Development & Custom IT Solutions',
     description:
-      'NexCoreGen Technologies builds scalable software products and custom digital solutions—web applications, mobile apps, enterprise software, CampusOne ERP, and FitCore OS.',
+      'NexCoreGen builds scalable software products and custom digital solutions—web applications, mobile apps, enterprise software, CampusOne ERP, and FitCore OS.',
     canonicalPath: '/',
     ogImagePath: '/og/og-home.png',
     ogType: 'website',
@@ -52,18 +52,18 @@ export const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: DEFAULT_ROBOTS,
   },
   [ROUTES.PRIVACY]: {
-    title: 'Privacy Policy | NexCoreGen Technologies',
+    title: 'Privacy Policy | NexCoreGen',
     description:
-      'Privacy Policy explaining how NexCoreGen Technologies handles business inquiry, CampusOne ERP, FitCore OS, and AdmissionZen project data.',
+      'Privacy Policy explaining how NexCoreGen handles business inquiry, CampusOne ERP, FitCore OS, and AdmissionZen project data.',
     canonicalPath: '/privacy-policy',
     ogImagePath: '/og/og-home.png',
     ogType: 'website',
     robots: DEFAULT_ROBOTS,
   },
   [ROUTES.TERMS]: {
-    title: 'Terms & Conditions | NexCoreGen Technologies',
+    title: 'Terms & Conditions | NexCoreGen',
     description:
-      'Terms and Conditions governing use of the NexCoreGen Technologies website, custom software engineering inquiries, and product demonstrations.',
+      'Terms and Conditions governing use of the NexCoreGen website, custom software engineering inquiries, and product demonstrations.',
     canonicalPath: '/terms-and-conditions',
     ogImagePath: '/og/og-home.png',
     ogType: 'website',
@@ -75,8 +75,8 @@ export function getRouteSeo(pathname: string): RouteSeoMeta {
   const normalized = pathname !== '/' ? pathname.replace(/\/+$/, '') : '/';
   return (
     ROUTE_SEO_MAP[normalized] || {
-      title: 'Page Not Found | NexCoreGen Technologies',
-      description: 'The requested page could not be found on NexCoreGen Technologies.',
+      title: 'Page Not Found | NexCoreGen',
+      description: 'The requested page could not be found on NexCoreGen.',
       canonicalPath: normalized || '/',
       ogImagePath: '/og/og-home.png',
       ogType: 'website',
@@ -92,11 +92,21 @@ export function getRouteStructuredData(pathname: string): Record<string, unknown
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_CONFIG.brandName,
-    alternateName: ['NexCoreGen', 'Nexcoregen Technologies'],
+    legalName: SITE_CONFIG.legalEntityName,
+    alternateName: ['NexCoreGen Technology'],
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/assets/nexcoregen-icon.png`,
     description:
       'Software product development and custom IT engineering company building web applications, mobile applications, CampusOne ERP, and FitCore OS.',
+    foundingDate: '2026-12-22',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE_CONFIG.registeredOffice.street,
+      addressLocality: SITE_CONFIG.registeredOffice.city,
+      addressRegion: SITE_CONFIG.registeredOffice.state,
+      postalCode: SITE_CONFIG.registeredOffice.postalCode,
+      addressCountry: SITE_CONFIG.registeredOffice.countryCode,
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: `+${SITE_CONFIG.contact.phoneDigits}`,
