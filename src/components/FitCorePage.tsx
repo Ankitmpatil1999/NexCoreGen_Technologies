@@ -755,7 +755,7 @@ export const FitCorePage: React.FC<FitCorePageProps> = ({ onBackToHome }) => {
                 <a href={`tel:+${SITE_CONFIG.contact.phoneDigits}`} className="ui-btn ui-btn-secondary" style={{ padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
                   <PhoneCall size={14} /> Call
                 </a>
-                <a href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20Ankit,%20I%20want%20a%20FitCore%20demo.`} target="_blank" rel="noreferrer" className="ui-btn" style={{ background: '#16A34A', color: '#FFFFFF', padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
+                <a href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20NexCoreGen%20Team,%20I%20want%20a%20FitCore%20demo.`} target="_blank" rel="noreferrer" className="ui-btn" style={{ background: '#16A34A', color: '#FFFFFF', padding: '0.45rem 0.9rem', fontSize: '0.8rem' }}>
                   <MessageCircle size={14} /> WhatsApp
                 </a>
               </div>

@@ -31,7 +31,7 @@ const CAPABILITIES = [
   {
     icon: LifeBuoy,
     title: 'Long-Term Support',
-    description: 'Direct founder-led engineering continuity from initial discovery through post-launch maintenance.',
+    description: 'Direct senior engineering continuity from initial discovery through post-launch maintenance.',
   },
 ];
 

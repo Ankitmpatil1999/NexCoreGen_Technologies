@@ -70,14 +70,15 @@ export const Logo: React.FC<LogoProps> = ({
       >
         <img
           src="/assets/nexcoregen-icon-2x.webp"
-          alt="Nexcoregen Icon"
+          alt="NexCoreGen Icon"
           width={iconH}
           height={iconH}
           style={{
             height: `${iconH}px`,
-            width: 'auto',
+            width: `${iconH}px`,
             display: 'block',
-            objectFit: 'contain'
+            objectFit: 'cover',
+            borderRadius: '24%'
           }}
           loading="eager"
         />
@@ -103,15 +104,16 @@ export const Logo: React.FC<LogoProps> = ({
     >
       <img
         src="/assets/nexcoregen-icon-2x.webp"
-        alt="Nexcoregen Technologies Logo"
+        alt="NexCoreGen Technologies Orbital Nexus Logo"
         width={iconH}
         height={iconH}
         style={{
           height: `${iconH}px`,
-          width: 'auto',
+          width: `${iconH}px`,
           display: 'block',
-          objectFit: 'contain',
-          filter: 'drop-shadow(0 2px 8px rgba(0, 210, 255, 0.28))'
+          objectFit: 'cover',
+          borderRadius: '24%',
+          boxShadow: '0 0 0 1px rgba(139, 92, 246, 0.35), 0 4px 14px rgba(99, 102, 241, 0.35)'
         }}
         loading="eager"
       />

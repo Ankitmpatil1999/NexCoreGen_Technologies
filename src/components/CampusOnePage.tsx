@@ -668,7 +668,7 @@ export const CampusOnePage: React.FC<CampusOnePageProps> = ({ onBackToHome }) =>
                       <PhoneCall size={14} /> Call Now
                     </a>
                     <a
-                      href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20Ankit,%20please%20schedule%20a%20CampusOne%20ERP%20demo.`}
+                      href={`${SITE_CONFIG.contact.whatsappBaseUrl}?text=Hello%20NexCoreGen%20Team,%20please%20schedule%20a%20CampusOne%20ERP%20demo.`}
                       target="_blank"
                       rel="noreferrer"
                       className="ui-btn"

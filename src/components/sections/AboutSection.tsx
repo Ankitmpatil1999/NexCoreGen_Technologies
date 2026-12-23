@@ -61,7 +61,7 @@ export const AboutSection: React.FC = () => {
                 marginBottom: '1rem',
               }}
             >
-              Founded by <strong style={{ color: '#F8FAFC' }}>{SITE_CONFIG.founderName}</strong> in {SITE_CONFIG.location} and launched live on{' '}
+              Based in {SITE_CONFIG.location} and launched live on{' '}
               <strong style={{ color: '#38BDF8' }}>{SITE_CONFIG.establishedDate}</strong>,{' '}
               <strong style={{ color: '#F8FAFC' }}>{SITE_CONFIG.brandName}</strong> operates with a dual engineering focus: building our own flagship SaaS products and partnering with organizations to engineer bespoke digital platforms.
             </p>
@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
                 marginBottom: '1.5rem',
               }}
             >
-              Every system we deliver—whether a multi-tenant higher education ERP, an IoT-connected gym operating system, or a client-commissioned CRM—is built directly under founder-led architectural oversight.
+              Every system we deliver—whether a multi-tenant higher education ERP, an IoT-connected gym operating system, or a client-commissioned CRM—is built under direct senior architectural oversight.
             </p>
 
             <div
@@ -188,7 +188,7 @@ export const AboutSection: React.FC = () => {
               }}
             >
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#E2E8F0' }}>
-                <UserCheck size={14} color="#00D2FF" /> {SITE_CONFIG.founderName}
+                <UserCheck size={14} color="#00D2FF" /> Senior-Led Engineering
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#38BDF8', fontWeight: 600 }}>
                 <Calendar size={14} color="#00D2FF" /> Live Since {SITE_CONFIG.establishedDate}

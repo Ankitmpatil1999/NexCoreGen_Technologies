@@ -346,7 +346,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                 9. Warranties & Limitation of Liability
               </h2>
               <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: '1rem' }}>
-                Except as explicitly guaranteed in written enterprise agreements, our services and software are provided on an "AS IS" and "AS AVAILABLE" basis. To the maximum extent permitted under Indian law, Nexcoregen Technologies and founders Ankit Patil &amp; Ayush Singh shall not be liable for indirect, punitive, or consequential damages (including lost profits, gym revenue loss, or data downtime) resulting from third-party ISP outages or client hardware failure.
+                Except as explicitly guaranteed in written enterprise agreements, our services and software are provided on an "AS IS" and "AS AVAILABLE" basis. To the maximum extent permitted under Indian law, Nexcoregen Technologies and its founders shall not be liable for indirect, punitive, or consequential damages (including lost profits, gym revenue loss, or data downtime) resulting from third-party ISP outages or client hardware failure.
               </p>
             </section>
 
@@ -387,7 +387,7 @@ export const TermsConditions: React.FC<TermsConditionsProps> = ({ onBackToHome, 
                   Nexcoregen Technologies
                 </div>
                 <div style={{ color: '#38BDF8', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-                  ATTN: Legal & Commercial Contracts (Ankit Patil)
+                  ATTN: Legal & Commercial Contracts
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.92rem' }}>

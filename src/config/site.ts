@@ -39,7 +39,6 @@ export const SITE_CONFIG = {
   legalEntityName: null as string | null, // Pending founder confirmation
   tagline: 'Ideas Today. A Better Tomorrow.',
   establishedDate: '22 December 2026',
-  founderName: 'Ankit Patil & Ayush Singh',
   location: 'Nagpur, Maharashtra, India',
   registeredAddress: null as string | null, // Pending founder confirmation
   cin: null as string | null, // Pending founder confirmation

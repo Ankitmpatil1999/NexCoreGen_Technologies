@@ -73,11 +73,11 @@ export const Header: React.FC<HeaderProps> = ({
               display: 'inline-flex',
               alignItems: 'center',
               textDecoration: 'none',
-              background: '#071A3A',
-              padding: '0.4rem 0.95rem',
+              background: 'rgba(14, 14, 22, 0.9)',
+              padding: '0.4rem 0.95rem 0.4rem 0.45rem',
               borderRadius: '12px',
-              boxShadow: '0 4px 12px rgba(7, 26, 58, 0.18)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
+              border: '1px solid rgba(139, 92, 246, 0.22)',
               flexShrink: 0,
             }}
           >
